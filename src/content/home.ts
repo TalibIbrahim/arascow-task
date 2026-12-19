@@ -1,17 +1,14 @@
 import type { DivisionKey } from "@/lib/site";
 
 /*
- * Larkhaven Group home — copy deck.
- * Direction: the page is the object. The group is a filing cabinet of five
- * businesses; the hero is the drawer pulled open, one folder per business.
- * Live thing: point at a business in the index and its photograph prints in
- * the group's blue in one fixed frame.
+ * Larkhaven Group home: page copy.
+ * Prices in the services index repeat each service page's own figures.
  */
 
 export const homeMeta = {
-  title: "Larkhaven Group | Dental, Restoration, Travel, Google Ads and Accounting",
+  title: "Larkhaven Group | Five Specialist Service Businesses",
   description:
-    "Larkhaven Group runs five specialist businesses: a dentist, water damage restoration and an accountant in Carrollton, Texas, a business class travel desk and a Google Ads agency in London.",
+    "A dentist, water damage restoration and an accountant in Carrollton, TX, plus a business class travel desk and a Google Ads agency in London.",
 };
 
 export const hero = {
@@ -80,7 +77,7 @@ export const index: { word: string; entries: IndexEntry[] } = {
       image: { folder: "tax", name: "desk-laptop-calculator", alt: "A calculator, a notebook and a laptop on a desk" },
       items: [
         { name: "Individual tax return", price: "from $350" },
-        { name: "Small business return", price: "from $650" },
+        { name: "Sole proprietor return (Schedule C)", price: "from $650" },
         { name: "Monthly bookkeeping", price: "from $250/mo" },
         { name: "Texas franchise tax report", price: "$150" },
       ],
@@ -111,7 +108,7 @@ export const places = {
 };
 
 export const office = {
-  title: "Head office",
+  title: "Visit the head office",
   hours: [
     { days: "Monday–Friday", time: "9am–5pm" },
     { days: "Saturday", time: "Closed" },

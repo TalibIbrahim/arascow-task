@@ -7,9 +7,9 @@ import type { DivisionKey } from "@/lib/site";
  */
 
 export const aboutMeta = {
-  title: "About Larkhaven Group | Five Specialist Businesses, One Way of Working",
+  title: "About Larkhaven Group | Five Businesses, One Way of Working",
   description:
-    "Larkhaven Group runs a dentist, a water damage restoration crew and an accountant in Carrollton, Texas, plus a business class travel desk and a Google Ads agency in London. Here are the four rules they share.",
+    "The four rules shared by Larkhaven's dentist, restoration crew and accountant in Carrollton, TX, and its travel desk and Google Ads agency in London.",
 };
 
 export const aboutHero = {
@@ -65,7 +65,7 @@ export const aboutPlaces = {
 };
 
 export const concept = {
-  heading: "A concept, built to be judged",
+  heading: "About this site",
   body: [
     "Larkhaven Group is a concept business made for a web development assessment. The businesses, people, phone numbers and offers are fictional, and the phone numbers use ranges reserved for fiction.",
     "What is real is the work: five service pages with their own design, written for the searches people in Carrollton and London actually make, with working forms, structured data, and pages that load fast on a cheap phone.",
@@ -75,16 +75,16 @@ export const concept = {
 export const contactMeta = {
   title: "Contact Larkhaven Group | Call or Message the Right Team",
   description:
-    "Phone numbers, emails and hours for Larkhaven Dental, Restoration, Air, Digital and Tax & Accounting, or send one message and we'll pass it to the right team within one working day.",
+    "Phone numbers, emails and hours for all five Larkhaven businesses, or send one message and we'll pass it to the right team within one business day.",
 };
 
 export const contactHero = {
   lines: ["Contact", "Larkhaven"],
-  lead: "Call the team you need directly, or send one message below and we'll pass it to the right business within one working day.",
+  lead: "Call the team you need directly, or send one message below and we'll pass it to the right business within one business day.",
 };
 
 export const contactNotes = {
   directory: "Call a business directly",
   form: "Or send us a message",
-  formNote: "We reply within one working day. For a water emergency, call Larkhaven Restoration now instead.",
+  formNote: "We reply within one business day. For a water emergency, call Larkhaven Restoration now instead.",
 };

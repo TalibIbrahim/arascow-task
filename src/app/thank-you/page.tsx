@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { SiteShell } from "@/components/shell/SiteShell";
+import { sourceSerif } from "@/lib/fonts/source-serif";
 import { index } from "@/content/home";
 import { photoSet } from "@/lib/images";
 import { pageMetadata } from "@/lib/seo";
@@ -37,7 +38,7 @@ export const metadata = pageMetadata({
  */
 export default function ThankYouPage() {
   return (
-    <SiteShell theme="group" current="/thank-you" action={{ label: "Contact us", href: "/contact" }} phone={BRAND.phone} credits={pageCredits}>
+    <SiteShell theme="group" fontClassName={sourceSerif.variable} current="/thank-you" action={{ label: "Contact us", href: "/contact" }} phone={BRAND.phone} credits={pageCredits}>
       <section className={styles.thanks} aria-labelledby="thanks-title">
         <Suspense fallback={<ThankYouFallback thumbs={thumbs} />}>
           <ThankYouBody thumbs={thumbs} />

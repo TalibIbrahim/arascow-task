@@ -33,7 +33,8 @@ export function organizationLd(): Json {
       postalCode: BRAND.postalCode,
       addressCountry: BRAND.country,
     },
-    department: DIVISION_LIST.map((d) => ({ "@id": businessId(d) })),
+    // Each business named and linked here too, so the reference resolves on every page.
+    department: DIVISION_LIST.map((d) => ({ "@type": BUSINESS_TYPE[d.key], "@id": businessId(d), name: d.name, url: absoluteUrl(d.path) })),
   };
 }
 
@@ -44,9 +45,18 @@ export function websiteLd(): Json {
     url: absoluteUrl("/"),
     name: BRAND.name,
     publisher: { "@id": ORG_ID },
-    inLanguage: "en-US",
+    inLanguage: ["en-US", "en-GB"],
   };
 }
+
+/** The schema.org type of each business, used wherever it's referenced. */
+export const BUSINESS_TYPE: Record<Division["key"], string | string[]> = {
+  dental: "Dentist",
+  restoration: ["HomeAndConstructionBusiness", "EmergencyService"],
+  air: "TravelAgency",
+  digital: "ProfessionalService",
+  tax: "AccountingService",
+};
 
 export function businessId(d: Division) {
   return absoluteUrl(`${d.path}#business`);
@@ -58,6 +68,8 @@ function hoursLd(d: Division) {
     dayOfWeek: h.days.map((day) => `https://schema.org/${day}`),
     opens: h.opens,
     closes: h.closes,
+    validFrom: h.validFrom,
+    validThrough: h.validThrough,
   }));
 }
 
@@ -160,6 +172,25 @@ export function webPageLd(opts: { path: string; name: string; description: strin
 }
 
 /** Wraps nodes in one @graph document (one script tag per page). */
+/**
+ * One @graph per page. The Organization and WebSite nodes are added to every
+ * page (Google resolves @id references only within a document), and nodes
+ * that share an @id are kept once.
+ */
 export function graph(...nodes: Json[]): Json {
-  return { "@context": "https://schema.org", "@graph": nodes.filter(Boolean) };
+  const all = nodes.filter(Boolean);
+  const ids = new Set(all.map((n) => n["@id"]));
+  if (!ids.has(ORG_ID)) all.unshift(organizationLd());
+  if (!ids.has(SITE_ID)) all.splice(1, 0, websiteLd());
+  const seen = new Set<unknown>();
+  return {
+    "@context": "https://schema.org",
+    "@graph": all.filter((n) => {
+      const id = n["@id"];
+      if (!id) return true;
+      if (seen.has(id)) return false;
+      seen.add(id);
+      return true;
+    }),
+  };
 }

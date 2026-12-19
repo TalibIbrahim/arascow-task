@@ -4,12 +4,13 @@ import { ArrowRight, Mail, Phone } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
 import { LeadForm } from "@/components/forms/LeadForm";
 import { SiteShell } from "@/components/shell/SiteShell";
+import { sourceSerif } from "@/lib/fonts/source-serif";
 import { contactHero, contactMeta, contactNotes } from "@/content/group";
 import { index } from "@/content/home";
 import { photoSet } from "@/lib/images";
 import { breadcrumbLd, graph, organizationLd, webPageLd } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
-import { delay, vars } from "@/lib/style";
+import { vars } from "@/lib/style";
 import { BRAND, DIVISIONS, absoluteUrl, telHref } from "@/lib/site";
 import adsCredits from "../../../public/images/ads/credits.json";
 import airCredits from "../../../public/images/air/credits.json";
@@ -48,6 +49,7 @@ export default function ContactPage() {
   return (
     <SiteShell
       theme="group"
+      fontClassName={sourceSerif.variable}
       current={PATH}
       action={{ label: "Send a message", href: "#message" }}
       phone={BRAND.phone}
@@ -59,12 +61,11 @@ export default function ContactPage() {
       <section className={styles.contactHero} aria-labelledby="contact-title">
         <h1 id="contact-title" className={styles.bigTitle}>
           {contactHero.lines.map((l) => (
-            <span key={l}>{l}</span>
+            <span key={l}>{l} </span>
           ))}
         </h1>
-        <p className={styles.heroLead} data-reveal style={delay(80)}>
-          {contactHero.lead}
-        </p>
+        {/* No reveal on the first screen: it would hold back the largest paint */}
+        <p className={styles.heroLead}>{contactHero.lead}</p>
       </section>
 
       <div className={styles.contactSplit}>
@@ -97,7 +98,12 @@ export default function ContactPage() {
                         <Phone aria-hidden size={16} /> {d.phone.display}
                       </a>
                       <a href={`mailto:${d.email}`}>
-                        <Mail aria-hidden size={16} /> {d.email}
+                        <Mail aria-hidden size={16} />{" "}
+                        {/* If the address must wrap, it wraps after the @, never mid-word */}
+                        <span>
+                          {d.email.split("@")[0]}@<wbr />
+                          {d.email.split("@")[1]}
+                        </span>
                       </a>
                     </p>
                     <Link href={`${d.path}`} className={styles.dirCta}>

@@ -5,7 +5,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { LeadForm } from "@/components/forms/LeadForm";
 import { SiteShell } from "@/components/shell/SiteShell";
 import { close, coverage, faqs, hero, services, stages, steps, trust, waterMeta } from "@/content/water";
-import { anton, workSans } from "@/lib/fonts";
+import { anton } from "@/lib/fonts/anton";
+import { workSans } from "@/lib/fonts/work-sans";
 import { photoSet } from "@/lib/images";
 import { breadcrumbLd, businessLd, faqLd, graph, webPageLd } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
@@ -80,6 +81,7 @@ export default function WaterPage() {
             <span key={line} className={styles.mask}>
               <span className={styles.maskLine} style={delay(i * 110)}>
                 {line}
+                {i === 0 ? <span className="sr-only"> restoration</span> : " "}
               </span>
             </span>
           ))}
@@ -112,7 +114,7 @@ export default function WaterPage() {
         </p>
       </section>
 
-      {/* The live thing: what water is doing right now */}
+      {/* Timeline: what the water is doing right now */}
       <section className={`frame ${styles.now}`} aria-labelledby="water-now">
         <h2 id="water-now" className={styles.sectionTitle} data-reveal>
           What the water is doing right now
@@ -190,7 +192,7 @@ export default function WaterPage() {
       {/* Proof: coverage as a table */}
       <section className={`frame ${styles.coverage}`} aria-labelledby="water-coverage">
         <h2 id="water-coverage" className={styles.coverageTitle} data-reveal>
-          <span>{coverage.heading[0]}</span>
+          <span>{coverage.heading[0]} </span>
           <span className={styles.indent}>{coverage.heading[1]}</span>
         </h2>
         <table className={styles.table}>
@@ -234,7 +236,7 @@ export default function WaterPage() {
       {/* Close: the object returns, with the dispatch form */}
       <section className={styles.close} aria-labelledby="dispatch-title" id="dispatch" data-hide-bar>
         <div className={styles.closePhoto} aria-hidden="true">
-          <Image src={img.drying.src} alt="" fill sizes="(min-width: 56rem) 55vw, 130vw" className={styles.cover} />
+          <Image src={img.drying.src} alt={alts.drying} fill sizes="(min-width: 56rem) 55vw, 130vw" className={styles.cover} />
         </div>
         <div className={styles.closePanel}>
           <h2 id="dispatch-title" className={styles.closeTitle}>

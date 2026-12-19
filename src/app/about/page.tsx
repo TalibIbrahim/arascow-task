@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteShell } from "@/components/shell/SiteShell";
+import { sourceSerif } from "@/lib/fonts/source-serif";
 import { aboutHero, aboutMeta, concept, rules } from "@/content/group";
 import { index } from "@/content/home";
 import { photoSet } from "@/lib/images";
@@ -50,6 +51,7 @@ export default function AboutPage() {
   return (
     <SiteShell
       theme="group"
+      fontClassName={sourceSerif.variable}
       current={PATH}
       action={{ label: "Contact us", href: "/contact" }}
       phone={BRAND.phone}
@@ -63,7 +65,7 @@ export default function AboutPage() {
         <div className={styles.darkHeroText}>
           <h1 id="about-title" className={styles.bigTitle}>
             {aboutHero.lines.map((l) => (
-              <span key={l}>{l}</span>
+              <span key={l}>{l} </span>
             ))}
           </h1>
           <p className={styles.heroLead}>{aboutHero.lead}</p>

@@ -1,24 +1,20 @@
 import type { Faq } from "@/lib/schema";
 
 /*
- * Larkhaven Digital — copy deck. UK English (organisation, optimise, £).
- * Direction: dense tiles. The page is a packed board, like an ads account's
- * own dashboard: every tile filled, consistent 8px gaps.
- * Idea: the client's budget is the material. Every number on the board is
- * one the visitor can change.
- * Live thing: set a monthly budget and a sector; see clicks, enquiries and
- * cost per enquiry.
+ * Larkhaven Digital: page copy. UK English (organisation, optimise, £).
+ * Prices, terms and FAQ answers here are the single source for the page,
+ * its JSON-LD and the budget estimator.
  */
 
 export const adsMeta = {
-  title: "Google Ads Agency London | PPC Management & Free Audit | Larkhaven Digital",
+  title: "Google Ads Agency London | PPC Management & Free Audit",
   description:
-    "Google Ads agency in London. Search, Performance Max and Shopping campaigns managed by specialists in Shoreditch, with a free account audit and 30-day rolling contracts.",
+    "Google Ads agency in London: Search, Performance Max and Shopping campaigns run by specialists in Shoreditch. Free account audit, 30-day rolling terms.",
 };
 
 export const hero = {
   name: "Google Ads agency, London",
-  statement: "Google Ads that pays for itself, run from Shoreditch.",
+  statement: "Google Ads built to bring in enquiries, run from Shoreditch.",
   links: [
     { label: "Services", href: "#services" },
     { label: "Budget calculator", href: "#estimate" },
@@ -30,7 +26,7 @@ export const hero = {
 };
 
 export const services = {
-  heading: ["What we", "run for you"],
+  heading: ["PPC management,", "done for you"],
   body: "We build and manage Google Ads accounts for London businesses that need enquiries and sales, not impressions. One specialist runs your account from start to finish.",
   rows: [
     {
@@ -90,8 +86,16 @@ export const process = {
 };
 
 export const sectors = {
-  heading: "Sectors we run ads for",
-  names: ["Legal services", "Dental and health", "Home services", "B2B software", "Property", "Online retail", "Hospitality"],
+  heading: "Lead generation, sector by sector",
+  items: [
+    { name: "Legal services", line: "Clicks cost the most here, so each one lands on a page for that case type." },
+    { name: "Dental and health", line: "Campaigns by treatment, with bookings tracked to the appointment." },
+    { name: "Home services", line: "Call ads in opening hours, targeted around where your vans go." },
+    { name: "B2B software", line: "Long buying cycles, so we optimise for qualified demos, not form fills." },
+    { name: "Property", line: "Separate campaigns for buyers, sellers and landlords, each with its own page." },
+    { name: "Online retail", line: "Shopping and Performance Max, fed from a clean product feed." },
+    { name: "Hospitality", line: "Bookings tracked to the table or room, with ads timed to when people book." },
+  ],
 };
 
 export const pricing = {
@@ -121,7 +125,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "Do you tie me into a contract?",
-    a: "No. After the first month the service rolls monthly with 30 days' notice.",
+    a: "No. There's no minimum term: the service rolls monthly and you can stop with 30 days' notice.",
   },
   {
     q: "Can you work with businesses outside London?",

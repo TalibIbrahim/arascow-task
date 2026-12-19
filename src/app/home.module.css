@@ -1,9 +1,8 @@
 /*
- * Larkhaven Group home
- * Direction: the page is the object. A filing drawer of five businesses on a
- * dark ground, then stone paper with near-black ink; one picture at a time is
- * printed in the group's blue as its only ink, and the same blue fills the
- * one button.
+ * Larkhaven Group home.
+ * A filing drawer of five businesses on a dark ground, then stone paper
+ * and near-black ink. Photographs print in the group blue, one at a time,
+ * and the same blue fills the one button.
  */
 
 .cover {
@@ -487,7 +486,6 @@
 .places {
   display: grid;
   justify-items: center;
-  height: min(118vw, 640px);
   padding-top: 4rem;
   overflow: hidden;
   background: var(--surface);
@@ -498,8 +496,10 @@
   gap: 0.75rem;
   align-content: start;
   width: 92%;
-  aspect-ratio: 5 / 7;
-  padding: 28px;
+  /* The card runs past the section's foot: only blank paper is cut off,
+     however long the text wraps */
+  padding: 28px 28px calc(28px + 4.5rem);
+  margin-bottom: -4.5rem;
   background: #f1f1f0;
   transform: rotate(-1deg);
   text-align: center;
@@ -525,13 +525,13 @@
 
 @media (min-width: 56rem) {
   .places {
-    height: 860px;
     padding-top: 7rem;
   }
   .card {
     width: 56vw;
     max-width: 820px;
-    padding: 56px;
+    padding: 56px 56px calc(56px + 7rem);
+    margin-bottom: -7rem;
     transform: rotate(-1.5deg);
   }
   .cardTitle {

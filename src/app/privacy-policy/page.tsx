@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { SiteShell } from "@/components/shell/SiteShell";
+import { sourceSerif } from "@/lib/fonts/source-serif";
 import { pageMetadata } from "@/lib/seo";
 import { BRAND } from "@/lib/site";
 import styles from "../group.module.css";
@@ -55,7 +56,7 @@ const sections: { id: string; title: string; body: ReactNode }[] = [
       <>
         <p>
           Form submissions are stored in a Postgres database run by Neon, connected through Vercel, which hosts this site. If notifications are
-          switched on, a copy of the enquiry is sent to the team by email through Resend, or to the team's own lead tracker. These providers process data on our behalf and may store it in the
+          switched on, a copy of the enquiry is sent to the team by email through Resend, or to the team&apos;s own lead tracker. These providers process data on our behalf and may store it in the
           United States.
         </p>
         <p>Only Larkhaven staff can see submissions, through a password-protected page that is not linked from the site and is blocked from search engines.</p>
@@ -116,7 +117,7 @@ const sections: { id: string; title: string; body: ReactNode }[] = [
 
 export default function PrivacyPage() {
   return (
-    <SiteShell theme="group" current={PATH} action={{ label: "Contact us", href: "/contact" }} phone={BRAND.phone}>
+    <SiteShell theme="group" fontClassName={sourceSerif.variable} current={PATH} action={{ label: "Contact us", href: "/contact" }} phone={BRAND.phone}>
       <article className={styles.legal}>
         <header className={styles.legalHead}>
           <h1 className={styles.legalTitle}>Privacy policy</h1>

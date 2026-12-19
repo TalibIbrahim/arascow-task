@@ -1,16 +1,12 @@
 import type { Faq } from "@/lib/schema";
 
 /*
- * Larkhaven Dental — copy deck.
- * Idea: the row of front teeth becomes the page's one motif — rounded-foot
- * blocks that make the striped band on the hero card, the photo masks, the
- * list markers and the band above the footer.
- * Live thing: the visit planner (choose a reason, see time/steps/price, book it).
- * Prices are sample figures for the concept and must be confirmed before launch.
+ * Larkhaven Dental: page copy (US English).
+ * Prices here feed the visit planner, the cost section and the JSON-LD.
  */
 
 export const dentalMeta = {
-  title: "Dentist in Carrollton, TX | Family & Emergency Dental | Larkhaven",
+  title: "Dentist in Carrollton, TX | Family & Emergency Dental",
   description:
     "Family, cosmetic and same-day emergency dentistry in Carrollton, Texas. Saturday hours, prices shown before treatment and a $29/month savings plan. Book online.",
 };
@@ -105,7 +101,7 @@ export const firstVisit = {
   ],
 };
 
-/* The visit planner (live thing) */
+/* The visit planner */
 export type VisitOption = {
   id: string;
   label: string;
@@ -171,7 +167,7 @@ export const reasons = {
     { name: "$29 a month", body: "Savings plan: two cleanings, X-rays and 20% off treatment, no insurance needed." },
     { name: "0% financing", body: "Spread treatment over 12 months on approved credit." },
     { name: "Saturday mornings", body: "8am to 1pm, every week." },
-    { name: "Español · 한국어", body: "Spanish-speaking team every day, Korean-speaking front desk on weekdays." },
+    { name: "Spanish and Korean spoken", body: "Spanish-speaking team every day, Korean-speaking front desk on weekdays. Se habla español · 한국어 가능" },
     { name: "Anxious? Say so", body: "Nitrous oxide, breaks on request, headphones in every room." },
   ],
 };
@@ -213,7 +209,7 @@ export const faqs: Faq[] = [
 
 export const booking = {
   heading: "Book your visit",
-  sentence: "Tell us what you need and when suits you. We confirm by phone within one working hour.",
+  sentence: "Tell us what you need and when suits you. We confirm by phone within one business hour.",
 };
 
 export const areaServed = ["Carrollton", "Farmers Branch", "Addison", "Coppell", "Lewisville", "Dallas"];

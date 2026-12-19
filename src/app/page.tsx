@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Phone } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteShell } from "@/components/shell/SiteShell";
+import { sourceSerif } from "@/lib/fonts/source-serif";
 import { hero, homeMeta, index, letter, office, places } from "@/content/home";
 import { photoSet, type Photo } from "@/lib/images";
 import { graph, organizationLd, webPageLd, websiteLd } from "@/lib/schema";
@@ -45,6 +46,7 @@ export default function Home() {
   return (
     <SiteShell
       theme="group"
+      fontClassName={sourceSerif.variable}
       current="/"
       action={{ label: "Contact us", href: "/contact" }}
       phone={BRAND.phone}
@@ -58,6 +60,7 @@ export default function Home() {
         <div className={styles.heroText}>
           <h1 id="home-title" className={styles.name}>
             {hero.name}
+            <span className="sr-only"> Group</span>
           </h1>
           <p className={styles.lead}>{hero.lead}</p>
         </div>

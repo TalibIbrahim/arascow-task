@@ -136,7 +136,12 @@ function Field({ field, uid, error, value }: { field: FieldDef; uid: string; err
 
   if (field.type === "radio" && field.options) {
     return (
-      <fieldset className={`${styles.field} ${wide ? styles.wide : ""}`} aria-describedby={describedBy}>
+      <fieldset
+        className={`${styles.field} ${wide ? styles.wide : ""}`}
+        role="radiogroup"
+        aria-describedby={describedBy}
+        aria-invalid={error ? true : undefined}
+      >
         <legend className={styles.label}>
           {field.label}
           {field.required ? <span aria-hidden="true"> *</span> : null}
@@ -150,7 +155,6 @@ function Field({ field, uid, error, value }: { field: FieldDef; uid: string; err
                 value={opt}
                 required={field.required}
                 defaultChecked={value ? value === opt : undefined}
-                aria-invalid={error ? true : undefined}
               />
               <span>{opt}</span>
             </label>

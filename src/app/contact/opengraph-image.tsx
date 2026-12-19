@@ -9,6 +9,6 @@ export default function Image() {
     bg: "#dfdedb", ink: "#26251e",
     tab: "Contact",
     lines: ["Contact", "Larkhaven"],
-    line: "Call the team you need directly, or send one message and we'll reply within one working day.",
+    line: "Call the team you need directly, or send one message and we'll reply within one business day.",
   });
 }

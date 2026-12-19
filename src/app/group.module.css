@@ -517,7 +517,7 @@
   gap: 0.4rem;
   min-height: 44px;
   font-weight: 600;
-  overflow-wrap: anywhere;
+  min-width: 0;
 }
 
 .dirCta {
@@ -638,7 +638,7 @@
 .legalToc a {
   display: flex;
   align-items: center;
-  min-height: 40px;
+  min-height: 44px;
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }

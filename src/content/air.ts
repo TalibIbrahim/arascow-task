@@ -1,22 +1,21 @@
 import type { Faq } from "@/lib/schema";
 
 /*
- * Larkhaven Air — copy deck (UK English; the travel desk is in London).
- * Direction: the place carries it. Large photographs, few words, long pauses.
- * Idea: the two fares for the same seat are printed on a boarding pass, the
- * airline's fare struck through and the half fare beside it.
- * Live thing: pick where you fly from and to; the boarding pass reprints.
+ * Larkhaven Air: page copy. UK English; the travel desk is in London.
+ * Fares are sample airline fares; the page always shows the half fare
+ * beside the airline's, so the 50% claim can be checked on every route.
  */
 
 export const airMeta = {
   title: "Business Class Flights at 50% Off | Larkhaven Air",
   description:
-    "50% off every business class ticket we sell: the same seat, flight and date as the airline's own fare, at half the price. Quotes within two hours from our London travel desk.",
+    "50% off every business class ticket: the same seat, flight and date as the airline's own fare, at half the price. Quotes within two hours from London.",
 };
 
 export const hero = {
   name: "Half-price business class",
-  lead: "50% off every business class ticket, on the same flights the airlines sell, for travellers flying from London, Dallas and beyond.",
+  offer: "50% off every business class ticket",
+  lead: "The same seats on the same flights the airlines sell, at half the airline's own fare, from London, Dallas and beyond.",
 };
 
 export type Airport = { code: string; city: string };
@@ -62,7 +61,7 @@ export const fares = {
 };
 
 export const showcase = {
-  heading: "Where half price goes",
+  heading: "Destinations at half price",
   panels: [
     { imageKey: "tokyo", title: "Tokyo", alt: "Tokyo at night with Tokyo Tower lit orange among the skyscrapers" },
     { imageKey: "dubai", title: "Dubai", alt: "The Dubai skyline in silhouette at dusk with the Burj Khalifa at its centre" },

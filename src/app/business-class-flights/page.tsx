@@ -4,7 +4,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { LeadForm } from "@/components/forms/LeadForm";
 import { SiteShell } from "@/components/shell/SiteShell";
 import { airMeta, desk, faqs, fares, hero, howItWorks, included, origins, quote, showcase, terms } from "@/content/air";
-import { boska } from "@/lib/fonts";
+import { boska } from "@/lib/fonts/boska";
 import { photoSet } from "@/lib/images";
 import { breadcrumbLd, businessLd, faqLd, graph, webPageLd } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
@@ -57,7 +57,7 @@ const jsonLd = graph(
     description: "Business class flights at 50% off the airline's published fare, booked by a London travel desk for international travellers.",
     image: [img.wing.src, img.seat.src],
     priceRange: "££",
-    areaServed: ["Worldwide"],
+    areaServed: [{ "@type": "Country", name: "United Kingdom" }, { "@type": "Country", name: "United States" }],
     services: [
       { name: "Business class flights at 50% off", description: "Half the airline's lowest published business class fare for the same flight, cabin and date." },
       { name: "Corporate and group business class travel", description: "Business class bookings for companies and groups of up to nine on one quote." },
@@ -67,7 +67,13 @@ const jsonLd = graph(
         "@type": "Offer",
         name: "50% off every business class ticket",
         description: terms[0],
-        eligibleRegion: "Worldwide",
+        category: "Business class air travel",
+        // The lowest half fare shown on the page, for flights from London
+        priceSpecification: {
+          "@type": "PriceSpecification",
+          minPrice: Math.min(...(origins.find((o) => o.currency === "GBP")?.routes ?? []).map((r) => r.airlineFare / 2)),
+          priceCurrency: "GBP",
+        },
       },
     },
   }),
@@ -100,18 +106,22 @@ export default function AirPage() {
         </div>
         <div className={styles.heroBand}>
           <div className={styles.heroRow}>
-            <p>{hero.lead}</p>
+            <div className={styles.heroCopy}>
+              <p className={styles.heroOffer}>{hero.offer}</p>
+              <p>{hero.lead}</p>
+            </div>
             <a href="#quote" className="btn">
               {d.cta}
             </a>
           </div>
           <h1 id="air-title" className={styles.heroName}>
             {hero.name}
+            <span className="sr-only"> flights</span>
           </h1>
         </div>
       </section>
 
-      {/* The live thing: both fares on a boarding pass */}
+      {/* Fare picker: both fares on a boarding pass */}
       <section className={`frame ${styles.fares}`} aria-labelledby="air-fares">
         <h2 id="air-fares" className={styles.faresTitle} data-reveal>
           {fares.heading}
@@ -161,7 +171,7 @@ export default function AirPage() {
               <h3>{s.title}</h3>
               <p>{s.body}</p>
               <div className={styles.momentPhoto}>
-                <Image src={img[s.imageKey as ImgKey].src} alt="" fill sizes="(min-width: 56rem) 280px, 72vw" className={styles.cover} />
+                <Image src={img[s.imageKey as ImgKey].src} alt={alts[s.imageKey as ImgKey]} fill sizes="(min-width: 56rem) 280px, 72vw" className={styles.cover} />
               </div>
             </li>
           ))}
@@ -220,10 +230,10 @@ export default function AirPage() {
         </div>
         <div className={styles.faqPhotos} aria-hidden="true">
           <div className={styles.faqTall} data-reveal>
-            <Image src={img.newyork.src} alt="" fill sizes="(min-width: 56rem) 45vw, 100vw" className={styles.cover} />
+            <Image src={img.newyork.src} alt={alts.newyork} fill sizes="(min-width: 56rem) 45vw, 100vw" className={styles.cover} />
           </div>
           <div className={styles.faqSquare} data-reveal style={delay(120)}>
-            <Image src={img.dubai.src} alt="" fill sizes="(min-width: 56rem) 16vw, 38vw" className={styles.cover} />
+            <Image src={img.dubai.src} alt={alts.dubai} fill sizes="(min-width: 56rem) 16vw, 38vw" className={styles.cover} />
           </div>
         </div>
       </section>

@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { LeadForm } from "@/components/forms/LeadForm";
 import { SiteShell } from "@/components/shell/SiteShell";
 import { adsMeta, cta, estimate, faqs, hero, marquee, pricing, process, sectors, services } from "@/content/ads";
-import { generalSans } from "@/lib/fonts";
+import { generalSans } from "@/lib/fonts/general-sans";
 import { photoSet } from "@/lib/images";
 import { breadcrumbLd, businessLd, faqLd, graph, webPageLd } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
@@ -46,15 +46,20 @@ const jsonLd = graph(
     description: "Google Ads management agency in Shoreditch, London: Search, Performance Max and Shopping campaigns, conversion tracking and landing pages.",
     image: [img.thames.src, img.laptop.src],
     priceRange: "££",
-    areaServed: ["London", "United Kingdom"],
+    areaServed: [{ "@type": "City", name: "London" }, { "@type": "Country", name: "United Kingdom" }],
     services: services.rows.map((r) => ({ name: r.name, description: r.body })),
     extra: {
       knowsAbout: ["Google Ads", "Pay-per-click advertising", "Performance Max", "Google Shopping", "Conversion tracking", "Google Analytics 4"],
       makesOffer: {
         "@type": "Offer",
         name: "Google Ads management",
-        price: "450",
-        priceCurrency: "GBP",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: 450,
+          priceCurrency: "GBP",
+          billingDuration: "P1M",
+          unitText: "month",
+        },
         description: `${pricing.fee} ${pricing.feeNote}`,
       },
     },
@@ -133,7 +138,7 @@ export default function AdsPage() {
         <div className={styles.servicesCell}>
           <h2 id="ads-services" className={styles.zigzag} data-reveal>
             {services.heading.map((line) => (
-              <span key={line}>{line}</span>
+              <span key={line}>{line} </span>
             ))}
           </h2>
           <div className={styles.servicesFoot} data-reveal style={delay(90)}>
@@ -158,7 +163,7 @@ export default function AdsPage() {
         </div>
       </section>
 
-      {/* The live thing: budget in, enquiries out */}
+      {/* Budget estimator: budget in, enquiries out */}
       <section className={styles.estimate} id="estimate" aria-labelledby="ads-estimate">
         <h2 id="ads-estimate" className={styles.sectionTitle} data-reveal>
           {estimate.heading}
@@ -199,10 +204,11 @@ export default function AdsPage() {
           <h2 id="ads-sectors" className={styles.sectorHead}>
             {sectors.heading}
           </h2>
-          {sectors.names.map((n, i) => (
-            <p key={n} className={styles.sectorTile} data-reveal style={delay((i % 4) * 60)}>
-              {n}
-            </p>
+          {sectors.items.map((s, i) => (
+            <div key={s.name} className={styles.sectorTile} data-reveal style={delay((i % 4) * 60)}>
+              <h3 className={styles.sectorName}>{s.name}</h3>
+              <p className={styles.sectorLine}>{s.line}</p>
+            </div>
           ))}
         </div>
       </section>

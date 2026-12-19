@@ -4,8 +4,8 @@ import { ArrowRight } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
 import { LeadForm } from "@/components/forms/LeadForm";
 import { SiteShell } from "@/components/shell/SiteShell";
-import { about, builder, contact, deadlines, faqs, hero, process, taxMeta } from "@/content/tax";
-import { workSans } from "@/lib/fonts";
+import { about, builder, contact, deadlines, faqs, hero, process, services, taxMeta } from "@/content/tax";
+import { workSans } from "@/lib/fonts/work-sans";
 import { photoSet } from "@/lib/images";
 import { breadcrumbLd, businessLd, faqLd, graph, webPageLd } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
@@ -57,6 +57,9 @@ const jsonLd = graph(
       { name: "Monthly bookkeeping", description: "Bank and card reconciliation in QuickBooks Online or Xero, from $250 a month." },
       { name: "Payroll", description: "Paychecks, federal deposits, Forms 941 and 940 and Texas Workforce Commission reports." },
       { name: "Texas franchise tax reports", description: "Annual franchise tax and information reports for Texas LLCs and corporations." },
+      { name: "Business accounting", description: "Year-end accounts, balance sheets and lender-ready financial statements." },
+      { name: "Tax planning", description: "Quarterly estimated tax, S-corporation analysis and mid-year tax reviews." },
+      { name: "IRS letters and back taxes", description: "Late returns, IRS payment plans and responses to IRS notices." },
     ],
     extra: { knowsLanguage: ["en", "es"] },
   }),
@@ -86,7 +89,7 @@ export default function TaxPage() {
         <div className={styles.column}>
           <h1 id="tax-title" className={styles.title}>
             {hero.lines.map((l) => (
-              <span key={l}>{l}</span>
+              <span key={l}>{l} </span>
             ))}
           </h1>
           <p className={styles.lead}>{hero.lead}</p>
@@ -104,10 +107,26 @@ export default function TaxPage() {
         </div>
       </section>
 
-      {/* The live thing: build your quote */}
+      {/* Quote builder: choices on the right, the running quote on the left */}
       <div id="quote" className={styles.quoteAnchor}>
         <QuoteBuilder {...builder} />
       </div>
+
+      {/* Services: everything the practice does, with what it costs */}
+      <section className={styles.services} aria-labelledby="tax-services">
+        <h2 id="tax-services" className={styles.servicesTitle} data-reveal>
+          {services.heading}
+        </h2>
+        <ul className={styles.serviceList}>
+          {services.items.map((s, i) => (
+            <li key={s.name} className={styles.serviceRow} data-reveal style={delay(i * 50)}>
+              <h3 className={styles.serviceName}>{s.name}</h3>
+              <p>{s.body}</p>
+              <span className={`${styles.servicePrice} tabular`}>{s.price}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       {/* About: side facts, wide paragraph, then what we file */}
       <section className={styles.about} aria-labelledby="tax-about">
@@ -144,12 +163,12 @@ export default function TaxPage() {
           <h2 id="tax-process" className={styles.processTitle} data-reveal>
             {process.heading}
           </h2>
-          <div className={styles.fade} aria-hidden="true">
+          <div className={styles.fade}>
             {(["bookkeeper", "ledger", "receipt"] as const).map((k) => (
-              <Image key={k} src={img[k].src} alt="" fill sizes="(min-width: 56rem) 560px, 100vw" className={styles.cover} />
+              <Image key={k} src={img[k].src} alt={alts[k]} fill sizes="(min-width: 56rem) 560px, 100vw" className={styles.cover} />
             ))}
           </div>
-          <p className={styles.fadeCaption}>Bookkeeping, 1650 to 1871: a painting by Jan Lievens, an account book and a water-tax receipt.</p>
+          <p className={styles.fadeCaption}>Three centuries of keeping books: a bookkeeper painted by Jan Lievens around 1650, an account book from the 1770s and a water-tax receipt from 1871.</p>
           {process.steps.map((s, i) => (
             <div key={s.run} className={styles.stage} data-reveal style={delay(i * 40)}>
               <p>
@@ -170,7 +189,7 @@ export default function TaxPage() {
       <section className={styles.contact} id="consult" aria-labelledby="consult-title" data-hide-bar>
         <div className={styles.contactColumn}>
           <h2 id="consult-title" className={styles.prompt}>
-            <span>{contact.prompt[0]}</span>
+            <span>{contact.prompt[0]} </span>
             <span>{contact.prompt[1]}</span>
           </h2>
           <LeadForm formId="tax-consult" page={PATH} className={styles.form} note={contact.next} />

@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { LeadForm } from "@/components/forms/LeadForm";
 import { SiteShell } from "@/components/shell/SiteShell";
 import { about, areaServed, booking, dentalMeta, faqs, firstVisit, hero, reasons, treatments, visitOptions } from "@/content/dental";
-import { chillax } from "@/lib/fonts";
+import { chillax } from "@/lib/fonts/chillax";
 import { photoSet } from "@/lib/images";
 import { breadcrumbLd, businessLd, faqLd, graph, webPageLd } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
@@ -32,6 +32,16 @@ const img = {
   xray: photos.get("panoramic-dental-x-ray"),
   tools: photos.get("dental-workstation-tools"),
   square: photos.get("carrollton-square-gazebo"),
+};
+const tileAlt: Record<string, string> = {
+  toothbrushes: "Toothbrushes and a tube of toothpaste in a cup",
+  instruments: "A tray of sterilised dental instruments ready for a check-up",
+  aligners: "A clear plastic aligner for straightening teeth",
+  smile: "A dental operating light above the treatment chair",
+  xray: "A panoramic dental X-ray showing a full set of adult teeth",
+  room: "A dental treatment room with the chair ready for a patient",
+  tools: "Dental tools laid out at the workstation beside the chair",
+  handpieces: "Dental handpieces mounted at the treatment unit",
 };
 const tileImage: Record<string, (typeof img)[keyof typeof img]> = {
   toothbrushes: img.toothbrushes,
@@ -184,7 +194,7 @@ export default function DentalPage() {
               >
                 <div className={styles.tile} style={{ background: `var(--field-${t.field})` }}>
                   <div className={`${styles.tilePhoto} ${t.imageKey === "aligners" ? styles.multiply : ""}`}>
-                    <Image src={photo.src} alt="" fill sizes="(min-width: 56rem) 24vw, 46vw" className={styles.cover} />
+                    <Image src={photo.src} alt={tileAlt[t.imageKey] ?? ""} fill sizes="(min-width: 56rem) 24vw, 46vw" className={styles.cover} />
                   </div>
                 </div>
                 <h3 className={styles.tileName}>{t.name}</h3>
@@ -228,7 +238,7 @@ export default function DentalPage() {
         </ol>
       </section>
 
-      {/* Visit planner: the live thing */}
+      {/* Visit planner: time, steps and price for each reason to visit */}
       <section className={`frame ${styles.plan}`} aria-labelledby="plan-title" id="plan">
         <div className={styles.planHead}>
           <h2 id="plan-title" data-reveal>
@@ -316,7 +326,7 @@ export default function DentalPage() {
             </p>
           </div>
           <div className={styles.couponRight}>
-            <LeadForm formId="dental-booking" page={PATH} columns={2} className={styles.couponForm} note="We never share your details. Reply within one working hour." />
+            <LeadForm formId="dental-booking" page={PATH} columns={2} className={styles.couponForm} note="We never share your details. Reply within one business hour." />
           </div>
         </div>
       </section>

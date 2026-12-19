@@ -31,6 +31,9 @@ export type OpeningHours = {
   days: Array<"Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday" | "Saturday" | "Sunday">;
   opens: string; // "08:00"
   closes: string; // "18:00"
+  /** Seasonal hours: the dates they apply between (ISO) */
+  validFrom?: string;
+  validThrough?: string;
 };
 
 export type Division = {
@@ -40,6 +43,8 @@ export type Division = {
   path: `/${string}`;
   /** What it is, in a few words, for menus and cards */
   tagline: string;
+  /** Keyword anchor text for site-wide links (the phrase the page ranks for) */
+  linkLabel: string;
   /** Who it serves and where */
   area: string;
   phone: Phone;
@@ -66,6 +71,7 @@ export const DIVISIONS: Record<DivisionKey, Division> = {
     name: "Larkhaven Dental",
     short: "Dental",
     path: "/dentist-carrollton-tx",
+    linkLabel: "Dentist in Carrollton, TX",
     tagline: "Family, cosmetic and emergency dentistry",
     area: "Carrollton, Texas",
     phone: { display: "(972) 555-0142", e164: "+19725550142" },
@@ -89,6 +95,7 @@ export const DIVISIONS: Record<DivisionKey, Division> = {
     name: "Larkhaven Restoration",
     short: "Water damage",
     path: "/water-damage-restoration-carrollton-tx",
+    linkLabel: "Water damage restoration, Carrollton",
     tagline: "24/7 water damage restoration",
     area: "Carrollton and North Dallas, Texas",
     phone: { display: "(972) 555-0187", e164: "+19725550187" },
@@ -108,8 +115,9 @@ export const DIVISIONS: Record<DivisionKey, Division> = {
     name: "Larkhaven Air",
     short: "Business class",
     path: "/business-class-flights",
+    linkLabel: "Business class flights at 50% off",
     tagline: "Business class flights at half the fare",
-    area: "International travellers, worldwide",
+    area: "Flights from London, Dallas and beyond",
     phone: { display: "020 7946 0321", e164: "+442079460321" },
     email: "travel@larkhaven.example",
     locality: "London",
@@ -126,6 +134,7 @@ export const DIVISIONS: Record<DivisionKey, Division> = {
     name: "Larkhaven Digital",
     short: "Google Ads",
     path: "/google-ads-agency-london",
+    linkLabel: "Google Ads agency, London",
     tagline: "Google Ads management for London businesses",
     area: "London, United Kingdom",
     phone: { display: "020 7946 0958", e164: "+442079460958" },
@@ -145,6 +154,7 @@ export const DIVISIONS: Record<DivisionKey, Division> = {
     name: "Larkhaven Tax & Accounting",
     short: "Accounting",
     path: "/accounting-services-carrollton-tx",
+    linkLabel: "Accountant in Carrollton, TX",
     tagline: "Tax preparation, bookkeeping and planning",
     area: "Carrollton, Texas",
     phone: { display: "(972) 555-0163", e164: "+19725550163" },
@@ -156,7 +166,7 @@ export const DIVISIONS: Record<DivisionKey, Division> = {
     geo: { lat: 32.9756, lng: -96.8899 },
     hours: [
       { days: weekdays, opens: "08:30", closes: "17:30" },
-      { days: ["Saturday"], opens: "09:00", closes: "13:00" },
+      { days: ["Saturday"], opens: "09:00", closes: "13:00", validFrom: "2027-01-02", validThrough: "2027-04-17" },
     ],
     hoursText: ["Mon–Fri 8:30am–5:30pm", "Sat 9am–1pm, January to April"],
     cta: "Book a consultation",

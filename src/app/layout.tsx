@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { ConsentManager } from "@/components/consent/ConsentManager";
-import { sourceSerif, youngSerif } from "@/lib/fonts";
+import { youngSerif } from "@/lib/fonts/brand";
 import { BRAND, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -31,7 +31,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-US" data-scroll-behavior="smooth" className={`${youngSerif.variable} ${sourceSerif.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={youngSerif.variable}>
       <head>
         {/* Marks JS as available before first paint so reveal animations never flash or hide content without JS */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

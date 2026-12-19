@@ -11,7 +11,7 @@ export function Footer({ credits = [] }: { credits?: Credit[] }) {
     <footer className={styles.footer}>
       <div className="frame">
         <div className={styles.footGrid}>
-          <section aria-labelledby="foot-divisions">
+          <div role="group" aria-labelledby="foot-divisions">
             <h2 id="foot-divisions" className={styles.footHead}>
               Our businesses
             </h2>
@@ -19,10 +19,10 @@ export function Footer({ credits = [] }: { credits?: Credit[] }) {
               {DIVISION_LIST.map((d) => (
                 <li key={d.key}>
                   <Link href={d.path} className="link">
-                    {d.name}
+                    {d.linkLabel}
                   </Link>
                   <span className={styles.footMeta}>
-                    {d.area} ·{" "}
+                    {d.name} ·{" "}
                     <a href={telHref(d.phone)} className="link" data-track="call">
                       {d.phone.display}
                     </a>
@@ -30,9 +30,9 @@ export function Footer({ credits = [] }: { credits?: Credit[] }) {
                 </li>
               ))}
             </ul>
-          </section>
+          </div>
 
-          <section aria-labelledby="foot-company">
+          <div role="group" aria-labelledby="foot-company">
             <h2 id="foot-company" className={styles.footHead}>
               Company
             </h2>
@@ -60,9 +60,9 @@ export function Footer({ credits = [] }: { credits?: Credit[] }) {
                 <CookieSettingsButton className={`link ${styles.footButton}`} />
               </li>
             </ul>
-          </section>
+          </div>
 
-          <section aria-labelledby="foot-contact">
+          <div role="group" aria-labelledby="foot-contact">
             <h2 id="foot-contact" className={styles.footHead}>
               Head office
             </h2>
@@ -79,7 +79,7 @@ export function Footer({ credits = [] }: { credits?: Credit[] }) {
                 {BRAND.email}
               </a>
             </address>
-          </section>
+          </div>
         </div>
 
         <p className={styles.disclaimer}>{BRAND.disclaimer}</p>

@@ -13,12 +13,12 @@ import styles from "../group.module.css";
 export type Thumbs = Partial<Record<DivisionKey, { src: string; alt: string }>>;
 
 const NEXT: Record<FormId, string> = {
-  "dental-booking": "The front desk at Larkhaven Dental will call to confirm your visit within one working hour.",
+  "dental-booking": "The front desk at Larkhaven Dental will call to confirm your visit within one business hour.",
   "water-emergency": "A Larkhaven Restoration coordinator will call you back within 10 minutes, any hour. If water is still running, call now.",
   "air-quote": "The travel desk will email both fares, the airline's and ours, within two hours.",
   "ads-audit": "A Larkhaven Digital specialist will review your account, tracking and landing pages and reply within two working days.",
-  "tax-consult": "Larkhaven Tax & Accounting will reply within one working day with a time for your free consultation.",
-  "contact-general": "We'll pass your message to the right team and reply within one working day.",
+  "tax-consult": "Larkhaven Tax & Accounting will reply within one business day with a time for your free consultation.",
+  "contact-general": "We'll pass your message to the right team and reply within one business day.",
 };
 
 const KEY_BY_SERVICE: Record<string, Division> = Object.fromEntries(DIVISION_LIST.map((d) => [d.key, d]));
@@ -35,12 +35,12 @@ function Body({ id, division, thumbs }: { id: FormId; division?: Division; thumb
   return (
     <div className={styles.thanksInner}>
       <h1 id="thanks-title" className={styles.bigTitle}>
-        <span data-reveal>Thank you.</span>
-        <span data-reveal style={{ "--d": "80ms" } as CSSProperties}>
+        <span className="rise-in">Thank you. </span>
+        <span className="rise-in" style={{ "--d": "80ms" } as CSSProperties}>
           It&apos;s with us.
         </span>
       </h1>
-      <p className={styles.heroLead} data-reveal style={{ "--d": "160ms" } as CSSProperties}>
+      <p className={`${styles.heroLead} rise-in`} style={{ "--d": "160ms" } as CSSProperties}>
         {NEXT[id]}
       </p>
       <p className={styles.thanksActions} data-reveal style={{ "--d": "220ms" } as CSSProperties}>

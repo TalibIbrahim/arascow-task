@@ -1,8 +1,7 @@
 /*
- * Larkhaven Restoration
- * Direction: borrowed category. A water-damage company dressed like a
- * severe-weather bulletin: shouted condensed capitals, hi-vis orange on black,
- * square corners, blunt facts. The orange is kept for action and alarm.
+ * Larkhaven Restoration.
+ * Set like a severe-weather bulletin: condensed capitals, safety orange,
+ * hard edges. The call to action never leaves the screen.
  */
 
 .cover {
@@ -202,7 +201,7 @@
   }
 }
 
-/* ---------- The live thing: water timeline ---------- */
+/* ---------- Water timeline ---------- */
 
 .now {
   padding-top: var(--section-gap);
@@ -850,8 +849,9 @@
 }
 
 .dispatchForm {
-  --field-bg: #262626;
-  --field-ink: #f2f2f2;
+  /* Light fields on the dark panel: an emergency form must be unmissable */
+  --field-bg: #f2f2f2;
+  --field-ink: #111111;
   --field-radius: 0;
   --label-ink: #f2f2f2;
   --error: #ff8a5c;
@@ -874,7 +874,6 @@
     grid-column: 1 / 7;
     width: auto;
     height: auto;
-    margin: 0 -10% 0 0;
   }
   .closePanel {
     grid-column: 7 / 13;

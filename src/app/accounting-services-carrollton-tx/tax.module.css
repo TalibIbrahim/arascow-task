@@ -1,8 +1,8 @@
 /*
- * Larkhaven Tax & Accounting
- * Direction: quiet instrument. Everything hangs on one vertical alignment
- * (--axis), the page is mostly composed space, sections are separated only by
- * space, photographs are greyscale, and green is spent on one thing a screen.
+ * Larkhaven Tax & Accounting.
+ * Everything hangs on one vertical alignment (--axis), sections are
+ * separated by space alone, photographs are greyscale, and the green is
+ * kept for the one thing on each screen that needs it.
  */
 
 .cover {
@@ -11,6 +11,7 @@
 }
 
 .hero,
+.services,
 .about,
 .process,
 .faq,
@@ -20,6 +21,7 @@
 
 @media (min-width: 56rem) {
   .hero,
+  .services,
   .about,
   .process,
   .faq,
@@ -456,6 +458,7 @@
   }
   .builderField {
     order: 0;
+    grid-row: 1;
     grid-column: 1 / 7;
     position: sticky;
     top: var(--header-h);
@@ -470,6 +473,7 @@
     padding: 2rem;
   }
   .builderColumn {
+    grid-row: 1;
     grid-column: 8 / 13;
     padding: 4.5rem var(--margin) 0 0;
     gap: 0;
@@ -484,6 +488,65 @@
   }
   .blockLine {
     font-size: clamp(1.625rem, 2vw, 2rem);
+  }
+}
+
+/* ---------- Services: one row each, name, what it is, what it costs ---------- */
+
+.services {
+  display: grid;
+  gap: 2rem;
+  margin-top: var(--section-gap);
+  padding-inline: var(--axis) var(--margin);
+}
+
+.servicesTitle {
+  font-weight: 400;
+  font-size: 1.75rem;
+}
+
+.serviceList {
+  display: grid;
+  gap: 1.75rem;
+  max-width: 980px;
+}
+
+.serviceRow {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.serviceName {
+  font-family: var(--text);
+  font-weight: 500;
+  font-size: 1.3125rem;
+  letter-spacing: -0.01em;
+}
+
+.serviceRow p {
+  max-width: 52ch;
+  color: var(--muted);
+}
+
+.servicePrice {
+  font-weight: 500;
+}
+
+@media (min-width: 56rem) {
+  .servicesTitle {
+    font-size: 2rem;
+  }
+  .serviceList {
+    gap: 2.25rem;
+  }
+  .serviceRow {
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) auto;
+    column-gap: 3rem;
+    align-items: baseline;
+  }
+  .servicePrice {
+    text-align: right;
+    white-space: nowrap;
   }
 }
 
@@ -583,7 +646,7 @@
   margin-bottom: 2rem;
 }
 
-/* The signature move: three records of bookkeeping crossfading slowly */
+/* Three records of bookkeeping, crossfading slowly */
 .fade {
   position: relative;
   aspect-ratio: 16 / 9;

@@ -1,17 +1,15 @@
 import type { Faq } from "@/lib/schema";
 
 /*
- * Larkhaven Tax & Accounting — copy deck.
- * Direction: quiet instrument. One column, one alignment, exact demonstrations.
- * Idea: the tax calendar is the material. Dates are what a small business
- * owner worries about, so the page opens on the next one, counted in days.
- * Live thing: build your own quote; the engagement card on the left updates.
+ * Larkhaven Tax & Accounting: page copy (US English).
+ * Deadlines are the 2027 federal and Texas dates, already moved off
+ * weekends and holidays; fees feed the quote builder and the FAQ.
  */
 
 export const taxMeta = {
-  title: "Accountant in Carrollton, TX | Tax Preparation & Bookkeeping | Larkhaven",
+  title: "Accountant in Carrollton, TX | Tax Preparation & Bookkeeping",
   description:
-    "Accounting and tax in Carrollton, Texas: individual and business tax returns, monthly bookkeeping, payroll and Texas franchise tax reports, with fixed fees agreed before work starts.",
+    "Tax preparation, bookkeeping, payroll and Texas franchise tax for families and small businesses in Carrollton, TX. Fixed fees agreed before work starts.",
 };
 
 export const hero = {
@@ -71,8 +69,9 @@ export const builder = {
 
 export const about = {
   paragraph:
-    "Larkhaven Tax & Accounting works from an office a short walk from the square in Downtown Carrollton. We prepare returns for families and keep the books for small businesses across Carrollton, Farmers Branch, Addison and Coppell, and you talk to the same accountant every year.",
+    "Larkhaven Tax & Accounting works from an office a short walk from the square in Downtown Carrollton. We prepare returns for families and keep the books for small businesses across Carrollton, Farmers Branch, Addison and Coppell, and you talk to the same accountant every year. Marcus Ellison, CPA, has prepared Texas returns for fourteen years and signs every return we file.",
   facts: [
+    { label: "Your accountant", value: "Marcus Ellison, CPA" },
     { label: "Office", value: "Downtown Carrollton, TX 75006" },
     { label: "Hours", value: "Mon–Fri 8:30am–5:30pm" },
     { label: "Tax season", value: "Saturdays 9am–1pm, Jan to Apr" },
@@ -120,6 +119,47 @@ export const process = {
   ],
 };
 
+export const services = {
+  heading: "Our accounting services",
+  items: [
+    {
+      name: "Tax preparation",
+      body: "Federal returns for individuals, sole proprietors, partnerships and S- and C-corporations, filed electronically.",
+      price: "From $350",
+    },
+    {
+      name: "Bookkeeping",
+      body: "Bank and card accounts reconciled every month in QuickBooks Online or Xero, with a profit and loss statement you can read.",
+      price: "From $250 a month",
+    },
+    {
+      name: "Business accounting",
+      body: "Year-end accounts, balance sheets and the figures your bank or lender asks for when you apply for credit.",
+      price: "Quoted after consultation",
+    },
+    {
+      name: "Tax planning",
+      body: "Quarterly estimates worked out for you, an S-corporation analysis when profits grow, and a mid-year check so April holds no surprises.",
+      price: "Quoted after consultation",
+    },
+    {
+      name: "Payroll",
+      body: "Paychecks, federal deposits, Forms 941 and 940, year-end W-2s and Texas Workforce Commission reports.",
+      price: "From $60 a month",
+    },
+    {
+      name: "Texas franchise tax",
+      body: "The annual franchise tax report or information report that every Texas LLC and corporation files in May.",
+      price: "$150 a year",
+    },
+    {
+      name: "IRS letters and back taxes",
+      body: "Late returns prepared, payment plans set up and IRS notices answered on your behalf.",
+      price: "Quoted after consultation",
+    },
+  ],
+};
+
 export const faqs: Faq[] = [
   {
     q: "How much does tax preparation cost in Carrollton?",
@@ -131,7 +171,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "Do I have to file a Texas franchise tax report?",
-    a: "Yes, if you have an LLC or corporation in Texas. Most small businesses owe no franchise tax because their revenue is under the threshold, but they still file an information report by May 15 each year.",
+    a: "Yes, if you have an LLC or corporation in Texas. Most small businesses owe no franchise tax because their revenue is under the threshold, but they still file an information report by May 15 each year, or the next business day when the 15th falls on a weekend.",
   },
   {
     q: "Should my LLC elect S-corporation status?",
@@ -153,5 +193,5 @@ export const faqs: Faq[] = [
 
 export const contact = {
   prompt: ["Tax season is easier booked early.", "Tell us what you need."],
-  next: "We reply within one working day with a time for your free consultation.",
+  next: "We reply within one business day with a time for your free consultation.",
 };

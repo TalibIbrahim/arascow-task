@@ -59,46 +59,6 @@ export function QuoteBuilder(p: Props) {
 
   return (
     <section className={styles.builder} aria-labelledby={`${id}-title`}>
-      <div className={styles.builderField}>
-        <div className={styles.card} data-ui aria-live="polite">
-          <h3 className={styles.cardTitle}>Your quote</h3>
-          <dl className={styles.cardLines}>
-            <div>
-              <dt>{entity.form}</dt>
-              <dd className="tabular">{usd.format(entity.base)}</dd>
-            </div>
-            {books ? (
-              <div>
-                <dt>Monthly bookkeeping</dt>
-                <dd className="tabular">{usd.format(p.bookkeeping)}/mo</dd>
-              </div>
-            ) : null}
-            {staff > 0 ? (
-              <div>
-                <dt>
-                  Payroll, {staff} {staff === 1 ? "employee" : "employees"}
-                </dt>
-                <dd className="tabular">{usd.format(payroll)}/mo</dd>
-              </div>
-            ) : null}
-            {franchise ? (
-              <div>
-                <dt>Texas franchise tax report</dt>
-                <dd className="tabular">{usd.format(p.franchise)}</dd>
-              </div>
-            ) : null}
-          </dl>
-          <div className={styles.cardTotal}>
-            <span>First year</span>
-            <strong className="tabular">{usd.format(firstYear)}</strong>
-          </div>
-          <a href="#consult" className="btn" onClick={send}>
-            Send me this quote
-          </a>
-          <p className={styles.cardNote}>{p.note}</p>
-        </div>
-      </div>
-
       <div className={styles.builderColumn}>
         <h2 id={`${id}-title`} className={styles.builderTitle}>
           {p.heading}
@@ -161,6 +121,46 @@ export function QuoteBuilder(p: Props) {
           </label>
         </div>
       </div>
+      <div className={styles.builderField}>
+        <div className={styles.card} data-ui aria-live="polite">
+          <h3 className={styles.cardTitle}>Your quote</h3>
+          <dl className={styles.cardLines}>
+            <div>
+              <dt>{entity.form}</dt>
+              <dd className="tabular">{usd.format(entity.base)}</dd>
+            </div>
+            {books ? (
+              <div>
+                <dt>Monthly bookkeeping</dt>
+                <dd className="tabular">{usd.format(p.bookkeeping)}/mo</dd>
+              </div>
+            ) : null}
+            {staff > 0 ? (
+              <div>
+                <dt>
+                  Payroll, {staff} {staff === 1 ? "employee" : "employees"}
+                </dt>
+                <dd className="tabular">{usd.format(payroll)}/mo</dd>
+              </div>
+            ) : null}
+            {franchise ? (
+              <div>
+                <dt>Texas franchise tax report</dt>
+                <dd className="tabular">{usd.format(p.franchise)}</dd>
+              </div>
+            ) : null}
+          </dl>
+          <div className={styles.cardTotal}>
+            <span>First year</span>
+            <strong className="tabular">{usd.format(firstYear)}</strong>
+          </div>
+          <a href="#consult" className="btn" onClick={send}>
+            Send me this quote
+          </a>
+          <p className={styles.cardNote}>{p.note}</p>
+        </div>
+      </div>
+
     </section>
   );
 }

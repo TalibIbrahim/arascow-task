@@ -12,6 +12,22 @@ function friendly(field: FieldDef): string {
   return field.label.replace(/\s*\(optional\)$/i, "").toLowerCase();
 }
 
+/**
+ * The message for an empty required field. A text field with a short noun
+ * label gets it ("Full name" -> "Please enter your full name"); questions,
+ * long labels and choices get a plain message, since the error sits right
+ * under the field it belongs to.
+ */
+function missingMessage(field: FieldDef): string {
+  const name = friendly(field).replace(/^your /, "");
+  const isNoun = !field.label.includes("?") && name.split(" ").length <= 3;
+  if (field.type === "select" || field.type === "radio") {
+    // Choice labels read as phrases ("Flying from", "This is for"), so no prefix
+    return "Please choose one of the options";
+  }
+  return isNoun ? `Please enter your ${name}` : "Please fill in this field";
+}
+
 function todayISO(): string {
   return new Date().toISOString().slice(0, 10);
 }
@@ -40,8 +56,7 @@ export function validateForm(def: FormDef, formData: FormData): { ok: boolean; v
 
     if (!value) {
       if (field.required) {
-        errors[field.name] =
-          field.type === "select" || field.type === "radio" ? `Please choose ${friendly(field)}` : `Please enter your ${friendly(field)}`;
+        errors[field.name] = missingMessage(field);
       }
       continue;
     }
@@ -76,7 +91,7 @@ export function validateForm(def: FormDef, formData: FormData): { ok: boolean; v
         break;
       case "select":
       case "radio":
-        if (field.options && !field.options.includes(value)) errors[field.name] = `Please choose ${friendly(field)}`;
+        if (field.options && !field.options.includes(value)) errors[field.name] = "Please choose one of the options";
         break;
       default:
         if (field.pattern && !new RegExp(`^(?:${field.pattern})$`).test(value)) {

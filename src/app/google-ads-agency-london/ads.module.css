@@ -1,8 +1,7 @@
 /*
- * Larkhaven Digital
- * Direction: dense tiles. The page is one packed board: filled tiles on 8px
- * gaps, one 8px radius, General Sans, frost and slate with teal once a screen.
- * Text in tiles sits top-left on 20–24px padding, never centred.
+ * Larkhaven Digital.
+ * One packed board of filled tiles on a tight gutter, like an ads account's
+ * dashboard: numbers large, labels small, no decoration.
  */
 
 .cover {
@@ -224,7 +223,7 @@
     white-space: nowrap;
   }
   .linkRow {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 8px;
   }
   .linkTile {
@@ -763,7 +762,7 @@
 
 .sectorBoard {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
 }
 
@@ -781,7 +780,9 @@
 .sectorTile {
   display: flex;
   align-items: flex-start;
-  aspect-ratio: 3 / 2;
+  /* A height floor, not an aspect ratio: the tiles now hold a sentence,
+     and a ratio would widen the grid to fit it */
+  min-height: 10rem;
   padding: 1rem;
   background: var(--surface);
   border-radius: var(--radius);
@@ -789,6 +790,24 @@
   font-size: 1.25rem;
   line-height: 1.1;
   letter-spacing: -0.02em;
+}
+
+.sectorTile {
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.sectorName {
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.sectorLine {
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.4;
+  letter-spacing: 0;
 }
 
 .sectorTile:nth-child(3n) {
@@ -1066,6 +1085,7 @@
   --field-bg: #f7f9fa;
   --field-ink: #1f3038;
   --label-ink: #ffffff;
+  --note-ink: #ffffff;
   --field-radius: 6px;
   --error: #ffd8cc;
   margin-top: 0.5rem;

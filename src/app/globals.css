@@ -395,3 +395,27 @@ html:has(.theme-air) { background: #e5e1d8; }
 html:has(.theme-digital) { background: #f7f9fa; }
 html:has(.theme-tax) { background: #ebe5e3; }
 html:has(.theme-group) { background: #dfdedb; }
+
+/* Phone and email links in fact lists are single short words: pad their hit
+   area to 44px without moving the text around them */
+main dd a[href^="tel:"],
+main dd a[href^="mailto:"] {
+  display: inline-block;
+  padding-block: 11px;
+  margin-block: -11px;
+}
+
+/* First-screen entrance: transform only, so the text is painted (and counted
+   for LCP) on the first frame instead of waiting for the reveal script */
+@media (prefers-reduced-motion: no-preference) {
+  .rise-in {
+    animation: rise-in 700ms var(--ease-out) both;
+    animation-delay: var(--d, 0ms);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    transform: translateY(24px);
+  }
+}

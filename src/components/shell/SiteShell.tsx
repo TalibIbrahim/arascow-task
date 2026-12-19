@@ -40,7 +40,7 @@ export function SiteShell({
   division,
   actionBar,
   credits,
-  lang,
+  lang = "en-US",
   children,
 }: Props) {
   return (

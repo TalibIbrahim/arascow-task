@@ -1,16 +1,13 @@
 import type { Faq } from "@/lib/schema";
 
 /*
- * Larkhaven Restoration — copy deck.
- * Borrowed category: the severe-weather bulletin. Shouted condensed capitals,
- * hi-vis orange on black, blunt facts, times stated exactly.
- * Idea: the 60-minute promise becomes a live bulletin; the clock on the page
- * shows what water is doing to the house right now.
- * Live thing: "How long has the water been there?" timeline.
+ * Larkhaven Restoration: page copy (US English).
+ * Written for someone standing in water: short sentences, the next action
+ * first, and local facts (Winter Storm Uri, North Texas slab leaks).
  */
 
 export const waterMeta = {
-  title: "Water Damage Restoration Carrollton, TX | 24/7 Emergency | Larkhaven",
+  title: "Water Damage Restoration Carrollton, TX | 24/7 Emergency",
   description:
     "24/7 water damage restoration in Carrollton, TX. Emergency water extraction, structural drying and mold prevention, with a crew at most homes within 60 minutes.",
 };

@@ -22,9 +22,11 @@ export function Header({ current, action, phone, division }: Props) {
   return (
     <header className={styles.header}>
       <div className={`frame ${styles.bar}`}>
-        <Link href="/" className={styles.wordmark} aria-label={`${BRAND.name} home`}>
+        {/* The accessible name starts with the visible text (WCAG 2.5.3) */}
+        <Link href="/" className={styles.wordmark}>
           <span>Larkhaven</span>
           {division ? <span className={styles.division}>{division}</span> : null}
+          <span className="sr-only">{division ? `, ${BRAND.name} home` : " Group home"}</span>
         </Link>
 
         <nav aria-label="Main" className={styles.nav}>

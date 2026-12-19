@@ -11,7 +11,7 @@
   border-radius: 6px;
   /* It floats over the page, so it is allowed one */
   box-shadow: 0 18px 50px -12px rgb(0 0 0 / 0.45); /* taste-skill-ignore: floating dialog */
-  font-family: var(--font-source-serif), Georgia, serif;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   --accent: #f1efe9;
   --accent-ink: #1d1c18;
   --surface: #33312b;
