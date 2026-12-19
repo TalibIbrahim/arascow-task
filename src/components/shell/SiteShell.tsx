@@ -4,6 +4,7 @@ import { Phone } from "lucide-react";
 import { telHref, type Phone as PhoneT } from "@/lib/site";
 import { RevealObserver } from "@/components/RevealObserver";
 import { AttributionCapture } from "@/components/forms/AttributionCapture";
+import { ActionBarWatcher } from "./ActionBarWatcher";
 import { Footer, type Credit } from "./Footer";
 import { Header, type HeaderAction } from "./Header";
 import styles from "./shell.module.css";
@@ -57,7 +58,7 @@ export function SiteShell({
       </main>
       <Footer credits={credits} />
       {actionBar && phone ? (
-        <div className={styles.actionBar} role="region" aria-label="Quick actions">
+        <div id="action-bar" className={styles.actionBar} role="region" aria-label="Quick actions">
           <a href={telHref(phone)} className="btn btn-ink" data-track="call">
             <Phone aria-hidden size={18} /> {actionBar.callLabel}
           </a>
@@ -66,6 +67,7 @@ export function SiteShell({
           </Link>
         </div>
       ) : null}
+      {actionBar && phone ? <ActionBarWatcher targetId="action-bar" /> : null}
       <RevealObserver />
       <AttributionCapture />
     </div>

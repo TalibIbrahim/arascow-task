@@ -182,9 +182,10 @@ textarea.control {
 }
 
 .hp {
+  /* Honeypot field, moved off screen: not a rule */
   position: absolute;
   left: -10000px;
   width: 1px;
-  height: 1px;
+  height: 1px; /* taste-skill-ignore */
   overflow: hidden;
 }

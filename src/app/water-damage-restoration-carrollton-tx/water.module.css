@@ -1,0 +1,886 @@
+/*
+ * Larkhaven Restoration
+ * Direction: borrowed category. A water-damage company dressed like a
+ * severe-weather bulletin: shouted condensed capitals, hi-vis orange on black,
+ * square corners, blunt facts. The orange is kept for action and alarm.
+ */
+
+.cover {
+  object-fit: cover;
+}
+
+.sectionTitle {
+  font-size: var(--step-head);
+  text-transform: uppercase;
+  max-width: 16ch;
+  margin-bottom: 3rem;
+}
+
+/* ---------- Hero: shouted headline, rising photograph ---------- */
+
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  padding: 1.25rem var(--margin) 0;
+  overflow: hidden;
+}
+
+.alertDot {
+  display: inline-block;
+  vertical-align: 0.05em;
+  margin-right: 0.55rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .alertDot {
+    animation: pulse 1.6s var(--ease-in-out) infinite;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+}
+
+.heroTitle {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  text-transform: uppercase;
+  /* Anton is condensed: size so "CARROLLTON, TX" fills the measure on one line */
+  font-size: 15.2vw;
+  line-height: 0.88;
+  letter-spacing: -0.005em;
+  width: 100%;
+}
+
+.mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+
+.maskLine {
+  display: block;
+  white-space: nowrap;
+}
+
+:global(html.js) .maskLine {
+  animation: rise 900ms var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.heroPhoto {
+  position: relative;
+  z-index: 1;
+  width: 72%;
+  aspect-ratio: 3 / 4;
+  max-height: 62svh;
+  margin-top: -1.2vw;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(html.js) .heroPhoto {
+    animation: photoUp 1100ms var(--ease-out) 180ms both;
+  }
+  .heroPhoto img {
+    animation: drift 22s var(--ease-in-out) infinite alternate;
+  }
+}
+
+@keyframes photoUp {
+  from {
+    transform: translateY(14%);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: scale(1.03);
+  }
+  to {
+    transform: scale(1.12) translateY(-2%);
+  }
+}
+
+.heroFlankLeft {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+  width: 100%;
+  padding: 1.75rem 0 0;
+}
+
+.heroFlankLeft p {
+  max-width: 36ch;
+}
+
+.heroButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.heroFlankRight {
+  width: 100%;
+  padding: 1rem 0 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+@media (min-width: 56rem) {
+  .hero {
+    grid-template-columns: 1fr minmax(0, 30vw) 1fr;
+    align-items: end;
+    min-height: calc(100svh - var(--header-h));
+    padding-top: 2rem;
+  }
+  .heroTitle {
+    grid-column: 1 / -1;
+  }
+  .heroTitle {
+    font-size: clamp(5rem, 12.2vw, 12.5rem);
+  }
+  .heroPhoto {
+    grid-column: 2;
+    grid-row: 2;
+    width: 100%;
+    max-height: none;
+    aspect-ratio: auto;
+    height: 52svh;
+    margin-top: -1.6vw;
+    align-self: start;
+  }
+  .heroFlankLeft {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: end;
+    justify-self: start;
+    max-width: 340px;
+    padding: 0 2rem 2rem 0;
+  }
+  .heroFlankRight {
+    grid-column: 3;
+    grid-row: 2;
+    align-self: end;
+    justify-self: end;
+    max-width: 260px;
+    padding: 0 0 2rem 2rem;
+    text-align: right;
+    color: var(--ink);
+    font-size: 1.0625rem;
+  }
+}
+
+/* ---------- The live thing: water timeline ---------- */
+
+.now {
+  padding-top: var(--section-gap);
+}
+
+.timeline {
+  display: grid;
+  gap: 2rem;
+}
+
+.timelineControl {
+  display: grid;
+  gap: 1rem;
+}
+
+.timelineLabel {
+  font-weight: 600;
+  font-size: var(--step-lead);
+}
+
+.range {
+  --fill: 0%;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+}
+
+.range::-webkit-slider-runnable-track {
+  height: 10px;
+  /* Two flat colours with a hard stop: the filled part of the slider (WebKit has no progress pseudo) */
+  background: linear-gradient(to right, var(--accent) var(--fill), var(--surface-2) var(--fill)); /* taste-skill-ignore */
+}
+
+.range::-moz-range-track {
+  height: 10px;
+  background: var(--surface-2);
+}
+
+.range::-moz-range-progress {
+  height: 10px;
+  background: var(--accent);
+}
+
+.range::-webkit-slider-thumb {
+  appearance: none;
+  width: 28px;
+  height: 44px;
+  margin-top: -17px;
+  background: var(--ink);
+  border: 0;
+  transition: transform 160ms var(--ease-out);
+}
+
+.range::-moz-range-thumb {
+  width: 28px;
+  height: 44px;
+  background: var(--ink);
+  border: 0;
+  border-radius: 0;
+}
+
+.range:active::-webkit-slider-thumb {
+  transform: scaleX(0.8);
+}
+
+.range:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.ticks {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+
+.tick,
+.tickOn {
+  min-height: 44px;
+  padding: 0.35rem 0.25rem;
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 0;
+  cursor: pointer;
+  line-height: 1.2;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.tickOn {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.tick:active,
+.tickOn:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tick:hover {
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+}
+
+.timelineOut {
+  display: grid;
+  gap: 4px;
+}
+
+.timelineNow,
+.timelineDo {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+  padding: 1.75rem 1.25rem;
+}
+
+.timelineNow {
+  background: var(--surface);
+}
+
+.timelineDo {
+  background: var(--accent);
+  color: var(--accent-ink);
+  justify-items: start;
+}
+
+.timelineDo :global(.btn) {
+  background: var(--accent-ink);
+  color: var(--accent);
+}
+
+.stageTitle,
+.doTitle {
+  text-transform: uppercase;
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+}
+
+.happening {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.happening li {
+  padding-left: 1.25rem;
+  position: relative;
+}
+
+.happening li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+}
+
+.risk {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.riskBar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  max-width: 300px;
+}
+
+.riskBar span {
+  height: 12px;
+  background: var(--surface-2);
+  transition: background-color 240ms ease;
+}
+
+.riskBar .riskOn {
+  background: var(--accent);
+}
+
+.doList {
+  display: grid;
+  gap: 0.85rem;
+  counter-reset: none;
+  list-style: none;
+}
+
+.doList li {
+  position: relative;
+  padding-left: 2rem;
+  font-weight: 500;
+}
+
+.doList li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.35em;
+  width: 16px;
+  height: 16px;
+  background: var(--accent-ink);
+}
+
+@media (min-width: 56rem) {
+  .timelineOut {
+    grid-template-columns: 7fr 5fr;
+    min-height: 30rem;
+  }
+  .timelineNow,
+  .timelineDo {
+    padding: 2.5rem;
+  }
+  .ticks {
+    font-size: 1rem;
+  }
+}
+
+/* ---------- How it works: a staircase of statements ---------- */
+
+.stairs {
+  padding-top: var(--section-gap);
+}
+
+.stairList {
+  display: grid;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.stair {
+  margin-left: calc(var(--step) * 6vw);
+}
+
+.stairLine {
+  font-family: var(--display);
+  text-transform: uppercase;
+  font-size: clamp(2.25rem, 9.5vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: var(--display-tracking);
+}
+
+.stairAccent {
+  color: var(--accent);
+}
+
+.stairBody {
+  max-width: 34ch;
+  margin-top: 0.75rem;
+}
+
+@media (min-width: 56rem) {
+  .stairList {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 3.5rem 10px;
+  }
+  .stair {
+    margin-left: 0;
+    grid-column: calc(1 + var(--step) * 2) / span 6;
+  }
+  .stairLine {
+    font-size: clamp(3.5rem, 6vw, 6.25rem);
+    white-space: nowrap;
+  }
+}
+
+/* ---------- Services: stacking sheets ---------- */
+
+.sheetsWrap {
+  padding-top: var(--section-gap);
+}
+
+.sheets {
+  display: grid;
+}
+
+.sheet {
+  --band: 52px;
+  position: relative;
+  display: grid;
+  background: var(--sheet-bg, var(--surface));
+  color: var(--sheet-ink, var(--ink));
+}
+
+.sheet:nth-child(5n + 1) {
+  --sheet-bg: #1c1c1c;
+}
+.sheet:nth-child(5n + 2) {
+  --sheet-bg: #ff5a1f;
+  --sheet-ink: #111111;
+}
+.sheet:nth-child(5n + 3) {
+  --sheet-bg: #2a2a2a;
+}
+.sheet:nth-child(5n + 4) {
+  --sheet-bg: #f2f2f2;
+  --sheet-ink: #111111;
+}
+.sheet:nth-child(5n + 5) {
+  --sheet-bg: #363636;
+}
+
+.sheetText {
+  display: flex;
+  flex-direction: column;
+  order: 2;
+}
+
+.sheetName {
+  display: flex;
+  align-items: center;
+  min-height: var(--band);
+  padding: 0 var(--margin);
+  font-size: 1.375rem;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 1;
+}
+
+.sheetBody {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.25rem var(--margin) 2rem;
+}
+
+.sheetBody p {
+  max-width: 40ch;
+}
+
+.sheetBody ul {
+  display: grid;
+  gap: 0.5rem;
+  font-weight: 500;
+}
+
+.sheetBody li {
+  position: relative;
+  padding-left: 1.25rem;
+}
+
+.sheetBody li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+}
+
+.sheetPhoto {
+  position: relative;
+  order: 1;
+  aspect-ratio: 4 / 3;
+  margin-top: var(--band);
+}
+
+/* On a phone the name sits above the photo, inside the visible band */
+@media (max-width: 55.99rem) {
+  .sheet {
+    grid-template-rows: var(--band) auto 1fr;
+  }
+  .sheetText {
+    display: contents;
+  }
+  .sheetName {
+    grid-row: 1;
+  }
+  .sheetPhoto {
+    grid-row: 2;
+    margin-top: 0;
+  }
+  .sheetBody {
+    grid-row: 3;
+  }
+}
+
+@media (min-width: 56rem) {
+  /* Each sheet sticks one band lower than the last and is one band shorter,
+     so every bottom edge lines up and the stack leaves the screen as one. */
+  .sheet {
+    --band: 64px;
+    --stack-h: max(36rem, calc(100svh - var(--header-h)));
+    position: sticky;
+    top: calc(var(--header-h) + var(--i) * var(--band));
+    grid-template-columns: 1fr 1fr;
+    height: calc(var(--stack-h) - var(--i) * var(--band));
+  }
+  .sheetText {
+    order: 0;
+  }
+  .sheetName {
+    font-size: clamp(1.75rem, 2.6vw, 2.75rem);
+  }
+  .sheetBody {
+    padding: 2rem var(--margin) 3rem;
+  }
+  .sheetBody p {
+    font-size: 1.125rem;
+  }
+  .sheetPhoto {
+    order: 0;
+    aspect-ratio: auto;
+  }
+}
+
+/* ---------- Trust: bulletin facts on orange ---------- */
+
+.trust {
+  margin-top: var(--section-gap);
+  padding: 4.5rem 0;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.trustTitle {
+  font-size: var(--step-head);
+  text-transform: uppercase;
+  margin-bottom: 3rem;
+}
+
+.trustList {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem 1.25rem;
+}
+
+.trustList h3 {
+  font-size: clamp(2rem, 1.3rem + 2.6vw, 3.75rem);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.trustList p {
+  max-width: 26ch;
+  font-weight: 500;
+}
+
+@media (min-width: 56rem) {
+  .trust {
+    padding: 7rem 0;
+  }
+  .trustList {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ---------- Coverage: proof as a table ---------- */
+
+.coverage {
+  padding-top: var(--section-gap);
+}
+
+.coverageTitle {
+  display: grid;
+  font-size: var(--step-head);
+  text-transform: uppercase;
+  margin-bottom: 3rem;
+}
+
+.indent {
+  padding-left: 16.6%;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.0625rem;
+}
+
+.table th,
+.table td {
+  padding: 0.95rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.table thead th {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.9375rem;
+}
+
+.table tbody th {
+  font-weight: 600;
+}
+
+.table tbody tr:nth-child(odd) {
+  background: var(--surface);
+}
+
+.table td:last-child,
+.table thead th:last-child {
+  text-align: right;
+}
+
+@media (max-width: 39.99rem) {
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .table tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 0.9rem 0.75rem;
+    gap: 0.2rem 1rem;
+  }
+  .table th,
+  .table td {
+    padding: 0;
+  }
+  .table td:nth-child(2) {
+    grid-row: 2;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+  .table td:last-child {
+    grid-row: 1 / 3;
+    grid-column: 2;
+    align-self: center;
+  }
+}
+
+/* ---------- FAQ: a band per question ---------- */
+
+.faq {
+  margin-top: var(--section-gap);
+}
+
+.faqHead {
+  display: flex;
+  align-items: flex-end;
+  min-height: 30svh;
+  padding-bottom: 2rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.faqHead h2 {
+  font-size: clamp(3.5rem, 14vw, 9rem);
+  text-transform: uppercase;
+}
+
+.faqBand {
+  padding: 2rem 0;
+}
+
+.faqBand:nth-child(even) {
+  background: var(--surface);
+}
+
+.faqGrid {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.faqGrid h3 {
+  font-family: var(--text);
+  font-weight: 600;
+  font-size: 1.375rem;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+.faqGrid p {
+  max-width: 60ch;
+  line-height: 1.5;
+}
+
+@media (min-width: 56rem) {
+  .faqHead {
+    min-height: 40svh;
+    padding-bottom: 2.5rem;
+  }
+  .faqBand {
+    padding: 3.5rem 0;
+  }
+  .faqGrid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 10px;
+  }
+  .faqGrid h3 {
+    grid-column: 1 / 6;
+    font-size: clamp(1.5rem, 1.9vw, 2rem);
+  }
+  .faqGrid p {
+    grid-column: 7 / 13;
+    font-size: 1.125rem;
+  }
+}
+
+/* ---------- Close: the object returns, with the dispatch form ---------- */
+
+.close {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  background: var(--surface);
+  scroll-margin-top: var(--header-h);
+}
+
+.closePhoto {
+  position: relative;
+  order: 2;
+  width: 130%;
+  height: 55svh;
+}
+
+.closePanel {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1.25rem;
+  align-content: center;
+  padding: 3.5rem var(--margin) 2.5rem;
+}
+
+.closeTitle {
+  font-size: clamp(3rem, 13vw, 6rem);
+  text-transform: uppercase;
+}
+
+.closeOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.closeFact {
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+
+.dispatchForm {
+  --field-bg: #262626;
+  --field-ink: #f2f2f2;
+  --field-radius: 0;
+  --label-ink: #f2f2f2;
+  --error: #ff8a5c;
+  margin-top: 0.75rem;
+}
+
+.closeSmall {
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+@media (min-width: 56rem) {
+  .close {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 10px;
+    min-height: 90svh;
+  }
+  .closePhoto {
+    order: 0;
+    grid-column: 1 / 7;
+    width: auto;
+    height: auto;
+    margin: 0 -10% 0 0;
+  }
+  .closePanel {
+    grid-column: 7 / 13;
+    padding: 5rem var(--margin) 5rem 2.5rem;
+  }
+  .closeTitle {
+    font-size: clamp(4rem, 6vw, 6.5rem);
+  }
+}

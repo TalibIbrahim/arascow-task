@@ -70,7 +70,7 @@
   --surface: #ebebe8;
   --surface-2: #e0e0dc;
   --ink: #0b0b0b;
-  --muted: #5c5c58;
+  --muted: #4b4b47;
   --accent: #d0106f;
   --accent-ink: #ffffff;
   --field-1: #97aaf6;
@@ -95,7 +95,7 @@
   --display: var(--font-anton), Impact, "Arial Narrow", sans-serif;
   --text: var(--font-work-sans), system-ui, sans-serif;
   --display-tracking: -0.01em;
-  --display-leading: 0.86;
+  --display-leading: 0.94;
   --step-head: clamp(2.5rem, 1.2rem + 5vw, 5.5rem);
   color-scheme: dark;
 }
@@ -146,6 +146,7 @@
 
 @layer base {
   html {
+    background: var(--bg);
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     scroll-padding-top: calc(var(--header-h) + 1rem);
@@ -157,8 +158,9 @@
     }
   }
 
+  /* The ground is painted by html (matched to the page's theme below) and by
+     the theme wrapper, so body stays transparent. */
   body {
-    background: var(--bg);
     color: var(--ink);
     font-family: var(--text);
     font-size: var(--step-body);
@@ -166,6 +168,13 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+  }
+
+  /* The page shell re-applies text settings so each theme's faces take effect */
+  [data-theme] {
+    font-family: var(--text);
+    font-size: var(--step-body);
+    line-height: 1.55;
   }
 
   h1,

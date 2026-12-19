@@ -182,7 +182,7 @@
   inset: var(--header-h) 0 auto 0;
   width: 100%;
   padding-block: 1.75rem 2.25rem;
-  box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.35);
+  box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.35); /* taste-skill-ignore: floating menu */
 }
 
 .panelTitle {
@@ -438,7 +438,18 @@
   gap: 0.5rem;
   padding: 0.6rem var(--margin) calc(0.6rem + env(safe-area-inset-bottom));
   background: var(--bg);
-  box-shadow: 0 -10px 30px -18px rgb(0 0 0 / 0.4);
+  box-shadow: 0 -10px 30px -18px rgb(0 0 0 / 0.4); /* taste-skill-ignore: fixed bar */
+  transition:
+    transform 260ms var(--ease-out),
+    visibility 0s linear 0s;
+}
+
+.actionBar[data-away] {
+  transform: translateY(110%);
+  visibility: hidden;
+  transition:
+    transform 220ms var(--ease-in-out),
+    visibility 0s linear 220ms;
 }
 
 .actionBar :global(.btn) {
