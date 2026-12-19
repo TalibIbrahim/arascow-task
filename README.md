@@ -83,10 +83,11 @@ The keyword and intent choices for each page are explained in [docs/seo-strategy
   - Server Actions with server-side validation (zod)
   - a honeypot field and a minimum fill time
   - rate limiting per visitor per form, by a salted hash of the IP (Postgres-backed, with an in-memory fallback)
-  - no raw IPs are stored
+  - no raw IPs are stored, and the hash is kept with a lead only when a secret salt is set (a hash with a known salt can be reversed)
 - **Admin:**
   - HTTP Basic Auth with a constant-time comparison, checked in the proxy and again in the page and export route
   - closed with a 404 when no credentials are configured
+  - locked for 10 minutes after 5 wrong passwords from one address; during the lockout even the right password is refused, so guessing learns nothing
   - the CSV export guards against spreadsheet formula injection
 - **Secrets:** read only from environment variables. [`.env.example`](.env.example) lists them all with empty values.
 
@@ -184,4 +185,4 @@ docs/                         competitor research, SEO strategy, requirements ch
 
 ## Credits
 
-The photographs are openly licensed from Wikimedia Commons and Openverse, and none is presented as a Larkhaven location, person or product. Each page credits its own photographs in its footer, and the full list with licences is in [docs/image-credits.md](docs/image-credits.md). Typefaces are from Google Fonts under the SIL Open Font License.
+The photographs are openly licensed from Wikimedia Commons and Openverse, and none is presented as a Larkhaven location, person or product. Each page credits its own photographs in its footer, and the full list with licences is in [docs/image-credits.md](docs/image-credits.md). Typefaces are self-hosted: Young Serif, Source Serif 4, Anton and Work Sans from Google Fonts under the SIL Open Font License, and Chillax, Boska and General Sans from Fontshare under the ITF Free Font License (free for commercial use).

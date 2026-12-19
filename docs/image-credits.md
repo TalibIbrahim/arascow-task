@@ -170,6 +170,7 @@ Images were downloaded at 1920 px wide (Wikimedia's standard thumbnail size) or 
 - Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - Source: https://commons.wikimedia.org/wiki/File:MIAT_787_Business_Class_seat.jpg
 - Size: 1920 × 1280 px
+- Changes: the airline's logo was painted out of the headrest cover, so the photo implies no affiliation with the airline (CC BY 4.0 permits modified versions).
 - Alt: A business class seat with a window, side console and seatbelt in a Boeing 787 cabin.
 
 ### `images/air/wing-above-clouds-sunset.jpg`
