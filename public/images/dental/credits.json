@@ -7,7 +7,7 @@
   "creator": "Harrison Keely",
   "license": "CC BY 4.0",
   "licenseCode": "by",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
   "creditRequired": true,
   "page": "https://commons.wikimedia.org/wiki/File:A_dental_chair_in_a_dentist_clinic_in_North_Carolina,_United_States.jpg",
   "via": "Wikimedia Commons",
@@ -17,7 +17,8 @@
   "bytes": 713554,
   "credit": "\"A dental chair in a dentist clinic in North Carolina, United States\" by Harrison Keely, CC BY 4.0, via Wikimedia Commons",
   "notes": [],
-  "saved": "2026-12-19T08:57:22.104Z"
+  "saved": "2026-12-19T08:57:22.104Z",
+  "alt": "A modern dental treatment room with a reclined beige patient chair, overhead light, and dark wood cabinetry."
  },
  {
   "file": "public/images/dental/dental-instrument-tray.jpg",
@@ -27,7 +28,7 @@
   "creator": "Harrison Keely",
   "license": "CC BY 4.0",
   "licenseCode": "by",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
   "creditRequired": true,
   "page": "https://commons.wikimedia.org/wiki/File:Dental_instruments,_tools,_and_equipment_on_a_tray_in_a_dentist%27s_office.jpg",
   "via": "Wikimedia Commons",
@@ -37,7 +38,8 @@
   "bytes": 568748,
   "credit": "\"Dental instruments, tools, and equipment on a tray in a dentist's office\" by Harrison Keely, CC BY 4.0, via Wikimedia Commons",
   "notes": [],
-  "saved": "2026-12-19T08:57:26.261Z"
+  "saved": "2026-12-19T08:57:26.261Z",
+  "alt": "Sterilised dental hand instruments laid out in a stainless steel cassette on a teal-lined tray."
  },
  {
   "file": "public/images/dental/dental-workstation-tools.jpg",
@@ -47,7 +49,7 @@
   "creator": "Shixart1985",
   "license": "CC BY 2.0",
   "licenseCode": "by",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
   "creditRequired": true,
   "page": "https://commons.wikimedia.org/wiki/File:Dental_tools_and_equipment_arranged_neatly_on_a_clinical_workstation_at_a_modern_dental_clinic.jpg",
   "via": "Wikimedia Commons",
@@ -57,17 +59,18 @@
   "bytes": 899125,
   "credit": "\"Dental tools and equipment arranged neatly on a clinical workstation at a modern dental clinic\" by Shixart1985, CC BY 2.0, via Wikimedia Commons",
   "notes": [],
-  "saved": "2026-12-19T08:57:30.191Z"
+  "saved": "2026-12-19T08:57:30.191Z",
+  "alt": "Dental probes and mirrors standing in a glass beside small bottles on a clinic workstation."
  },
  {
   "file": "public/images/dental/toothbrush-toothpaste.jpg",
   "media": "image",
   "ref": "commons:undefined",
-  "title": "Toothbrush, Toothpaste, Dental Care (571741) (cropped)",
-  "creator": "Steve Buissinne, South Africa",
+  "title": "Toothbrush, Toothpaste, Dental Care (cropped)",
+  "creator": "Steve Buissinne",
   "license": "CC0",
   "licenseCode": "cc0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
   "creditRequired": false,
   "page": "https://commons.wikimedia.org/wiki/File:Toothbrush,_Toothpaste,_Dental_Care_(571741)_(cropped).jpg",
   "via": "Wikimedia Commons",
@@ -75,19 +78,20 @@
   "width": 1920,
   "height": 1570,
   "bytes": 177475,
-  "credit": "\"Toothbrush, Toothpaste, Dental Care (571741) (cropped)\" by Steve Buissinne, South Africa, CC0, via Wikimedia Commons",
+  "credit": "\"Toothbrush, Toothpaste, Dental Care (cropped)\" by Steve Buissinne, CC0, via Wikimedia Commons",
   "notes": [],
-  "saved": "2026-12-19T08:57:34.226Z"
+  "saved": "2026-12-19T08:57:34.226Z",
+  "alt": "Striped toothpaste being squeezed onto the bristles of a yellow toothbrush."
  },
  {
   "file": "public/images/dental/panoramic-dental-x-ray.jpg",
   "media": "image",
   "ref": "commons:undefined",
-  "title": "Opg-2015-02-04",
+  "title": "Opg-2015-02-04 (panoramic dental radiograph)",
   "creator": "MartinThoma",
   "license": "CC0",
   "licenseCode": "cc0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
   "creditRequired": false,
   "page": "https://commons.wikimedia.org/wiki/File:Opg-2015-02-04.jpg",
   "via": "Wikimedia Commons",
@@ -95,9 +99,10 @@
   "width": 1920,
   "height": 1035,
   "bytes": 251591,
-  "credit": "\"Opg-2015-02-04\" by MartinThoma, CC0, via Wikimedia Commons",
+  "credit": "\"Opg-2015-02-04 (panoramic dental radiograph)\" by MartinThoma, CC0, via Wikimedia Commons",
   "notes": [],
-  "saved": "2026-12-19T08:57:38.391Z"
+  "saved": "2026-12-19T08:57:38.391Z",
+  "alt": "A panoramic dental X-ray showing a full set of upper and lower teeth and the jaw."
  },
  {
   "file": "public/images/dental/dental-operating-light.jpg",
@@ -107,7 +112,7 @@
   "creator": "Harrison Keely",
   "license": "CC BY 4.0",
   "licenseCode": "by",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
   "creditRequired": true,
   "page": "https://commons.wikimedia.org/wiki/File:A_dental_operating_light_in_a_modern_dentist%27s_office.jpg",
   "via": "Wikimedia Commons",
@@ -117,7 +122,8 @@
   "bytes": 815239,
   "credit": "\"A dental operating light in a modern dentist's office\" by Harrison Keely, CC BY 4.0, via Wikimedia Commons",
   "notes": [],
-  "saved": "2026-12-19T08:57:42.911Z"
+  "saved": "2026-12-19T08:57:42.911Z",
+  "alt": "An LED dental operating light mounted on an arm below a white ceiling."
  },
  {
   "file": "public/images/dental/clear-aligner.png",
@@ -127,19 +133,20 @@
   "creator": "SmileCareClub",
   "license": "CC BY-SA 4.0",
   "licenseCode": "by-sa",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "creditRequired": true,
   "page": "https://commons.wikimedia.org/wiki/File:SmileCareClub_Aligner.png",
   "via": "Wikimedia Commons",
   "image": "https://upload.wikimedia.org/wikipedia/commons/8/80/SmileCareClub_Aligner.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-  "width": 1920,
-  "height": 1220,
+  "width": 1662,
+  "height": 1056,
   "bytes": 982837,
   "credit": "\"SmileCareClub Aligner\" by SmileCareClub, CC BY-SA 4.0, via Wikimedia Commons",
   "notes": [
    "Share-alike"
   ],
-  "saved": "2026-12-19T08:57:47.041Z"
+  "saved": "2026-12-19T08:57:47.041Z",
+  "alt": "A transparent orthodontic aligner tray shaped to a set of upper teeth, on a white background."
  },
  {
   "file": "public/images/dental/carrollton-square-gazebo.jpg",
@@ -149,7 +156,7 @@
   "creator": "Michael Barera",
   "license": "CC BY-SA 4.0",
   "licenseCode": "by-sa",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "creditRequired": true,
   "page": "https://commons.wikimedia.org/wiki/File:Carrollton_July_2019_11_(Carrollton_Square_gazebo).jpg",
   "via": "Wikimedia Commons",
@@ -161,13 +168,14 @@
   "notes": [
    "Share-alike"
   ],
-  "saved": "2026-12-19T08:57:51.174Z"
+  "saved": "2026-12-19T08:57:51.174Z",
+  "alt": "The white gazebo and flagpole on the lawn of historic Carrollton Square in Carrollton, Texas."
  },
  {
   "file": "public/images/dental/dental-handpieces.jpg",
   "media": "image",
   "ref": "openverse:619df12b-6e43-4293-89d6-078dac7e6987",
-  "title": "Collection of dental instruments attached to a dental chair. There are three tubes, each with a different tip suggesting they are tools for dental procedures. Below them, there’s a tray containing several dental instruments.",
+  "title": "Collection of dental instruments attached to a dental chair",
   "creator": "Nilo Velez",
   "creatorUrl": "https://www.nilovelez.com",
   "date": null,
@@ -181,8 +189,9 @@
   "width": 2048,
   "height": 1536,
   "bytes": 232052,
-  "credit": "\"Collection of dental instruments attached to a dental chair. There are three tubes, each…\" by Nilo Velez, CC0, via WordPress Photo Directory",
+  "credit": "\"Collection of dental instruments attached to a dental chair\" by Nilo Velez, CC0, via WordPress Photo Directory",
   "notes": [],
-  "saved": "2026-12-19T08:57:56.002Z"
+  "saved": "2026-12-19T08:57:56.002Z",
+  "alt": "Dental handpieces and a scaler hanging from the holder of a dental chair, with a small instrument tray behind."
  }
 ]

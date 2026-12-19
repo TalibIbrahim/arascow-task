@@ -17,17 +17,18 @@
   "bytes": 391874,
   "credit": "\"Flooded house interior\" by U.S. Fish and Wildlife Service, Public domain, via Wikimedia Commons",
   "notes": [],
-  "saved": "2026-12-19T09:03:49.161Z"
+  "saved": "2026-12-19T09:03:49.161Z",
+  "alt": "Dining chairs standing in brown floodwater inside a flooded home."
  },
  {
   "file": "public/images/water/leaking-pipe-under-sink.jpg",
   "media": "image",
   "ref": "commons:undefined",
-  "title": "Leaking PVC Pipe Under Sink - P Trap (52842956605)",
+  "title": "Leaking PVC Pipe Under Sink - P Trap",
   "creator": "Tony Webster",
   "license": "CC BY 2.0",
   "licenseCode": "by",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
   "creditRequired": true,
   "page": "https://commons.wikimedia.org/wiki/File:Leaking_PVC_Pipe_Under_Sink_-_P_Trap_(52842956605).jpg",
   "via": "Wikimedia Commons",
@@ -35,9 +36,10 @@
   "width": 1920,
   "height": 1241,
   "bytes": 303031,
-  "credit": "\"Leaking PVC Pipe Under Sink - P Trap (52842956605)\" by Tony Webster, CC BY 2.0, via Wikimedia Commons",
+  "credit": "\"Leaking PVC Pipe Under Sink - P Trap\" by Tony Webster, CC BY 2.0, via Wikimedia Commons",
   "notes": [],
-  "saved": "2026-12-19T09:03:53.495Z"
+  "saved": "2026-12-19T09:03:53.495Z",
+  "alt": "Water dripping from the bottom of a white PVC P-trap under a sink."
  },
  {
   "file": "public/images/water/water-stained-ceiling-tile.jpg",
@@ -47,7 +49,7 @@
   "creator": "Atomicdragon136",
   "license": "CC BY 3.0",
   "licenseCode": "by",
-  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
   "creditRequired": true,
   "page": "https://commons.wikimedia.org/wiki/File:Ceiling_water_damage.jpg",
   "via": "Wikimedia Commons",
@@ -57,7 +59,8 @@
   "bytes": 589286,
   "credit": "\"Ceiling water damage\" by Atomicdragon136, CC BY 3.0, via Wikimedia Commons",
   "notes": [],
-  "saved": "2026-12-19T09:03:58.051Z"
+  "saved": "2026-12-19T09:03:58.051Z",
+  "alt": "A brown water stain spreading across a suspended ceiling tile above a tiled wall."
  },
  {
   "file": "public/images/water/mould-on-ceiling-wall.jpg",
@@ -67,7 +70,7 @@
   "creator": "Alexander Davronov",
   "license": "CC BY-SA 4.0",
   "licenseCode": "by-sa",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "creditRequired": true,
   "page": "https://commons.wikimedia.org/wiki/File:Indoor_Mold.jpg",
   "via": "Wikimedia Commons",
@@ -79,7 +82,8 @@
   "notes": [
    "Share-alike"
   ],
-  "saved": "2026-12-19T09:04:01.737Z"
+  "saved": "2026-12-19T09:04:01.737Z",
+  "alt": "Black mould growing along the join between a white ceiling and wall above a window."
  },
  {
   "file": "public/images/water/drying-equipment-fan-dehumidifier.jpg",
@@ -89,7 +93,7 @@
   "creator": "Raimond Spekking",
   "license": "CC BY-SA 4.0",
   "licenseCode": "by-sa",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "creditRequired": true,
   "page": "https://commons.wikimedia.org/wiki/File:Wasserschaden_K%C3%B6lnisches_Stadtmuseum_Juni_2017-5565.jpg",
   "via": "Wikimedia Commons",
@@ -101,7 +105,8 @@
   "notes": [
    "Share-alike"
   ],
-  "saved": "2026-12-19T09:04:06.244Z"
+  "saved": "2026-12-19T09:04:06.244Z",
+  "alt": "Dehumidifiers and a floor fan drying a water-damaged wooden floor inside a building."
  },
  {
   "file": "public/images/water/winter-storm-uri-north-texas.jpg",
@@ -111,7 +116,7 @@
   "creator": "Ranch9613",
   "license": "CC0",
   "licenseCode": "cc0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
   "creditRequired": false,
   "page": "https://commons.wikimedia.org/wiki/File:Resident_snow_fall_February_13%E2%80%9317,_2021_North_American_winter_storm.jpg",
   "via": "Wikimedia Commons",
@@ -121,17 +126,18 @@
   "bytes": 769656,
   "credit": "\"Resident snow fall February 13–17, 2021 North American winter storm\" by Ranch9613, CC0, via Wikimedia Commons",
   "notes": [],
-  "saved": "2026-12-19T09:04:10.874Z"
+  "saved": "2026-12-19T09:04:10.874Z",
+  "alt": "Snow covering lawns, trucks and brick houses on a North Texas residential street during the February 2021 winter storm."
  },
  {
   "file": "public/images/water/icicles-roof-edge.jpg",
   "media": "image",
   "ref": "commons:undefined",
   "title": "Overhanging snow and icicles 10",
-  "creator": "Ad Meskens You are free to use this picture for any purpose as long as you credit its author, Ad Meskens. Example: © Ad Meskens / Wikimedia Commons If you use this work outside of the Wikimedia projects, a message or a copy is very much appreciated. This image is not in the public domain. A statement such as \"From Wikimedia Commons\" or similar is not by itself sufficient. If you do not provide clear attribution to the author you do not comply with the terms of the file's license and you may not use this file. If you are unable or unwilling to provide attribution you should contact Ad Meskens to negotiate a different license.",
+  "creator": "Ad Meskens",
   "license": "CC BY-SA 4.0",
   "licenseCode": "by-sa",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "creditRequired": true,
   "page": "https://commons.wikimedia.org/wiki/File:Overhanging_snow_and_icicles_10.jpg",
   "via": "Wikimedia Commons",
@@ -139,21 +145,22 @@
   "width": 1920,
   "height": 1440,
   "bytes": 335247,
-  "credit": "\"Overhanging snow and icicles 10\" by Ad Meskens You are free to use this picture for any purpose as long as you credit its author, Ad Meskens. Example: © Ad Meskens / Wikimedia Commons If you use this work outside of the Wikimedia projects, a message or a copy is very much appreciated. This image is not in the public domain. A statement such as \"From Wikimedia Commons\" or similar is not by itself sufficient. If you do not provide clear attribution to the author you do not comply with the terms of the file's license and you may not use this file. If you are unable or unwilling to provide attribution you should contact Ad Meskens to negotiate a different license., CC BY-SA 4.0, via Wikimedia Commons",
+  "credit": "\"Overhanging snow and icicles 10\" by Ad Meskens, CC BY-SA 4.0, via Wikimedia Commons",
   "notes": [
    "Share-alike"
   ],
-  "saved": "2026-12-19T09:04:14.723Z"
+  "saved": "2026-12-19T09:04:14.723Z",
+  "alt": "Icicles hanging from a ledge of frozen snow against a pale winter background."
  },
  {
   "file": "public/images/water/houston-flood-harvey.jpg",
   "media": "image",
   "ref": "commons:undefined",
-  "title": "Hurricane-Tropical Storm Harvey in Houston - August 27 2017 PM (36679761702)",
-  "creator": "R. Crap Mariner from Houston, USA",
+  "title": "Hurricane-Tropical Storm Harvey in Houston - August 27 2017 PM",
+  "creator": "R. Crap Mariner",
   "license": "CC BY 2.0",
   "licenseCode": "by",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
   "creditRequired": true,
   "page": "https://commons.wikimedia.org/wiki/File:Hurricane-Tropical_Storm_Harvey_in_Houston_-_August_27_2017_PM_(36679761702).jpg",
   "via": "Wikimedia Commons",
@@ -161,8 +168,9 @@
   "width": 1920,
   "height": 1440,
   "bytes": 862034,
-  "credit": "\"Hurricane-Tropical Storm Harvey in Houston - August 27 2017 PM (36679761702)\" by R. Crap Mariner from Houston, USA, CC BY 2.0, via Wikimedia Commons",
+  "credit": "\"Hurricane-Tropical Storm Harvey in Houston - August 27 2017 PM\" by R. Crap Mariner, CC BY 2.0, via Wikimedia Commons",
   "notes": [],
-  "saved": "2026-12-19T09:04:19.259Z"
+  "saved": "2026-12-19T09:04:19.259Z",
+  "alt": "Floodwater filling the walkway between brick apartment buildings in Houston after Hurricane Harvey."
  }
 ]

@@ -1,0 +1,624 @@
+/*
+ * Larkhaven Group home
+ * Direction: the page is the object. A filing drawer of five businesses on a
+ * dark ground, then stone paper with near-black ink; one picture at a time is
+ * printed in the group's blue as its only ink, and the same blue fills the
+ * one button.
+ */
+
+.cover {
+  object-fit: cover;
+}
+
+/* A photograph printed in one ink: the blue, on paper */
+.ink {
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.15) brightness(1.05);
+  mix-blend-mode: screen;
+}
+
+/* ---------- Hero: the drawer ---------- */
+
+.hero {
+  --ground: #26251e;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - var(--header-h));
+  background: var(--ground);
+  color: #f1efe9;
+  overflow: hidden;
+}
+
+.heroText {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: 3rem var(--margin) 4rem;
+  text-align: center;
+}
+
+.name {
+  font-size: clamp(4rem, 17vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.lead {
+  max-width: 46ch;
+  font-size: 1.125rem;
+  color: #d9d5cb;
+}
+
+.drawer {
+  display: grid;
+  margin-top: auto;
+  padding-top: 32px;
+}
+
+.folder,
+.front {
+  position: relative;
+  display: block;
+  margin-inline: auto;
+  width: 100%;
+  background: var(--folder);
+  color: var(--folder-ink);
+  text-decoration: none;
+}
+
+.folder {
+  height: 88px;
+}
+
+.tab {
+  position: absolute;
+  top: 0;
+  left: var(--tab-x-sm, 4%);
+  transform: translateY(-100%);
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 1.25rem;
+  background: inherit;
+  color: inherit;
+  font-family: var(--text);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 100%, 0 100%);
+}
+
+.folderLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem var(--margin) 0;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+
+.folderLine svg {
+  flex: none;
+  transition: transform 200ms var(--ease-out);
+}
+
+.folder:nth-child(1) {
+  --tab-x-sm: 4%;
+}
+.folder:nth-child(2) {
+  --tab-x-sm: 34%;
+}
+.folder:nth-child(3) {
+  --tab-x-sm: 58%;
+}
+.folder:nth-child(4) {
+  --tab-x-sm: 6%;
+}
+.folder:nth-child(5) {
+  --tab-x-sm: 40%;
+}
+
+.front {
+  --folder: var(--bg);
+  --folder-ink: var(--ink);
+  --tab-x-sm: 30%;
+  min-height: 132px;
+  padding: 1.5rem var(--margin) 2.5rem;
+}
+
+.frontBtn {
+  width: 100%;
+  --btn-radius: 10px 10px 2px 2px;
+}
+
+/* The drawer slides up a little as the page arrives */
+@media (prefers-reduced-motion: no-preference) {
+  :global(html.js) .folder,
+  :global(html.js) .front {
+    animation: folderIn 700ms var(--ease-out) both;
+    animation-delay: var(--d, 0ms);
+  }
+}
+
+@keyframes folderIn {
+  from {
+    transform: translateY(24px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .folder {
+    transition: transform 240ms var(--ease-out);
+  }
+  .folder:hover {
+    transform: translateY(-10px);
+  }
+  .folder:hover .folderLine svg {
+    transform: translateX(4px);
+  }
+}
+
+.folder:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: -3px;
+}
+
+@media (min-width: 56rem) {
+  .heroText {
+    padding: 3.5rem var(--margin) 2.5rem;
+    gap: 1.25rem;
+  }
+  .name {
+    font-size: clamp(6rem, 10vw, 10rem);
+  }
+  .lead {
+    font-size: 1.25rem;
+  }
+  .folder,
+  .front {
+    width: 86vw;
+  }
+  .folder {
+    height: 84px;
+  }
+  .tab {
+    left: var(--tab-x);
+    height: 40px;
+    padding: 0 1.5rem;
+    font-size: 1.0625rem;
+    clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 100%, 0 100%);
+  }
+  .folderLine {
+    padding: 0.7rem 2rem 0;
+    font-size: 1rem;
+  }
+  .front {
+    --tab-x: 70%;
+    min-height: 120px;
+    padding: 2rem;
+  }
+  .frontBtn {
+    width: auto;
+  }
+}
+
+/* ---------- Index: giant word, filled bars, one preview frame ---------- */
+
+.index {
+  display: grid;
+  gap: 3rem;
+  padding: var(--section-gap) var(--margin) 0;
+}
+
+.indexColumn {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.word {
+  font-size: 23.5cqw;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  margin: 0 0 1.25rem -0.03em;
+}
+
+.bars {
+  display: grid;
+  gap: 6px;
+}
+
+.bar {
+  background: var(--surface);
+  border-radius: 6px;
+  transition: background-color 200ms ease;
+}
+
+.bar summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 56px;
+  padding: 0.6rem 1.1rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.bar summary h3 {
+  font-family: var(--text);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  letter-spacing: 0;
+  line-height: 1.25;
+  transition: color 200ms ease;
+}
+
+.plus {
+  position: relative;
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.plus::before,
+.plus::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 14px;
+  height: 2px;
+  background: currentColor;
+  transition: transform 220ms var(--ease-out);
+}
+
+.plus::after {
+  transform: rotate(90deg);
+}
+
+.bar[open] .plus::after {
+  transform: rotate(0deg);
+}
+
+.panel {
+  display: grid;
+  gap: 1rem;
+  padding: 0 1.1rem 1.25rem;
+}
+
+.inlinePhoto {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--accent);
+  overflow: hidden;
+}
+
+.panel ul {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.panel li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.panel li span:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.panelLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.panelLink svg {
+  transition: transform 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .panelLink:hover svg {
+    transform: translateX(4px);
+  }
+  .bars:has(.bar:hover) .bar:not(:hover) summary h3 {
+    color: var(--muted);
+  }
+}
+
+.preview {
+  display: none;
+}
+
+@media (min-width: 56rem) {
+  .index {
+    grid-template-columns: minmax(0, 600px) minmax(0, 1fr);
+    column-gap: 6vw;
+    align-items: start;
+    padding-inline: var(--margin);
+  }
+  .inlinePhoto {
+    display: none;
+  }
+  .bar summary h3 {
+    font-size: 1.125rem;
+  }
+  .preview {
+    display: block;
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+    aspect-ratio: 4 / 5;
+    background: var(--accent);
+    overflow: hidden;
+  }
+  .previewItem {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 240ms ease;
+  }
+  /* Without a pointer on a row, the open row's picture shows. */
+  .index:not(:has(.bar:hover)):has(.bar:nth-child(1)[open]) .previewItem:nth-child(1),
+  .index:not(:has(.bar:hover)):has(.bar:nth-child(2)[open]) .previewItem:nth-child(2),
+  .index:not(:has(.bar:hover)):has(.bar:nth-child(3)[open]) .previewItem:nth-child(3),
+  .index:not(:has(.bar:hover)):has(.bar:nth-child(4)[open]) .previewItem:nth-child(4),
+  .index:not(:has(.bar:hover)):has(.bar:nth-child(5)[open]) .previewItem:nth-child(5),
+  .index:not(:has(.bar[open])) .previewItem:nth-child(1),
+  /* Pointing at a row brings up its picture at once. */
+  .index:has(.bar:nth-child(1):hover) .previewItem:nth-child(1),
+  .index:has(.bar:nth-child(2):hover) .previewItem:nth-child(2),
+  .index:has(.bar:nth-child(3):hover) .previewItem:nth-child(3),
+  .index:has(.bar:nth-child(4):hover) .previewItem:nth-child(4),
+  .index:has(.bar:nth-child(5):hover) .previewItem:nth-child(5) {
+    opacity: 1;
+  }
+}
+
+/* ---------- Letter: a sheet with a tear-off strip ---------- */
+
+.letterWrap {
+  margin-top: var(--section-gap);
+  padding: 4rem 0 5rem;
+  background: var(--ink);
+}
+
+.sheet {
+  display: grid;
+  gap: 1.1rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+  max-width: 640px;
+  background: #f1f1f0;
+  color: var(--ink);
+}
+
+.monogram {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #f1f1f0;
+  font-family: var(--display);
+  font-size: 1.375rem;
+}
+
+.letterTitle {
+  font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.125rem);
+  line-height: 1.1;
+  margin: 0.5rem 0 0.25rem;
+}
+
+.sheet p {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.sheet mark {
+  background: #c9d8ff;
+  color: inherit;
+  padding: 0 0.15em;
+}
+
+.signName {
+  margin-top: 0.75rem;
+  font-style: italic;
+  font-size: 1.375rem !important;
+  line-height: 1.2 !important;
+}
+
+.signRole {
+  font-size: 0.9375rem !important;
+  color: var(--muted);
+}
+
+.tearOff {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0 auto;
+  max-width: 640px;
+  padding: 1.25rem 1.5rem;
+  background: #f1f1f0;
+  border-top: 5px dotted var(--ink);
+}
+
+.tearOff a:first-child {
+  font-weight: 600;
+  font-size: 1.125rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.tearLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+}
+
+@media (min-width: 56rem) {
+  .letterWrap {
+    padding: 10rem 0;
+  }
+  .sheet {
+    padding: 60px;
+  }
+  .tearOff {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    min-height: 72px;
+    padding: 0.75rem 60px;
+  }
+}
+
+/* ---------- Places: printed on a card ---------- */
+
+.places {
+  display: grid;
+  justify-items: center;
+  height: min(118vw, 640px);
+  padding-top: 4rem;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.card {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  width: 92%;
+  aspect-ratio: 5 / 7;
+  padding: 28px;
+  background: #f1f1f0;
+  transform: rotate(-1deg);
+  text-align: center;
+}
+
+.cardTitle {
+  font-size: 1.375rem;
+  margin-bottom: 0.25rem;
+}
+
+.cardPhoto {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--accent);
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+}
+
+.cardLine {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+@media (min-width: 56rem) {
+  .places {
+    height: 860px;
+    padding-top: 7rem;
+  }
+  .card {
+    width: 56vw;
+    max-width: 820px;
+    padding: 56px;
+    transform: rotate(-1.5deg);
+  }
+  .cardTitle {
+    font-size: 1.75rem;
+  }
+  .cardLine {
+    font-size: 1.3125rem;
+  }
+}
+
+/* ---------- Visit: the head-office card on a photograph ---------- */
+
+.visit {
+  position: relative;
+  display: grid;
+}
+
+.visitPhoto {
+  position: relative;
+  height: 70svh;
+}
+
+.visitCard {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0.9rem;
+  margin: -80px var(--margin) 0;
+  padding: 1.5rem 1.5rem 0;
+  background: #f1f1f0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.visitTitle {
+  font-size: 1.75rem;
+}
+
+.hours {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 1rem;
+}
+
+.hours > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hours dt {
+  color: var(--muted);
+}
+
+.visitPhone {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.visitBtn {
+  margin: 0.5rem -1.5rem 0;
+  min-height: 56px;
+  --btn-radius: 0;
+}
+
+@media (min-width: 56rem) {
+  .visit {
+    display: block;
+    min-height: 100svh;
+    padding: 60px;
+  }
+  .visitPhoto {
+    position: absolute;
+    inset: 0;
+    height: auto;
+  }
+  .visitCard {
+    width: 380px;
+    margin: 0;
+    padding: 32px 32px 0;
+  }
+  .visitBtn {
+    margin: 0.75rem -32px 0;
+    min-height: 52px;
+  }
+}

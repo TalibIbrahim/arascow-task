@@ -1,11 +1,218 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Phone } from "lucide-react";
+import { JsonLd } from "@/components/JsonLd";
 import { SiteShell } from "@/components/shell/SiteShell";
+import { hero, homeMeta, index, letter, office, places } from "@/content/home";
+import { photoSet, type Photo } from "@/lib/images";
+import { graph, organizationLd, webPageLd, websiteLd } from "@/lib/schema";
+import { pageMetadata } from "@/lib/seo";
+import { delay, vars } from "@/lib/style";
+import { BRAND, DIVISIONS, DIVISION_LIST, telHref } from "@/lib/site";
+import adsCredits from "../../public/images/ads/credits.json";
+import airCredits from "../../public/images/air/credits.json";
+import dentalCredits from "../../public/images/dental/credits.json";
+import groupCredits from "../../public/images/group/credits.json";
+import taxCredits from "../../public/images/tax/credits.json";
+import waterCredits from "../../public/images/water/credits.json";
+import styles from "./home.module.css";
+
+export const metadata = pageMetadata({ ...homeMeta, path: "/" });
+
+const sets = {
+  dental: photoSet(dentalCredits),
+  water: photoSet(waterCredits),
+  air: photoSet(airCredits),
+  ads: photoSet(adsCredits),
+  tax: photoSet(taxCredits),
+  group: photoSet(groupCredits),
+};
+const preview: Photo[] = index.entries.map((e) => sets[e.image.folder as keyof typeof sets].get(e.image.name));
+const skyline = sets.group.get("dallas-arts-district-skyline");
+const lobby = sets.group.get("office-lobby");
+const pageCredits = [...preview, skyline, lobby].map((p) => p.credit);
+
+const jsonLd = graph(
+  organizationLd(),
+  websiteLd(),
+  webPageLd({ path: "/", name: homeMeta.title, description: homeMeta.description }),
+);
+
+/* Folder tabs sit at different points along the top edge, like a real drawer. */
+const TAB_X = ["4%", "22%", "41%", "60%", "78%"];
 
 export default function Home() {
   return (
-    <SiteShell theme="group" current="/" action={{ label: "Contact us", href: "/contact" }}>
-      <section className="frame py-24">
-        <h1 className="text-6xl">Larkhaven Group</h1>
+    <SiteShell
+      theme="group"
+      current="/"
+      action={{ label: "Contact us", href: "/contact" }}
+      phone={BRAND.phone}
+      actionBar={{ callLabel: "Call", actionLabel: "Contact us", actionHref: "/contact" }}
+      credits={pageCredits}
+    >
+      <JsonLd data={jsonLd} />
+
+      {/* Hero: the drawer, one folder per business */}
+      <section className={styles.hero} aria-labelledby="home-title">
+        <div className={styles.heroText}>
+          <h1 id="home-title" className={styles.name}>
+            {hero.name}
+          </h1>
+          <p className={styles.lead}>{hero.lead}</p>
+        </div>
+        <nav className={styles.drawer} aria-label="Our businesses">
+          {DIVISION_LIST.map((d, i) => (
+            <Link
+              key={d.key}
+              href={d.path}
+              className={styles.folder}
+              style={vars({ "--folder": d.swatch.bg, "--folder-ink": d.swatch.ink, "--tab-x": TAB_X[i], "--d": `${120 + i * 70}ms` })}
+            >
+              <span className={styles.tab}>{d.short}</span>
+              <span className={styles.folderLine}>
+                <span>{d.tagline}</span>
+                <ArrowRight aria-hidden size={18} />
+              </span>
+            </Link>
+          ))}
+          <div className={styles.front} style={vars({ "--d": "520ms" })}>
+            <span className={`${styles.tab} ${styles.frontTab}`}>{hero.front.tab}</span>
+            <a href="#services" className={`btn ${styles.frontBtn}`}>
+              {hero.front.action}
+            </a>
+          </div>
+        </nav>
+      </section>
+
+      {/* The index: a giant word, filled bars, one preview frame */}
+      <section className={styles.index} id="services" aria-labelledby="home-services">
+        <div className={styles.indexColumn}>
+          <h2 id="home-services" className={styles.word} data-reveal>
+            {index.word}
+          </h2>
+          <div className={styles.bars}>
+            {index.entries.map((e, i) => {
+              const d = DIVISIONS[e.key];
+              return (
+                <details key={e.key} name="home-index" className={styles.bar} open={i === 0} data-reveal style={delay(i * 60)}>
+                  <summary>
+                    <h3>{e.title}</h3>
+                    <span className={styles.plus} aria-hidden="true" />
+                  </summary>
+                  <div className={styles.panel}>
+                    <div className={styles.inlinePhoto}>
+                      <Image src={preview[i].src} alt={e.image.alt} fill sizes="100vw" className={styles.ink} />
+                    </div>
+                    <ul>
+                      {e.items.map((it) => (
+                        <li key={it.name}>
+                          <span>{it.name}</span>
+                          <span className="tabular">{it.price}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <Link href={d.path} className={styles.panelLink}>
+                      Visit {d.name} <ArrowRight aria-hidden size={16} />
+                    </Link>
+                  </div>
+                </details>
+              );
+            })}
+          </div>
+        </div>
+        <div className={styles.preview} aria-hidden="true">
+          {index.entries.map((e, i) => (
+            <div key={e.key} className={styles.previewItem}>
+              <Image src={preview[i].src} alt="" fill sizes="(min-width: 56rem) 40vw, 1px" className={styles.ink} />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* About: the founder's letter on a sheet */}
+      <section className={styles.letterWrap} aria-labelledby="home-letter">
+        <article className={styles.sheet} data-reveal>
+          <div className={styles.monogram} aria-hidden="true">
+            L
+          </div>
+          <h2 id="home-letter" className={styles.letterTitle}>
+            Why one group runs five businesses
+          </h2>
+          {letter.paragraphs.map((p, i) => (
+            <p key={i}>{i === 1 ? <RulesPara text={p} /> : p}</p>
+          ))}
+          <p className={styles.signName} data-reveal>{letter.name}</p>
+          <p className={styles.signRole}>{letter.role}</p>
+        </article>
+        <div className={styles.tearOff} data-reveal style={delay(80)}>
+          <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a>
+          <Link href="/about" className={styles.tearLink}>
+            About the group <ArrowRight aria-hidden size={16} />
+          </Link>
+        </div>
+      </section>
+
+      {/* Proof: the places, printed on a card */}
+      <section className={styles.places} aria-labelledby="home-places">
+        <div className={styles.card}>
+          <h2 id="home-places" className={styles.cardTitle}>
+            {places.heading}
+          </h2>
+          <div className={styles.cardPhoto}>
+            <Image src={skyline.src} alt="The Dallas Arts District skyline on a clear evening" fill sizes="(min-width: 56rem) 50vw, 90vw" className={styles.ink} />
+          </div>
+          {places.lines.map((line, i) => (
+            <p key={i} className={styles.cardLine} data-reveal style={delay(i * 70)}>
+              {line.join(" · ")}
+            </p>
+          ))}
+        </div>
+      </section>
+
+      {/* Contact: the head-office card on a photograph */}
+      <section className={styles.visit} aria-labelledby="home-office" data-hide-bar>
+        <div className={styles.visitPhoto}>
+          <Image src={lobby.src} alt="A bright office lobby with a polished stone floor" fill sizes="100vw" className={styles.cover} />
+        </div>
+        <div className={styles.visitCard} data-reveal>
+          <h2 id="home-office" className={styles.visitTitle}>
+            {office.title}
+          </h2>
+          <p>
+            {BRAND.name}
+            <br />
+            {BRAND.locality}, {BRAND.region} {BRAND.postalCode}
+          </p>
+          <dl className={styles.hours}>
+            {office.hours.map((h) => (
+              <div key={h.days}>
+                <dt>{h.days}</dt>
+                <dd className="tabular">{h.time}</dd>
+              </div>
+            ))}
+          </dl>
+          <a href={telHref(BRAND.phone)} className={styles.visitPhone} data-track="call">
+            <Phone aria-hidden size={16} /> {BRAND.phone.display}
+          </a>
+          <Link href="/contact" className={`btn ${styles.visitBtn}`}>
+            Contact us
+          </Link>
+        </div>
       </section>
     </SiteShell>
+  );
+}
+
+/** The letter's four rules, with the first rule marked like a highlighter. */
+function RulesPara({ text }: { text: string }) {
+  const mark = "The price is in writing before work starts.";
+  const [before, after] = text.split(mark);
+  return (
+    <>
+      {before}
+      <mark>{mark}</mark>
+      {after}
+    </>
   );
 }

@@ -1,0 +1,120 @@
+/* The lead admin: a working screen, quiet and dense. Tables keep their lines here. */
+
+.shell {
+  min-height: 100dvh;
+  padding: 24px clamp(16px, 3vw, 40px) 64px;
+  background: #f4f4f2;
+  color: #1f1e1a;
+  font-family: system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.title {
+  font-family: inherit;
+  font-weight: 650;
+  font-size: 24px;
+  letter-spacing: -0.01em;
+}
+
+.export {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 6px;
+  background: #2456d6;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 20px 0 12px;
+}
+
+.filters a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 6px;
+  background: #e6e5e1;
+  color: inherit;
+  text-decoration: none;
+}
+
+.filters a[aria-current="page"] {
+  background: #1f1e1a;
+  color: #ffffff;
+}
+
+.count,
+.empty {
+  color: #55534b;
+  margin: 12px 0;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  border: 1px solid #dcdbd6;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #ebeae6;
+}
+
+.table th {
+  position: sticky;
+  top: 0;
+  background: #fafaf8;
+  font-weight: 600;
+  font-size: 13px;
+  color: #55534b;
+}
+
+.table a {
+  color: #1d47b3;
+}
+
+.details {
+  display: grid;
+  gap: 2px;
+}
+
+.details span {
+  color: #6b6961;
+}
+
+.message {
+  margin-top: 4px;
+  max-width: 48ch;
+  white-space: pre-wrap;
+}
+
+.page {
+  color: #6b6961;
+  font-size: 13px;
+}
