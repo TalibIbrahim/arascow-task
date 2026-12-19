@@ -1,0 +1,387 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens.
+ * Every component reads roles (ground, surface, ink, muted, accent), never raw colours.
+ * Each page sets its own values with a .theme-* class on its shell, so the shared
+ * header and footer stay structurally identical while taking on that page's identity.
+ */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --font-display: var(--display);
+  --font-text: var(--text);
+  --font-brand: var(--font-young-serif), Georgia, serif;
+}
+
+:root {
+  /* Motion: strong custom curves; UI transitions stay under 300ms. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Type steps (five at most per page) */
+  --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --step-head: clamp(2rem, 1.3rem + 3.2vw, 4rem);
+
+  /* Frame: one pair of outer margins for the whole site */
+  --margin: clamp(1rem, 0.6rem + 1.6vw, 2rem);
+  --section-gap: clamp(5rem, 3rem + 8vw, 11rem);
+  --header-h: 4rem;
+  --radius: 0px;
+
+  /* Parent-brand defaults (overridden per page) */
+  --bg: #dfdedb;
+  --surface: #d3d2ce;
+  --surface-2: #c8c6c1;
+  --ink: #26251e;
+  --muted: #55534b;
+  --accent: #2456d6;
+  --accent-ink: #ffffff;
+  --display: var(--font-young-serif), Georgia, serif;
+  --text: var(--font-source-serif), Georgia, serif;
+  --display-tracking: -0.02em;
+  --display-leading: 0.95;
+}
+
+/* ---------- Themes ---------- */
+
+.theme-group {
+  --bg: #dfdedb;
+  --surface: #d3d2ce;
+  --surface-2: #c8c6c1;
+  --ink: #26251e;
+  --muted: #55534b;
+  --accent: #2456d6;
+  --accent-ink: #ffffff;
+  --display: var(--font-young-serif), Georgia, serif;
+  --text: var(--font-source-serif), Georgia, serif;
+  --step-body: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
+}
+
+.theme-dental {
+  --bg: #f7f7f5;
+  --surface: #ebebe8;
+  --surface-2: #e0e0dc;
+  --ink: #0b0b0b;
+  --muted: #5c5c58;
+  --accent: #d0106f;
+  --accent-ink: #ffffff;
+  --field-1: #97aaf6;
+  --field-2: #a6f0cf;
+  --field-3: #fed878;
+  --field-4: #8fe8ef;
+  --display: var(--font-chillax), ui-rounded, system-ui, sans-serif;
+  --text: var(--font-chillax), ui-rounded, system-ui, sans-serif;
+  --display-tracking: -0.03em;
+  --display-leading: 1;
+  --radius: 18px;
+}
+
+.theme-restoration {
+  --bg: #111111;
+  --surface: #1c1c1c;
+  --surface-2: #262626;
+  --ink: #f2f2f2;
+  --muted: #a3a3a3;
+  --accent: #ff5a1f;
+  --accent-ink: #111111;
+  --display: var(--font-anton), Impact, "Arial Narrow", sans-serif;
+  --text: var(--font-work-sans), system-ui, sans-serif;
+  --display-tracking: -0.01em;
+  --display-leading: 0.86;
+  --step-head: clamp(2.5rem, 1.2rem + 5vw, 5.5rem);
+  color-scheme: dark;
+}
+
+.theme-air {
+  --bg: #e5e1d8;
+  --surface: #dad5ca;
+  --surface-2: #cfc9bc;
+  --ink: #2a1d17;
+  --muted: #5f5047;
+  --accent: #7a1f2b;
+  --accent-ink: #ffffff;
+  --display: var(--font-boska), Georgia, serif;
+  --text: var(--font-boska), Georgia, serif;
+  --display-tracking: -0.02em;
+  --display-leading: 0.95;
+}
+
+.theme-digital {
+  --bg: #f7f9fa;
+  --surface: #ecf0f2;
+  --surface-2: #dfe6e9;
+  --ink: #1f3038;
+  --muted: #55636a;
+  --accent: #0d7480;
+  --accent-ink: #ffffff;
+  --display: var(--font-general-sans), system-ui, sans-serif;
+  --text: var(--font-general-sans), system-ui, sans-serif;
+  --display-tracking: -0.02em;
+  --display-leading: 0.9;
+}
+
+.theme-tax {
+  --bg: #ebe5e3;
+  --surface: #e1dad7;
+  --surface-2: #d6cecb;
+  --ink: #2b2622;
+  --muted: #625955;
+  --accent: #0f7d45;
+  --accent-ink: #ffffff;
+  --display: var(--font-work-sans), system-ui, sans-serif;
+  --text: var(--font-work-sans), system-ui, sans-serif;
+  --display-tracking: -0.035em;
+  --display-leading: 1;
+}
+
+/* ---------- Base ---------- */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--text);
+    font-size: var(--step-body);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--display);
+    letter-spacing: var(--display-tracking);
+    line-height: var(--display-leading);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 0.06em;
+  }
+
+  img,
+  svg,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  /* Numbers that change or align never jitter */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  /* 16px minimum on fields stops iOS zooming into the form */
+  input,
+  select,
+  textarea {
+    font-size: max(16px, 1em);
+  }
+
+  summary {
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+/* ---------- Shared utilities ---------- */
+
+@layer components {
+  .frame {
+    padding-inline: var(--margin);
+    max-width: 1680px;
+    margin-inline: auto;
+    width: 100%;
+  }
+
+  .measure {
+    max-width: 65ch;
+  }
+
+  .sr-only-focusable:not(:focus):not(:focus-within) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Buttons: one fill colour, pressed state confirms the tap */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    min-height: 48px;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--btn-radius, var(--radius));
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: var(--text);
+    font-weight: 600;
+    font-size: var(--step-body);
+    line-height: 1.1;
+    text-decoration: none;
+    cursor: pointer;
+    border: 0;
+    transition:
+      transform 160ms var(--ease-out),
+      background-color 200ms ease,
+      color 200ms ease;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn[aria-disabled="true"],
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+
+  .btn-ink {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .btn-ghost {
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover {
+      background: color-mix(in oklab, var(--accent) 86%, var(--ink));
+    }
+    .btn-ink:hover {
+      background: color-mix(in oklab, var(--ink) 84%, var(--bg));
+    }
+    .btn-ghost:hover {
+      background: var(--surface-2);
+    }
+  }
+
+  .link {
+    text-decoration-line: underline;
+    text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+    transition: text-decoration-color 200ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .link:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+}
+
+/* ---------- Motion layer ----------
+ * Content is visible by default. Only when the inline script has marked the
+ * document as `.js` and motion is allowed do sections start hidden and rise in
+ * as they enter (IntersectionObserver in Reveal). Transform and opacity only.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(var(--rise, 24px));
+    transition:
+      opacity 640ms var(--ease-out),
+      transform 760ms var(--ease-out);
+    transition-delay: var(--d, 0ms);
+  }
+
+  .js [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+  .js [data-reveal].is-in {
+    opacity: 1;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* No JS → never hide anything */
+noscript ~ * [data-reveal] {
+  opacity: 1;
+}
+
+/* Overscroll and safe-area areas match the page's ground */
+html:has(.theme-dental) { background: #f7f7f5; }
+html:has(.theme-restoration) { background: #111111; color-scheme: dark; }
+html:has(.theme-air) { background: #e5e1d8; }
+html:has(.theme-digital) { background: #f7f9fa; }
+html:has(.theme-tax) { background: #ebe5e3; }
+html:has(.theme-group) { background: #dfdedb; }
