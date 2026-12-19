@@ -7,6 +7,7 @@ export type LeadForNotify = {
   name: string;
   email?: string;
   phone?: string;
+  message?: string;
   details: Record<string, string | boolean>;
   attribution: Record<string, string>;
   page?: string;
@@ -41,11 +42,12 @@ export async function notifyLead(lead: LeadForNotify): Promise<void> {
       Email: lead.email,
       Phone: lead.phone,
       ...lead.details,
+      Message: lead.message,
       Page: lead.page,
     };
     const rows = Object.entries(fields)
       .filter(([, v]) => v !== undefined && v !== "" && v !== false)
-      .map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#666">${escapeHtml(k)}</td><td>${escapeHtml(String(v))}</td></tr>`)
+      .map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#666">${escapeHtml(k)}</td><td style="white-space:pre-wrap">${escapeHtml(String(v))}</td></tr>`)
       .join("");
     const source = Object.entries(lead.attribution)
       .map(([k, v]) => `${escapeHtml(k)}=${escapeHtml(v)}`)

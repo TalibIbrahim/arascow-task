@@ -24,7 +24,8 @@ const NEXT: Record<FormId, string> = {
 const KEY_BY_SERVICE: Record<string, Division> = Object.fromEntries(DIVISION_LIST.map((d) => [d.key, d]));
 
 function resolve(formParam: string | null) {
-  const id = (formParam && formParam in FORMS ? formParam : "contact-general") as FormId;
+  // Own keys only: "?form=constructor" must not resolve to a form
+  const id = (formParam && Object.hasOwn(FORMS, formParam) ? formParam : "contact-general") as FormId;
   const division = KEY_BY_SERVICE[FORMS[id].service] as Division | undefined;
   return { id, division };
 }

@@ -20,9 +20,19 @@ export type LeadState = {
 const MIN_FILL_MS = 2500;
 const CORE = new Set(["name", "email", "phone", "message"]);
 
+const SALT = process.env.LEAD_IP_SALT;
+if (!SALT && process.env.NODE_ENV === "production") {
+  console.warn("[lead] LEAD_IP_SALT is not set: IP hashes will not be stored with leads");
+}
+
+/**
+ * A salted hash of the visitor's IP, used for the rate limit. With a public
+ * fallback salt the hash of an IPv4 address could be reversed by trying all
+ * 4.3 billion addresses, so it is only stored with a lead when LEAD_IP_SALT
+ * (a secret) is set.
+ */
 function hashIp(ip: string): string {
-  const salt = process.env.LEAD_IP_SALT ?? "larkhaven-default-salt";
-  return createHash("sha256").update(`${salt}:${ip}`).digest("hex").slice(0, 32);
+  return createHash("sha256").update(`${SALT ?? "larkhaven-rate-limit"}:${ip}`).digest("hex").slice(0, 32);
 }
 
 function str(v: FormDataEntryValue | null, max = 300): string {
@@ -39,7 +49,8 @@ function thankYou(formId: FormId): never {
  */
 export async function submitLead(_prev: LeadState, formData: FormData): Promise<LeadState> {
   const formId = str(formData.get("form_id"), 40) as FormId;
-  const def = FORMS[formId];
+  // Own keys only: "constructor" or "__proto__" must not resolve to a form
+  const def = Object.hasOwn(FORMS, formId) ? FORMS[formId] : undefined;
   if (!def) return { status: "error", message: "This form could not be found. Please refresh the page and try again." };
 
   // 1. Bots: a filled honeypot or an impossibly fast fill gets a normal-looking
@@ -107,7 +118,7 @@ export async function submitLead(_prev: LeadState, formData: FormData): Promise<
         insert into leads (id, form_id, service, name, email, phone, message, details, attribution, page, ip_hash, user_agent)
         values (${lead.id}, ${lead.formId}, ${lead.service}, ${lead.name}, ${lead.email ?? null}, ${lead.phone ?? null},
                 ${lead.message ?? null}, ${JSON.stringify(lead.details)}::jsonb, ${JSON.stringify(lead.attribution)}::jsonb,
-                ${lead.page ?? null}, ${ipHash}, ${h.get("user-agent")?.slice(0, 300) ?? null})`;
+                ${lead.page ?? null}, ${SALT ? ipHash : null}, ${h.get("user-agent")?.slice(0, 300) ?? null})`;
     } catch (err) {
       console.error("[lead] could not store lead", err);
       return {
