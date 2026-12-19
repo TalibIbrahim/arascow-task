@@ -1,0 +1,997 @@
+/*
+ * Larkhaven Air
+ * Direction: the place carries it. Photographs large and uncovered, few
+ * words, paper-coloured pauses. Boska throughout; bone ground, chocolate ink,
+ * claret spent on the button and one large field. Square corners.
+ * The page's artefact is the boarding pass: two fares for the same seat.
+ */
+
+.cover {
+  object-fit: cover;
+}
+
+/* ---------- Hero: the name under a photograph ---------- */
+
+.hero {
+  display: grid;
+  grid-template-rows: 50svh auto;
+}
+
+.heroPhoto {
+  position: relative;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .heroPhoto img {
+    animation: drift 26s var(--ease-in-out) infinite alternate;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.1) translateX(-2%);
+  }
+}
+
+.heroBand {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.25rem var(--margin) 1rem;
+}
+
+.heroRow {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  order: 2;
+}
+
+.heroRow p {
+  max-width: 40ch;
+}
+
+.heroName {
+  font-weight: 400;
+  font-size: 14.5vw;
+  line-height: 0.85;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  padding-bottom: 0.08em;
+  transform-origin: left bottom;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .heroName {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+
+@keyframes settle {
+  to {
+    transform: scale(0.94);
+  }
+}
+
+@media (min-width: 56rem) {
+  .hero {
+    grid-template-rows: 58fr 42fr;
+    height: calc(100svh - var(--header-h));
+    min-height: 34rem;
+  }
+  .heroBand {
+    justify-content: space-between;
+    padding: 1.5rem var(--margin) 1.5rem;
+  }
+  .heroRow {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    order: 0;
+  }
+  .heroName {
+    font-size: 9.3vw;
+    white-space: nowrap;
+    text-wrap: nowrap;
+  }
+}
+
+/* ---------- Fares: statement, then the picker ---------- */
+
+.fares {
+  padding-top: var(--section-gap);
+}
+
+.faresTitle {
+  font-weight: 400;
+  font-size: clamp(2.25rem, 9.5vw, 2.75rem);
+  line-height: 0.98;
+  max-width: 18ch;
+  margin-bottom: 2.5rem;
+}
+
+.picker {
+  display: grid;
+  gap: 2.5rem;
+}
+
+/* The boarding pass */
+.pass {
+  --notch: 14px;
+  display: grid;
+  background: #f3f2ef;
+  color: var(--ink);
+  border-radius: 6px;
+  /* A mask, not a fill: it punches the two notches at the tear line. */
+  mask:
+    radial-gradient(circle var(--notch) at 0 var(--tear), #0000 98%, #000) left / 51% 100% no-repeat, /* taste-skill-ignore */
+    radial-gradient(circle var(--notch) at 100% var(--tear), #0000 98%, #000) right / 51% 100% no-repeat; /* taste-skill-ignore */
+  --tear: 58%;
+  order: 2;
+}
+
+.passMain {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.5rem 1.25rem 1.75rem;
+  border-bottom: 4px dotted var(--bg);
+}
+
+.passRoute {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.passRoute > span {
+  display: grid;
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.passRoute > span:last-child {
+  text-align: right;
+}
+
+.passRoute strong {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.passPlane {
+  color: var(--accent);
+}
+
+.passFacts {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.passFacts dt {
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.passFacts dd {
+  font-weight: 500;
+}
+
+.passStub {
+  display: grid;
+  gap: 0.35rem;
+  justify-items: start;
+  padding: 1.5rem 1.25rem 1.5rem;
+}
+
+.passWas {
+  max-width: 30ch;
+  margin-bottom: 1rem;
+}
+
+.passWas s {
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--accent);
+}
+
+.passLabel {
+  font-family: var(--text);
+  font-weight: 500;
+  font-size: 1.375rem;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.25rem;
+}
+
+.passNow {
+  font-family: var(--display);
+  font-size: clamp(3.5rem, 2.6rem + 3.6vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+}
+
+
+
+/* The routes */
+.routes {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.origins {
+  display: flex;
+  gap: 4px;
+}
+
+.originChoice {
+  position: relative;
+}
+
+.originChoice input,
+.routeRow input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.originChoice span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 1.25rem;
+  background: var(--surface);
+  font-weight: 500;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.originChoice input:checked + span {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.originChoice input:focus-visible + span,
+.routeRow:has(input:focus-visible) {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.originChoice input:active + span {
+  transform: scale(0.97);
+}
+
+.routeList {
+  display: grid;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.routeRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "city fare"
+    "time fare";
+  align-items: center;
+  gap: 0 1rem;
+  min-height: 60px;
+  padding: 0.6rem 0.9rem;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.routeCity {
+  grid-area: city;
+  font-size: 1.25rem;
+}
+
+.routeTime {
+  grid-area: time;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.routeFare {
+  grid-area: fare;
+  text-align: right;
+}
+
+.routeFare s {
+  color: var(--muted);
+  font-size: 1rem;
+  margin-right: 0.35rem;
+}
+
+.routeFare strong {
+  font-weight: 500;
+  font-size: 1.25rem;
+}
+
+.routeRow:has(input:checked) {
+  background: var(--surface);
+}
+
+.routeRow:has(input:checked) .routeCity {
+  font-weight: 500;
+}
+
+.routeRow:has(input:checked) .routeFare strong {
+  color: var(--accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .routeRow:not(:has(input:checked)):hover {
+    background: color-mix(in oklab, var(--surface) 55%, transparent);
+  }
+  .originChoice input:not(:checked):hover + span {
+    background: var(--surface-2);
+  }
+}
+
+.routeNote {
+  font-size: 1rem;
+  color: var(--muted);
+  max-width: 52ch;
+  padding-inline: 0.9rem;
+}
+
+@media (min-width: 56rem) {
+  .faresTitle {
+    font-size: clamp(2.5rem, 4.5vw, 4.25rem);
+    text-indent: 3vw;
+    max-width: none;
+    margin-bottom: 6rem;
+  }
+  .picker {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 10px;
+    align-items: end;
+  }
+  .pass {
+    order: 0;
+    grid-column: 1 / 6;
+    align-self: end;
+  }
+  .routes {
+    grid-column: 7 / 13;
+  }
+  .routeRow {
+    grid-template-columns: 1fr 30% auto;
+    grid-template-areas: "city time fare";
+    padding: 0.55rem 1rem;
+  }
+  .passMain {
+    padding: 2rem 2rem 2.25rem;
+  }
+  .passStub {
+    padding: 1.75rem 2rem 2rem;
+  }
+}
+
+/* ---------- Showcase: band of unequal panels ---------- */
+
+.showcase {
+  padding-top: var(--section-gap);
+}
+
+.showcaseTitle {
+  font-weight: 400;
+  font-size: 1.75rem;
+  margin-bottom: 2rem;
+}
+
+.band {
+  display: flex;
+  flex-wrap: wrap;
+  height: 84svh;
+}
+
+.panel {
+  position: relative;
+  height: 50%;
+  overflow: hidden;
+}
+
+.panel:nth-child(1),
+.panel:nth-child(4) {
+  width: 64%;
+}
+
+.panel:nth-child(2),
+.panel:nth-child(3) {
+  width: 36%;
+}
+
+.panelName {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 0.3rem 0.65rem;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 1.0625rem;
+}
+
+.bandCaption {
+  margin-top: 1rem;
+  color: var(--muted);
+}
+
+@media (min-width: 56rem) {
+  .showcaseTitle {
+    font-size: clamp(2.25rem, 3vw, 2.75rem);
+    padding-left: calc(var(--margin) + (100% - 2 * var(--margin)) / 6);
+    margin-bottom: 4rem;
+  }
+  .band {
+    flex-wrap: nowrap;
+    height: 68svh;
+    min-height: 26rem;
+  }
+  .panel,
+  .panel:nth-child(n) {
+    width: auto;
+    height: auto;
+    flex: var(--g) 1 0;
+    transition: flex-grow 500ms var(--ease-out);
+  }
+  .panelName {
+    left: 24px;
+    bottom: 24px;
+    font-size: 1.375rem;
+  }
+}
+
+@media (min-width: 56rem) and (hover: hover) and (pointer: fine) {
+  .band:hover .panel:hover {
+    flex-grow: 6;
+  }
+}
+
+/* ---------- Included: one scene, stepping statements ---------- */
+
+.scene {
+  position: relative;
+  margin-top: var(--section-gap);
+}
+
+.sceneStage {
+  position: sticky;
+  top: var(--header-h);
+  height: calc(100svh - var(--header-h));
+  overflow: hidden;
+  color: #f3f2ef;
+}
+
+.scenePhoto {
+  position: absolute;
+  inset: 0;
+}
+
+.sceneScrim {
+  position: absolute;
+  inset: 45% 0 0 0;
+  /* A neutral scrim under the text only */
+  background: linear-gradient(to top, rgb(20 14 11 / 0.82), rgb(20 14 11 / 0.55) 70%, rgb(20 14 11 / 0)); /* taste-skill-ignore */
+}
+
+.sceneText {
+  position: absolute;
+  left: var(--margin);
+  right: var(--margin);
+  bottom: 2rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.sceneHeading {
+  font-weight: 400;
+  font-size: 1.875rem;
+  line-height: 1.05;
+}
+
+.sceneList {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 1.1875rem;
+}
+
+.sceneList li {
+  color: #cfc6b8;
+  transition: color 300ms ease, transform 300ms var(--ease-out);
+}
+
+.sceneList .sceneOn {
+  color: #ffffff;
+  transform: translateX(0.5rem);
+}
+
+.sceneMarkers {
+  position: relative;
+  margin-top: calc(-1 * (100svh - var(--header-h)));
+  pointer-events: none;
+}
+
+.sceneMarkers > div {
+  height: 40svh;
+}
+
+@media (min-width: 56rem) {
+  .sceneScrim {
+    inset: 0 0 auto 0;
+    height: 52%;
+    background: linear-gradient(to bottom, rgb(20 14 11 / 0.78), rgb(20 14 11 / 0.5) 60%, rgb(20 14 11 / 0)); /* taste-skill-ignore */
+  }
+  .sceneText {
+    top: 3rem;
+    bottom: auto;
+    justify-items: center;
+    text-align: center;
+  }
+  .sceneHeading {
+    font-size: clamp(2.25rem, 3vw, 2.75rem);
+    margin-bottom: 0.5rem;
+  }
+  .sceneList {
+    font-size: 1.5rem;
+    justify-items: center;
+  }
+  .sceneList .sceneOn {
+    transform: scale(1.04);
+  }
+}
+
+/* ---------- How it works: drag row of moments ---------- */
+
+.how {
+  padding-top: var(--section-gap);
+}
+
+.momentsHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.howTitle {
+  font-weight: 400;
+  font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+}
+
+.momentsButtons {
+  display: none;
+  gap: 6px;
+}
+
+.momentsButtons button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  background: var(--ink);
+  color: var(--bg);
+  border: 0;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out), background-color 180ms ease;
+}
+
+.momentsButtons button:active {
+  transform: scale(0.94);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .momentsButtons button:hover {
+    background: var(--accent);
+  }
+}
+
+.momentsTrack {
+  position: relative;
+  height: 6px;
+  margin-bottom: 2rem;
+}
+
+.momentsTrack::before {
+  content: "";
+  position: absolute;
+  inset: 0 var(--margin);
+  background: var(--surface-2);
+}
+
+.momentsTrack span {
+  position: absolute;
+  left: var(--margin);
+  top: 0;
+  height: 6px;
+  width: 20%;
+  background: var(--ink);
+  transition: transform 120ms linear;
+}
+
+.momentsRow {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  margin-inline: var(--margin);
+  padding: 0 0 1rem;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.momentsRow::-webkit-scrollbar {
+  display: none;
+}
+
+.momentsRow:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.moment {
+  flex: 0 0 72vw;
+  display: flex;
+  flex-direction: column;
+  scroll-snap-align: start;
+}
+
+.moment h3 {
+  font-weight: 500;
+  font-size: 1.1875rem;
+  letter-spacing: 0;
+  margin-bottom: 0.4rem;
+}
+
+.moment p {
+  color: var(--muted);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.momentPhoto {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  margin-top: calc(var(--gap) / 2.5);
+  overflow: hidden;
+}
+
+.terms {
+  display: grid;
+  gap: 1rem;
+  margin-top: 3.5rem;
+}
+
+.terms h3 {
+  font-weight: 500;
+  font-size: 1.375rem;
+}
+
+.terms ul {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 70ch;
+}
+
+.terms li {
+  position: relative;
+  padding-left: 1.4rem;
+}
+
+.terms li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+}
+
+@media (min-width: 56rem) {
+  .momentsButtons {
+    display: flex;
+  }
+  .momentsRow {
+    gap: 32px;
+  }
+  .moment {
+    flex-basis: 280px;
+  }
+  .moment h3 {
+    font-size: 1.125rem;
+  }
+  .momentPhoto {
+    margin-top: var(--gap);
+  }
+  .terms {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 10px;
+    margin-top: 5rem;
+  }
+  .terms h3 {
+    grid-column: 1 / 5;
+  }
+  .terms ul {
+    grid-column: 5 / 12;
+  }
+}
+
+/* ---------- FAQ: questions beside a tall photograph, on the claret field ---------- */
+
+.faq {
+  --ink: #f3f2ef;
+  --muted: #e6d3d0;
+  display: grid;
+  margin-top: var(--section-gap);
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.faqPhotos {
+  position: relative;
+  order: -1;
+  margin-bottom: 4.5rem;
+}
+
+.faqTall {
+  position: relative;
+  aspect-ratio: 4 / 5;
+}
+
+.faqSquare {
+  position: absolute;
+  right: var(--margin);
+  bottom: -3rem;
+  width: 38%;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.faqText {
+  display: grid;
+  gap: 2rem;
+  align-content: start;
+  padding: 0 var(--margin) 3.5rem;
+}
+
+.faqTitle {
+  font-weight: 400;
+  font-size: 1.875rem;
+}
+
+.facts {
+  display: grid;
+  gap: 0.6rem;
+  font-size: 1.0625rem;
+}
+
+.facts > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+}
+
+.facts dt::after {
+  content: ":";
+}
+
+.facts dd {
+  font-weight: 500;
+}
+
+.faqList {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.faqItem summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 48px;
+  padding: 0.5rem 0;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faqItem summary h3 {
+  font-family: var(--text);
+  font-weight: 500;
+  font-size: 1.25rem;
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
+.faqItem p {
+  color: var(--muted);
+  max-width: 54ch;
+  padding-bottom: 1rem;
+}
+
+.chevron {
+  position: relative;
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.chevron::before,
+.chevron::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  width: 9px;
+  height: 2px;
+  background: currentColor;
+  transition: transform 220ms var(--ease-out);
+}
+
+.chevron::before {
+  left: 0;
+  transform: rotate(45deg);
+}
+
+.chevron::after {
+  right: 0;
+  transform: rotate(-45deg);
+}
+
+.faqItem[open] .chevron::before {
+  transform: rotate(-45deg);
+}
+
+.faqItem[open] .chevron::after {
+  transform: rotate(45deg);
+}
+
+.faqActions {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+
+.faqActions :global(.btn) {
+  --accent: #f3f2ef;
+  --accent-ink: #7a1f2b;
+  width: 100%;
+}
+
+@media (min-width: 56rem) {
+  .faq {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 10px;
+    padding-bottom: 80px;
+  }
+  .faqText {
+    grid-column: 1 / 6;
+    padding: 6rem 0 1rem var(--margin);
+  }
+  .faqTitle {
+    font-size: clamp(2.25rem, 3vw, 2.75rem);
+  }
+  .facts {
+    font-size: 1.125rem;
+  }
+  .faqList {
+    gap: 0.75rem;
+  }
+  .faqActions :global(.btn) {
+    width: auto;
+  }
+  .faqPhotos {
+    order: 0;
+    grid-column: 7 / 13;
+    margin: -6rem 0 0;
+  }
+  .faqTall {
+    aspect-ratio: 3 / 4;
+  }
+  .faqSquare {
+    right: auto;
+    left: -40px;
+    bottom: -40px;
+    width: 33%;
+  }
+}
+
+/* ---------- Contact: the quote card on a photograph ---------- */
+
+.contact {
+  position: relative;
+  display: grid;
+  margin-top: var(--section-gap);
+  scroll-margin-top: var(--header-h);
+}
+
+.contactPhoto {
+  position: relative;
+  height: 70svh;
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1rem;
+  margin: -80px var(--margin) 0;
+  padding: 1.5rem 1.25rem;
+  background: #f3f2ef;
+  border-radius: 8px;
+}
+
+.cardTitle {
+  font-weight: 400;
+  font-size: 2rem;
+}
+
+.cardForm {
+  --field-bg: #ffffff;
+  --field-radius: 4px;
+}
+
+.cardForm button[type="submit"] {
+  width: 100%;
+  min-height: 56px;
+}
+
+.cardHours {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 1rem;
+}
+
+.cardHours > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.cardHours dt {
+  color: var(--muted);
+}
+
+.cardHours a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+@media (min-width: 56rem) {
+  .contact {
+    display: block;
+    min-height: 100svh;
+    padding: 60px 60px 60px;
+  }
+  .contactPhoto {
+    position: absolute;
+    inset: 0;
+    height: auto;
+  }
+  .card {
+    width: min(560px, 46vw);
+    margin: 0 0 0 auto;
+    padding: 2rem;
+  }
+}

@@ -1,0 +1,149 @@
+import type { Faq } from "@/lib/schema";
+
+/*
+ * Larkhaven Air — copy deck (UK English; the travel desk is in London).
+ * Direction: the place carries it. Large photographs, few words, long pauses.
+ * Idea: the two fares for the same seat are printed on a boarding pass, the
+ * airline's fare struck through and the half fare beside it.
+ * Live thing: pick where you fly from and to; the boarding pass reprints.
+ */
+
+export const airMeta = {
+  title: "Business Class Flights at 50% Off | Larkhaven Air",
+  description:
+    "50% off every business class ticket we sell: the same seat, flight and date as the airline's own fare, at half the price. Quotes within two hours from our London travel desk.",
+};
+
+export const hero = {
+  name: "Half-price business class",
+  lead: "50% off every business class ticket, on the same flights the airlines sell, for travellers flying from London, Dallas and beyond.",
+};
+
+export type Airport = { code: string; city: string };
+export type Route = { to: Airport; duration: string; stops: string; airlineFare: number; imageKey?: string };
+export type Origin = { id: string; label: string; from: Airport; currency: "GBP" | "USD"; routes: Route[] };
+
+export const origins: Origin[] = [
+  {
+    id: "lon",
+    label: "From London",
+    from: { code: "LHR", city: "London" },
+    currency: "GBP",
+    routes: [
+      { to: { code: "JFK", city: "New York" }, duration: "7h 50m", stops: "Non-stop", airlineFare: 4860, imageKey: "newyork" },
+      { to: { code: "DXB", city: "Dubai" }, duration: "6h 55m", stops: "Non-stop", airlineFare: 3640, imageKey: "dubai" },
+      { to: { code: "SIN", city: "Singapore" }, duration: "13h 05m", stops: "Non-stop", airlineFare: 6280, imageKey: "singapore" },
+      { to: { code: "HND", city: "Tokyo" }, duration: "14h 00m", stops: "Non-stop", airlineFare: 6940, imageKey: "tokyo" },
+      { to: { code: "SYD", city: "Sydney" }, duration: "22h 40m", stops: "1 stop", airlineFare: 8520, imageKey: "sydney" },
+      { to: { code: "CPT", city: "Cape Town" }, duration: "11h 40m", stops: "Non-stop", airlineFare: 5180, imageKey: "capetown" },
+      { to: { code: "CDG", city: "Paris" }, duration: "1h 20m", stops: "Non-stop", airlineFare: 760, imageKey: "paris" },
+    ],
+  },
+  {
+    id: "dfw",
+    label: "From Dallas",
+    from: { code: "DFW", city: "Dallas–Fort Worth" },
+    currency: "USD",
+    routes: [
+      { to: { code: "LHR", city: "London" }, duration: "9h 30m", stops: "Non-stop", airlineFare: 7800 },
+      { to: { code: "HND", city: "Tokyo" }, duration: "13h 40m", stops: "Non-stop", airlineFare: 9600, imageKey: "tokyo" },
+      { to: { code: "CDG", city: "Paris" }, duration: "9h 50m", stops: "Non-stop", airlineFare: 7200, imageKey: "paris" },
+      { to: { code: "DXB", city: "Dubai" }, duration: "15h 15m", stops: "Non-stop", airlineFare: 8900, imageKey: "dubai" },
+      { to: { code: "SYD", city: "Sydney" }, duration: "17h 05m", stops: "Non-stop", airlineFare: 11800, imageKey: "sydney" },
+      { to: { code: "SIN", city: "Singapore" }, duration: "21h 10m", stops: "1 stop", airlineFare: 10400, imageKey: "singapore" },
+      { to: { code: "JFK", city: "New York" }, duration: "3h 45m", stops: "Non-stop", airlineFare: 1480, imageKey: "newyork" },
+    ],
+  },
+];
+
+export const fares = {
+  heading: "Same seat, same flight, half the fare",
+  note: "Sample return fares per person, taxes included, for illustration. We quote live fares for your dates.",
+};
+
+export const showcase = {
+  heading: "Where half price goes",
+  panels: [
+    { imageKey: "tokyo", title: "Tokyo", alt: "Tokyo at night with Tokyo Tower lit orange among the skyscrapers" },
+    { imageKey: "dubai", title: "Dubai", alt: "The Dubai skyline in silhouette at dusk with the Burj Khalifa at its centre" },
+    { imageKey: "sydney", title: "Sydney", alt: "Sydney Opera House on the harbour under a clear sky" },
+    { imageKey: "capetown", title: "Cape Town", alt: "Lion's Head mountain above the Atlantic coast of Cape Town" },
+  ],
+  caption: "Tokyo, Dubai, Sydney and Cape Town, all at half the airline fare in business class.",
+};
+
+export const included = {
+  heading: "What business class includes",
+  statements: [
+    "A seat that becomes a bed",
+    "Lounge access before you fly",
+    "Two checked bags, 32kg each",
+    "Priority check-in and boarding",
+    "Proper meals, served at your seat",
+    "Arrive rested, not wrecked",
+  ],
+};
+
+export const howItWorks = {
+  heading: "How the 50% works",
+  steps: [
+    { title: "You tell us the trip", body: "From, to, dates and how many. A minute on the form below, or call the travel desk.", imageKey: "terminal" },
+    { title: "We find the seat", body: "We check the business seats we have contracted on full-service airlines for your dates.", imageKey: "seat" },
+    { title: "You see both fares", body: "Your quote shows the airline's own fare for that flight beside ours, so you can check it.", imageKey: "wing" },
+    { title: "You pay half", body: "Payment is taken only when the seat is confirmed and the ticket is ready to issue.", imageKey: "sydney" },
+    { title: "A ticket in your name", body: "The airline's e-ticket and booking reference arrive by email, like any ticket.", imageKey: "capetown" },
+    { title: "Then you fly", body: "Choose seats and meals and check in through the airline's own app.", imageKey: "paris" },
+    { title: "We stay on call", body: "Delays or changes, the travel desk answers from 7am to 11pm UK time, every day.", imageKey: "tokyo" },
+  ],
+};
+
+export const terms = [
+  "The 50% is measured against the airline's lowest published business class fare for the same flight, cabin and date, checked when we quote.",
+  "Taxes and airport charges are included on both sides of the comparison.",
+  "It applies to every business class ticket we sell, one-way and return. Seats at this rate are limited on each flight.",
+  "Changes and refunds follow the fare rules, which we show you before you pay.",
+];
+
+export const faqs: Faq[] = [
+  {
+    q: "How can business class be 50% off?",
+    a: "Airlines sell some business seats in advance at contract rates to agents who commit to buying them. We buy those seats and pass the saving on, selling each ticket at half the airline's own published fare for the same flight and date. We don't sell business class at any other price.",
+  },
+  {
+    q: "Is it the same seat as booking with the airline?",
+    a: "Yes. Same aircraft, same cabin, same lounge and baggage allowance. The ticket is issued by the airline in your name, and you manage it in the airline's app like any other booking.",
+  },
+  {
+    q: "Which airlines do you fly with?",
+    a: "Full-service airlines on long-haul routes from London, Dallas–Fort Worth and other major hubs. Your quote names the airline and flight number before you pay anything.",
+  },
+  {
+    q: "Do I still earn air miles?",
+    a: "Usually, yes. You earn at the rate of the fare class on your ticket, which can be lower than a fully flexible fare. We tell you the earning rate with your quote.",
+  },
+  {
+    q: "Can I change or cancel my ticket?",
+    a: "Changes are allowed on most fares for the airline's change fee plus any difference in fare. Refund rules depend on the fare and are shown before you pay.",
+  },
+  {
+    q: "What does business class include?",
+    a: "On long-haul flights: a seat that lies flat, lounge access, two checked bags of up to 32kg each, priority check-in, security and boarding, and full meals. Short-haul business is a better seat, lounge access and priority, but rarely a flat bed.",
+  },
+  {
+    q: "Can you book for a company or a group?",
+    a: "Yes. We book for companies and groups of up to nine on one quote. For larger groups, call the travel desk and we'll split the booking across flights if we need to.",
+  },
+];
+
+export const desk = {
+  facts: [
+    { label: "Travel desk", value: "7am–11pm UK time, every day" },
+    { label: "Quotes", value: "By email within 2 hours" },
+    { label: "Office", value: "London EC2A" },
+  ],
+};
+
+export const quote = {
+  heading: "Get my fare",
+  sentence: "Tell us the trip and we'll send both fares, the airline's and ours, within two hours.",
+};
