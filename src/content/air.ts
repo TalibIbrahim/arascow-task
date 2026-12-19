@@ -9,12 +9,12 @@ import type { Faq } from "@/lib/schema";
 export const airMeta = {
   title: "Business Class Flights at 50% Off | Larkhaven Air",
   description:
-    "50% off every business class ticket: the same seat, flight and date as the airline's own fare, at half the price. Quotes within two hours from London.",
+    "50% off every business class ticket: the same seat, flight and date as the airline's own fare, at half the price. Quotes within two hours from our London desk.",
 };
 
 export const hero = {
-  name: "Half-price business class",
-  offer: "50% off every business class ticket",
+  name: "50% off business class",
+  offer: "On every business class ticket we sell",
   lead: "The same seats on the same flights the airlines sell, at half the airline's own fare, from London, Dallas and beyond.",
 };
 
@@ -137,7 +137,7 @@ export const faqs: Faq[] = [
 export const desk = {
   facts: [
     { label: "Travel desk", value: "7am–11pm UK time, every day" },
-    { label: "Quotes", value: "By email within 2 hours" },
+    { label: "Quotes", value: "By email within two hours" },
     { label: "Office", value: "London EC2A" },
   ],
 };

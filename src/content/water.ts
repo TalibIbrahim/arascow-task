@@ -14,7 +14,7 @@ export const waterMeta = {
 
 export const hero = {
   lines: ["Water damage", "Carrollton, TX"],
-  lead: "Emergency water extraction, structural drying and repairs, 24 hours a day. A crew reaches most Carrollton homes within 60 minutes.",
+  lead: "24/7 water damage restoration: emergency extraction, structural drying and repairs. A crew reaches most Carrollton homes within 60 minutes.",
   fact: "A person answers in three rings, day or night.",
 };
 

@@ -103,7 +103,7 @@ export const places = {
     ["Coppell", "Lewisville", "The Colony"],
     ["Plano", "North Dallas"],
     ["Shoreditch", "the City of London", "Canary Wharf"],
-    ["and travellers flying from London and Dallas–Fort Worth"],
+    ["and business class flights from London and Dallas–Fort Worth"],
   ],
 };
 

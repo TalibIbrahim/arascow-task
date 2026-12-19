@@ -13,7 +13,7 @@ export const taxMeta = {
 };
 
 export const hero = {
-  lines: ["Accounting and tax,", "Carrollton, Texas"],
+  lines: ["Your accountant", "in Carrollton, Texas"],
   lead: "Tax returns, bookkeeping and payroll for families and small businesses in Carrollton and North Dallas, at a fixed fee agreed before we start.",
 };
 

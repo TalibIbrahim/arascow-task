@@ -384,6 +384,7 @@ Images were downloaded at 1920 px wide (Wikimedia's standard thumbnail size) or 
 - Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - Source: https://commons.wikimedia.org/wiki/File:Cathay_Landmark_Office_Lobby_2020.jpg
 - Size: 1920 × 1280 px
+- Changes: a shop's sign and posters at the end of the hall, and their reflection, were softened so the photo shows no brand.
 - Alt: A polished marble office lobby with a slatted metal ceiling, reception desk and security gates.
 
 ### `images/group/dallas-arts-district-skyline.jpg`

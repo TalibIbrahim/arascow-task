@@ -527,10 +527,11 @@
   display: grid;
   gap: 0.5rem;
   font-size: 1.1875rem;
+  font-weight: 500;
 }
 
 .sceneList li {
-  color: #cfc6b8;
+  color: #e2dbd0;
   transition: color 300ms ease, transform 300ms var(--ease-out);
 }
 
@@ -555,9 +556,17 @@
     height: 52%;
     background: linear-gradient(to bottom, rgb(20 14 11 / 0.78), rgb(20 14 11 / 0.5) 60%, rgb(20 14 11 / 0)); /* taste-skill-ignore */
   }
+  /* On desktop the text sits at the top, above the scrim: give it a flat
+     dark panel of its own so it reads on any photograph */
   .sceneText {
     top: 3rem;
     bottom: auto;
+    left: 50%;
+    right: auto;
+    width: min(44rem, calc(100% - 2 * var(--margin)));
+    transform: translateX(-50%);
+    padding: 1.75rem 2rem;
+    background: rgb(20 14 11 / 0.84);
     justify-items: center;
     text-align: center;
   }

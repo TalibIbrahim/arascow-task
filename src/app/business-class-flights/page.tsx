@@ -116,7 +116,6 @@ export default function AirPage() {
           </div>
           <h1 id="air-title" className={styles.heroName}>
             {hero.name}
-            <span className="sr-only"> flights</span>
           </h1>
         </div>
       </section>

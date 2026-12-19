@@ -47,7 +47,7 @@ export type Treatment = {
 export const treatments: Treatment[] = [
   {
     name: "Check-ups and cleanings",
-    fact: "45 minutes, twice a year",
+    fact: "An hour the first time, then 45 minutes twice a year",
     detail: "A hygienist cleans and polishes, the dentist checks every tooth and your gums, and you leave knowing exactly what (if anything) needs attention.",
     imageKey: "toothbrushes",
     field: 2,

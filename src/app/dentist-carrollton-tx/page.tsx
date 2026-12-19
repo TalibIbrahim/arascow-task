@@ -209,6 +209,15 @@ export default function DentalPage() {
           <li className={`${styles.tileItem} ${styles.tileCta}`} data-reveal>
             <a href="#plan" className={styles.tileCtaLink}>
               <span>Not sure what you need?</span>
+              {/* The planner's own prices, so this card can never disagree with it */}
+              <span className={styles.tileCtaList}>
+                {visitOptions.slice(0, 4).map((o) => (
+                  <span key={o.id} className={styles.tileCtaRow}>
+                    <span>{o.label}</span>
+                    <span>{o.price}</span>
+                  </span>
+                ))}
+              </span>
               <span className={styles.tileCtaAction}>
                 See times and prices <ArrowRight aria-hidden size={22} />
               </span>
@@ -276,7 +285,7 @@ export default function DentalPage() {
       </section>
 
       {/* FAQ */}
-      <section className={`frame ${styles.faq}`} aria-labelledby="dental-faq">
+      <section className={`frame ${styles.faq}`} aria-labelledby="dental-faq" data-hide-bar>
         <h2 id="dental-faq" className={styles.faqTitle}>
           Common questions
         </h2>

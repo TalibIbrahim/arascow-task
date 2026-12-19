@@ -665,6 +665,20 @@
   }
 }
 
+/* Without motion, show one whole phrase rather than a frozen, cut-off strip */
+@media (prefers-reduced-motion: reduce) {
+  .marqueeTrack {
+    width: auto;
+    padding-inline: var(--margin);
+  }
+  .marqueeTrack span {
+    white-space: normal;
+  }
+  .marqueeTrack span:nth-child(n + 2) {
+    display: none;
+  }
+}
+
 @keyframes marquee {
   to {
     transform: translateX(-50%);

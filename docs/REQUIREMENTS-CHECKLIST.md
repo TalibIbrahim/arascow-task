@@ -40,7 +40,7 @@ Status: ✅ done · 🟡 partly done, see the note · ⏳ waiting on deployment.
 | D3 | Subtle animation and hover effects | ✅ | Scroll reveals, hero entrances and hover feedback. Hover effects apply only on devices that can hover. |
 | D4 | Smooth scrolling and transitions | ✅ | Smooth in-page scrolling and CSS transitions on interactive elements. `prefers-reduced-motion` is respected. |
 | D5 | Professional icons and good images | ✅ | Lucide icons. Openly licensed photographs (Wikimedia Commons, Openverse) served through `next/image`. |
-| D6 | Strong heroes and clear CTAs | ✅ | Every hero states the service and the place and carries one primary action. A call bar stays on screen on phones. |
+| D6 | Strong heroes and clear CTAs | ✅ | Every hero states the service and the place and carries one primary action. On phones a call bar takes over once the hero's own buttons have scrolled away. |
 | D7 | Easy navigation with consistent spacing and hierarchy | ✅ | A shared header with a Services menu, a skip link, and spacing set by tokens. |
 | D8 | Same header and footer everywhere | ✅ | `src/components/shell/`. The structure is shared; each page's colours pass through to it. |
 | D9 | Each service page has its own look | ✅ | Its own palette, typefaces and composition. See the README for each page's direction. |

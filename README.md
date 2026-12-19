@@ -51,7 +51,7 @@ Plus a privacy policy, a `/thank-you` page (not indexed) and a custom 404.
 - **Content:**
   - every page answers the questions people actually search ("Can I see a dentist today in Carrollton?", "How can business class be 50% off?")
   - local facts that can be checked: Winter Storm Uri, Texas has no state income tax, the franchise tax report each May, the IICRC S500 drying standard, the EPA's 24–48 hour mold window
-  - UK English on the London and travel pages (`lang="en-GB"`), US English on the Texas pages
+  - UK English on the London and travel pages (`lang="en-GB"` on their content and `og:locale en_GB`; the document itself is a generic `en`, since one root layout serves both), US English on the Texas pages
 
 The keyword and intent choices for each page are explained in [docs/seo-strategy.md](docs/seo-strategy.md), with a 90-day plan for a real client.
 
@@ -63,7 +63,7 @@ The keyword and intent choices for each page are explained in [docs/seo-strategy
   - website and spend for the ads agency
   - entity type and services for the accountant
 - **The live tools feed the forms.** The fare picker, budget estimator and quote builder prefill the form with the visitor's choices, so a lead arrives with its context.
-- **A call bar on phones** with tap-to-call. It hides while a form or the footer is on screen, so it never covers a submit button.
+- **A call bar on phones** with tap-to-call. It stays out of the way while the hero, a form or the footer is on screen, since each has its own call to action, so it never covers one.
 - **Attribution on every lead:** landing page, referrer, UTM tags and the Google Ads click ID (`gclid`).
 - **Where leads go:** they're stored in Neon Postgres, readable at a password-protected `/admin/leads` page with a CSV export, and optionally emailed (Resend) or posted to a webhook (Zapier, Make or a CRM).
 - **Analytics:** GA4 `generate_lead` (once per send) and `click_to_call` events, behind Consent Mode v2.
@@ -128,7 +128,7 @@ Lighthouse itself could not run here: Chrome 159 records a trace Lighthouse 12/1
 **Responsive:**
 - 11 routes × 6 widths (360, 390, 768, 1024, 1440, 1920): no horizontal overflow, no text cut off, no broken images, no console errors.
 - The mobile menu opens, closes with Escape and returns focus.
-- The phone call bar hides itself before it can cover a form or the footer.
+- The phone call bar stays hidden while the hero, a form or the footer is on screen.
 
 **Links:** 9 internal pages and 33 in-page anchors, none broken.
 

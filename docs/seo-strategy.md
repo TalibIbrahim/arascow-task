@@ -62,7 +62,7 @@ Titles are kept to 60 characters or fewer so Google doesn't cut them off, with t
 - **Why it can rank:**
   - It shows real comparisons, the airline's fare against the half fare, per route and from two origins (London in GBP, Dallas in USD).
   - Its FAQ answers the doubt that stops people booking ("How can business class be 50% off?").
-- **Language:** UK English, with `lang="en-GB"` and `og:locale en_GB`.
+- **Language:** UK English, with `lang="en-GB"` on the page content and `og:locale en_GB`.
 - **Schema:** `TravelAgency` with a `makesOffer` Offer describing the 50% discount, plus `FAQPage` and breadcrumbs.
 
 ### Google Ads agency, London

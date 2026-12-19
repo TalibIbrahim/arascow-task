@@ -82,7 +82,7 @@ export function ConsentManager() {
           <label className={styles.choice}>
             <input type="checkbox" checked={ads} onChange={(e) => setAds(e.target.checked)} />
             <span>
-              Advertising <small>Measures which Google Ads lead to enquiries.</small>
+              Advertising <small>Measures which Google Ads lead to a call or a form.</small>
             </span>
           </label>
         </fieldset>

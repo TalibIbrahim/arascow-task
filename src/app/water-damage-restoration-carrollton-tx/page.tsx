@@ -81,7 +81,7 @@ export default function WaterPage() {
             <span key={line} className={styles.mask}>
               <span className={styles.maskLine} style={delay(i * 110)}>
                 {line}
-                {i === 0 ? <span className="sr-only"> restoration</span> : " "}
+                {" "}
               </span>
             </span>
           ))}

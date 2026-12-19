@@ -71,7 +71,10 @@
 .mask {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.04em;
+  /* Room below the baseline for the comma's tail; the negative margin keeps
+     the lines as tight as the leading says */
+  padding-bottom: 0.14em;
+  margin-bottom: -0.1em;
 }
 
 .maskLine {

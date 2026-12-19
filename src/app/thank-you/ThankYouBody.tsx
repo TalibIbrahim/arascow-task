@@ -32,7 +32,8 @@ function resolve(formParam: string | null) {
 
 function Body({ id, division, thumbs }: { id: FormId; division?: Division; thumbs: Thumbs }) {
   const phone = division?.phone ?? BRAND.phone;
-  const others = DIVISION_LIST.filter((d) => d.key !== division?.key).slice(0, 4);
+  // The four other businesses, or all five after the general contact form
+  const others = DIVISION_LIST.filter((d) => d.key !== division?.key);
   return (
     <div className={styles.thanksInner}>
       <h1 id="thanks-title" className={styles.bigTitle}>

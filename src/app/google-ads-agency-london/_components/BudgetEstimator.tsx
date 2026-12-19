@@ -38,7 +38,8 @@ export function BudgetEstimator({
   const sector = sectors.find((s) => s.id === sectorId) ?? sectors[0];
 
   const clicks = budget / sector.cpc;
-  const leads = clicks * sector.cvr;
+  // Round the enquiries first, so the shown cost per enquiry multiplies back to the budget
+  const leads = Math.round(clicks * sector.cvr);
   const cpl = leads > 0 ? budget / leads : 0;
   const fill = `${((budget - min) / (max - min)) * 100}%`;
 
