@@ -211,7 +211,13 @@
     width: 100%;
     margin: clamp(16px, 2vw, 32px) 0 0;
     aspect-ratio: 4 / 3;
-    max-height: calc(100svh - var(--header-h) - 21rem);
+    /* The title grows with the width (two lines of 0.88), so on a large
+       screen the photo also gives way to it: the hero's buttons stay on
+       the first screen at every size */
+    max-height: min(
+      calc(100svh - var(--header-h) - 21rem),
+      calc(100svh - var(--header-h) - 6rem - 1.76 * min(calc((100vw - 5rem) / 11), 12.5rem))
+    );
     align-self: end;
   }
   .heroCopy {

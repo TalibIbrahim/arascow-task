@@ -1092,8 +1092,16 @@
    shorter photo, so "Book a visit" is on the first screen */
 @media (max-width: 47.99rem) and (max-height: 45rem) {
   .heroPhoto {
-    height: 36svh;
-    min-height: 200px;
+    height: 32svh;
+    min-height: 180px;
+  }
+}
+
+/* The narrowest phones wrap the heading onto more lines: a strip of photo */
+@media (max-width: 22.5rem) and (max-height: 45rem) {
+  .heroPhoto {
+    height: 22svh;
+    min-height: 130px;
   }
 }
 

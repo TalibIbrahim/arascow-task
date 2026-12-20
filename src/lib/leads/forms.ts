@@ -79,6 +79,7 @@ export const FORMS: Record<FormId, FormDef> = {
       { ...email, required: false, label: "Email (optional)" },
       {
         name: "reason",
+        requiredMessage: "Choose a reason for your visit",
         label: "Reason for visit",
         type: "select",
         required: true,
@@ -94,6 +95,7 @@ export const FORMS: Record<FormId, FormDef> = {
       },
       {
         name: "patient",
+        requiredMessage: "Tell us whether you've visited before",
         label: "Have you visited us before?",
         type: "radio",
         required: true,
@@ -102,6 +104,7 @@ export const FORMS: Record<FormId, FormDef> = {
       },
       {
         name: "preferred",
+        requiredMessage: "Choose the best time for you",
         label: "Best time for you",
         type: "select",
         required: true,
@@ -132,6 +135,7 @@ export const FORMS: Record<FormId, FormDef> = {
       },
       {
         name: "situation",
+        requiredMessage: "Tell us what happened",
         label: "What happened?",
         type: "select",
         required: true,
@@ -146,6 +150,7 @@ export const FORMS: Record<FormId, FormDef> = {
       },
       {
         name: "running",
+        requiredMessage: "Tell us whether water is still coming in",
         label: "Is water still coming in?",
         type: "radio",
         required: true,
@@ -166,6 +171,7 @@ export const FORMS: Record<FormId, FormDef> = {
       { name: "return", label: "Return date (optional)", type: "date" },
       {
         name: "passengers",
+        requiredMessage: "Choose how many are travelling",
         label: "Passengers",
         type: "select",
         required: true,
@@ -198,6 +204,7 @@ export const FORMS: Record<FormId, FormDef> = {
       },
       {
         name: "spend",
+        requiredMessage: "Choose your monthly ad spend",
         label: "Monthly Google Ads spend",
         type: "select",
         required: true,
@@ -205,6 +212,7 @@ export const FORMS: Record<FormId, FormDef> = {
       },
       {
         name: "goal",
+        requiredMessage: "Choose your main goal",
         label: "Main goal",
         type: "select",
         required: true,
@@ -224,6 +232,7 @@ export const FORMS: Record<FormId, FormDef> = {
       phoneUS,
       {
         name: "client",
+        requiredMessage: "Tell us who this is for",
         label: "This is for",
         type: "radio",
         required: true,
@@ -232,6 +241,7 @@ export const FORMS: Record<FormId, FormDef> = {
       },
       {
         name: "help",
+        requiredMessage: "Choose what you need help with",
         label: "What do you need help with?",
         type: "select",
         required: true,

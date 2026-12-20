@@ -26,7 +26,8 @@ function missingMessage(field: FieldDef): string {
     // Choice labels read as phrases ("Flying from", "This is for"), so no prefix
     return "Please choose one of the options";
   }
-  return isNoun ? `Please enter your ${name}` : "Please fill in this field";
+  const noun = name === "phone" ? "phone number" : name;
+  return isNoun ? `Please enter your ${noun}` : "Please fill in this field";
 }
 
 function todayISO(): string {
