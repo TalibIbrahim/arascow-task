@@ -8,9 +8,18 @@ import "./globals.css";
    design (Google reads it from the page); an env var overrides it for a fork. */
 const GSC_TOKEN = "zKkvWPcEPn2efvcsfeC_fMqXe77y3A4Oq4RuCAFjkgg";
 
+/** Accepts the bare token or the whole <meta> tag pasted from the console. */
+function token(value: string | undefined): string | undefined {
+  const v = value?.trim();
+  if (!v) return undefined;
+  return v.match(/content=["']([^"']+)["']/)?.[1] ?? v;
+}
+
+const bing = token(process.env.NEXT_PUBLIC_BING_VERIFICATION);
+
 const verification: Metadata["verification"] = {
-  google: process.env.NEXT_PUBLIC_GSC_VERIFICATION || GSC_TOKEN,
-  other: process.env.NEXT_PUBLIC_BING_VERIFICATION ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION } : undefined,
+  google: token(process.env.NEXT_PUBLIC_GSC_VERIFICATION) ?? GSC_TOKEN,
+  other: bing ? { "msvalidate.01": bing } : undefined,
 };
 
 export const metadata: Metadata = {
