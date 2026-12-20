@@ -18,9 +18,10 @@
   overflow: hidden;
 }
 
+/* An awning over the practice door, in the practice's magenta */
 .teeth span {
   flex: 0 0 28px;
-  background: var(--ink);
+  background: var(--accent);
   border-radius: 0 0 14px 14px;
 }
 
@@ -1084,5 +1085,14 @@
   }
   .couponRight {
     padding: 3rem;
+  }
+}
+
+/* Short phones (an iPhone SE, or a browser with its toolbars showing): a
+   shorter photo, so "Book a visit" is on the first screen */
+@media (max-width: 47.99rem) and (max-height: 45rem) {
+  .heroPhoto {
+    height: 36svh;
+    min-height: 200px;
   }
 }

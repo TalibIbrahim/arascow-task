@@ -16,6 +16,8 @@ export const hero = {
   name: "50% off business class",
   offer: "On every business class ticket we sell",
   lead: "The same seats on the same flights the airlines sell, at half the airline's own fare, from London, Dallas and beyond.",
+  /** A sample from the fare list below, shown beside the offer on wide screens */
+  sample: { kind: "Sample fare", route: "London to New York", rows: [{ label: "Return, 1 adult", value: "LHR · JFK" }, { label: "Airline's fare", value: "£4,860", was: true }], big: { label: "You pay", value: "£2,430" }, link: "See every route" },
 };
 
 export type Airport = { code: string; city: string };

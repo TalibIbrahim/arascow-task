@@ -177,7 +177,7 @@ textarea.control {
 }
 
 .note {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   color: var(--note-ink, var(--muted));
 }
 

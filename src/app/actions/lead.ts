@@ -40,9 +40,13 @@ function str(v: FormDataEntryValue | null, max = 300): string {
 }
 
 /** Each send gets its own reference, so the page counts one conversion per send. */
-function thankYou(formId: FormId): never {
-  const ref = crypto.randomUUID().slice(0, 8);
-  redirect(`/thank-you?form=${encodeURIComponent(formId)}&ref=${ref}`);
+/**
+ * The success page. `ref` marks a real send: the page counts one conversion
+ * per ref, so a bot shown the same page (without one) is never counted.
+ */
+function thankYou(formId: FormId, counted = true): never {
+  const ref = counted ? `&ref=${crypto.randomUUID().slice(0, 8)}` : "";
+  redirect(`/thank-you?form=${encodeURIComponent(formId)}${ref}`);
 }
 
 /**
@@ -55,11 +59,9 @@ export async function submitLead(_prev: LeadState, formData: FormData): Promise<
   const def = Object.hasOwn(FORMS, formId) ? FORMS[formId] : undefined;
   if (!def) return { status: "error", message: "This form could not be found. Please refresh the page and try again." };
 
-  // 1. Bots: a filled honeypot or an impossibly fast fill gets a normal-looking
-  //    success page, so they learn nothing, but nothing is stored or sent.
-  if (str(formData.get(HONEYPOT))) thankYou(formId);
-  const started = Number(str(formData.get("started_at"), 20));
-  if (Number.isFinite(started) && started > 0 && Date.now() - started < MIN_FILL_MS) thankYou(formId);
+  // 1. Bots: a filled honeypot gets a normal-looking success page, so it
+  //    learns nothing, but nothing is stored or sent and no conversion counts.
+  if (str(formData.get(HONEYPOT))) thankYou(formId, false);
 
   const echo: Record<string, string> = {};
   for (const f of def.fields) {
@@ -73,6 +75,14 @@ export async function submitLead(_prev: LeadState, formData: FormData): Promise<
   const { ok, values, errors } = validateForm(def, formData);
   if (!ok) {
     return { status: "error", message: "Please check the highlighted fields.", errors, values: echo };
+  }
+
+  //    A complete form sent within a couple of seconds of the page opening is
+  //    usually a script, but can be a person using autofill: ask them to send
+  //    again instead of dropping it. The second send is past the threshold.
+  const started = Number(str(formData.get("started_at"), 20));
+  if (Number.isFinite(started) && started > 0 && Date.now() - started < MIN_FILL_MS) {
+    return { status: "error", message: "That was quick! Please check your details and press send once more.", values: echo };
   }
 
   // 3. Rate limit per visitor and form, on sends that would be stored

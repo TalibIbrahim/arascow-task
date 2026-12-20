@@ -110,16 +110,36 @@ export default function AirPage() {
             <div className={styles.heroCopy}>
               <p className={styles.heroOffer}>{hero.offer}</p>
               <p>{hero.lead}</p>
+              <a href="#quote" className={`btn ${styles.heroCta}`}>
+                {d.cta}
+              </a>
             </div>
-            <a href="#quote" className="btn">
-              {d.cta}
-            </a>
+            <div className={`${styles.momentDoc} ${styles.heroDoc}`}>
+              <p className={styles.docKind}>
+                {hero.sample.kind}: {hero.sample.route}
+              </p>
+              <dl className={styles.docRows}>
+                {hero.sample.rows.map((r) => (
+                  <div key={r.label}>
+                    <dt>{r.label}</dt>
+                    <dd className="tabular">{"was" in r && r.was ? <s>{r.value}</s> : r.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className={styles.docBig}>
+                <span>{hero.sample.big.label}</span>
+                <strong className="tabular">{hero.sample.big.value}</strong>
+              </p>
+              <a href="#fares" className="link">
+                {hero.sample.link}
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Fare picker: both fares on a boarding pass */}
-      <section className={`frame ${styles.fares}`} aria-labelledby="air-fares">
+      <section id="fares" className={`frame ${styles.fares}`} aria-labelledby="air-fares">
         <h2 id="air-fares" className={styles.faresTitle} data-reveal>
           {fares.heading}
         </h2>

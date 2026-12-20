@@ -334,6 +334,23 @@
   margin-top: 1.5rem;
 }
 
+/* Phones held sideways: two columns of links, and the call and book buttons
+   stay in reach at the bottom */
+@media (max-height: 31.25rem) {
+  .sheetList {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1.5rem;
+  }
+  .sheetFoot {
+    position: sticky;
+    bottom: 0;
+    grid-template-columns: 1fr 1fr;
+    padding-block: 0.75rem;
+    background: var(--bg);
+  }
+}
+
 /* ---------- Footer ---------- */
 
 .footer {
@@ -452,7 +469,8 @@
 
 .footName {
   font-family: var(--font-young-serif), Georgia, serif;
-  font-size: clamp(4.5rem, 18.5vw, 21rem);
+  /* As large as fits: the word is about 5.1em wide */
+  font-size: min(21rem, 18.5vw, calc((100vw - 2 * var(--margin)) / 5.15));
   line-height: 0.78;
   letter-spacing: -0.045em;
   white-space: nowrap;

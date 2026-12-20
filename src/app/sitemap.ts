@@ -38,7 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     page("/", 1, [...pics("group", ["dallas-arts-district-skyline"]), ...pics("dental", ["carrollton-square-gazebo"])]),
-    page(DIVISIONS.dental.path, 0.9, pics("dental", ["dental-handpieces", "dental-workstation-tools", "dental-treatment-room", "panoramic-dental-x-ray", "carrollton-square-gazebo"])),
+    page(DIVISIONS.dental.path, 0.9, pics("dental", ["toothbrush-toothpaste", "dental-handpieces", "dental-workstation-tools", "dental-treatment-room", "panoramic-dental-x-ray", "carrollton-square-gazebo"])),
     page(
       DIVISIONS.restoration.path,
       0.9,

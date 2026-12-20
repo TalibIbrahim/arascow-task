@@ -39,6 +39,10 @@ export function LeadForm({ formId, page, className = "", columns = 1, submitClas
   useEffect(() => {
     const form = formRef.current;
     if (!form) return;
+    // With JavaScript, every send gets the site's own errors, named and tied to
+    // their fields (the server checks every field). Without it, the browser's
+    // built-in checks stay on.
+    form.noValidate = true;
     const started = form.elements.namedItem("started_at") as HTMLInputElement | null;
     if (started && !started.value) started.value = String(Date.now());
     try {

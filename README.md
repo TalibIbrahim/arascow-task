@@ -52,7 +52,7 @@ The badge above is that run.
 | Consistent header and footer | `src/components/shell/`, themed per page |
 | Responsive on phone, tablet, laptop and desktop | Tested at 320, 360, 390, 768, 1024, 1440 and 1920px in CI; 44px tap targets; a compact cookie banner and a call bar on phones |
 | SEO structure, headings, image alt text, internal links | Keyword-plus-location URLs, one `h1` per page and no skipped levels, alt text on every meaningful image, keyword anchors in the footer and between related services |
-| Fast loading | Static pages, no animation library; largest paint 1.1–2.0 s on a throttled phone ([Results](#results)) |
+| Fast loading | Static pages, no animation library; largest paint 1.1–2.0 s on a throttled phone, at 2× and 3× density ([Results](#results)) |
 | Working forms with success handling | Server Actions with server-side validation, honeypot, rate limit, `/thank-you`; they work without JavaScript |
 | Technical SEO, GA and Search Console | Canonicals, Open Graph, JSON-LD, sitemap with images, robots, real 404; GA4 behind Consent Mode v2; Search Console verified on the live site |
 | Final testing | [Results](#results) and the CI workflow |
@@ -130,8 +130,9 @@ The keyword and intent choices for each page are explained in [docs/seo-strategy
 - **Strict headers:** a Content Security Policy, HSTS, `frame-ancestors 'none'`, `nosniff`, a strict referrer policy and a permissions policy.
 - **Forms:**
   - Server Actions with server-side validation (zod)
-  - a honeypot field and a minimum fill time
-  - rate limiting per visitor per form, by a salted hash of the IP (Postgres-backed, with an in-memory fallback)
+  - a honeypot field: a bot that fills it sees a normal thank-you page, but nothing is stored or sent and no conversion is counted
+  - a minimum fill time: a complete form sent within 2.5 seconds of the page opening is asked to send once more, so a person using autofill is never silently dropped
+  - rate limiting per visitor per form, by a salted hash of the IP (Postgres-backed, with an in-memory fallback); only valid sends count, so someone fixing typos is never locked out
   - no raw IPs are stored, and the hash is kept with a lead only when a secret salt is set (a hash with a known salt can be reversed)
 - **Admin:**
   - HTTP Basic Auth with a constant-time comparison, checked in the proxy and again in the page and export route
@@ -143,25 +144,25 @@ The keyword and intent choices for each page are explained in [docs/seo-strategy
 ### Accessibility
 - **Structure:** a skip link, landmarks, one `h1` per page and headings in order.
 - **Interaction:** visible focus, keyboard-operable controls (the sliders, the FAQ index and the menu), and tap targets of at least 44px.
-- **Forms:** every input has a label, and errors are announced and tied to their fields.
+- **Forms:** every input has a label; errors are the site's own (not the browser's bubbles), announced, tied to their fields, and focus moves to the first one. Without JavaScript the browser's checks take over.
 - **Without JavaScript or motion:** forms work with JavaScript off, and content is never hidden when JavaScript is off or reduced motion is set.
 
 ## Results
 
 Measured on the production build (`next build && next start`), 20 December 2026.
 
-**Speed** (mobile, throttled to a 4× slower CPU, 150 ms latency and 1.6 Mbps; median of 3 runs):
+**Speed** (a 412 px phone, throttled to a 4× slower CPU, 150 ms latency and 1.6 Mbps; median of 3 warm runs, at 2× and 3× screen density):
 
-| Page | Largest paint | Largest element |
-| --- | --- | --- |
-| Home | 1.2 s | intro text |
-| About | 1.2 s | hero photo |
-| Contact | 1.3 s | intro text |
-| Dentist | 1.4 s | hero photo |
-| Water damage | 2.0 s | hero photo (a detailed flood scene, served at quality 60) |
-| Business class | 1.5 s | hero photo |
-| Google Ads | 1.6 s | hero photo |
-| Accounting | 1.4 s | hero photo |
+| Page | Largest paint, 2× | Largest paint, 3× | Largest element |
+| --- | --- | --- | --- |
+| Home | 1.1 s | 1.1 s | intro text |
+| About | 1.3 s | 1.4 s | hero photo |
+| Contact | 1.2 s | 1.3 s | intro text |
+| Dentist | 1.4 s | 1.6 s | hero photo |
+| Water damage | 1.8 s | 2.0 s | hero photo (a detailed flood scene, cropped to its 3:4 box and served at quality 60) |
+| Business class | 1.4 s | 1.3 s | hero photo |
+| Google Ads | 1.5 s | 1.6 s | hero photo |
+| Accounting | 1.4 s | 1.5 s | hero photo |
 
 Layout shift was 0 on the pages the QA script measures (Home, Dentist, Business class).
 

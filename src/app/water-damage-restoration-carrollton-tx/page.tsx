@@ -104,7 +104,8 @@ export default function WaterPage() {
             fill
             preload
             fetchPriority="high"
-            sizes="(min-width: 56rem) 45vw, 120vw"
+            /* The file is cropped to the box's 3:4, so its width is all it needs */
+            sizes="(min-width: 56rem) 38vw, 66vw"
             /* A detailed flood scene: 60 keeps it sharp and about a third lighter */
             quality={60}
             className={styles.cover}

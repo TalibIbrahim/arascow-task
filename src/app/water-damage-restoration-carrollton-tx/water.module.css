@@ -918,3 +918,10 @@
     font-size: clamp(4rem, 6vw, 6.5rem);
   }
 }
+
+/* Short phones: a shorter photo, so the call button is on the first screen */
+@media (max-width: 39.99rem) and (max-height: 45rem) {
+  .heroPhoto {
+    max-height: 27svh;
+  }
+}

@@ -32,7 +32,7 @@ export const index: { word: string; entries: IndexEntry[] } = {
     {
       key: "dental",
       title: "Dentist in Carrollton, TX",
-      image: { folder: "dental", name: "dental-handpieces", alt: "Dental handpieces hanging in their holder beside a dental chair" },
+      image: { folder: "dental", name: "toothbrush-toothpaste", alt: "Striped toothpaste being squeezed onto a toothbrush" },
       items: [
         { name: "New-patient check-up and cleaning", price: "$149" },
         { name: "Same-day emergency visit", price: "from $79" },

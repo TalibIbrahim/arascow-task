@@ -40,7 +40,7 @@ const tileImage: Record<string, (typeof img)[keyof typeof img]> = {
   aligners: img.aligners,
   whitening: img.room,
   implants: img.xray,
-  children: img.toothbrushes,
+  children: img.tools,
 };
 const tileAlt: Record<string, string> = {
   checkup: "The examination light above a dental chair",
@@ -48,7 +48,7 @@ const tileAlt: Record<string, string> = {
   aligners: "A clear plastic aligner for straightening teeth",
   whitening: "A dental treatment room with the patient chair ready",
   implants: "A panoramic dental X-ray showing a full set of adult teeth",
-  children: "Toothpaste being squeezed onto a toothbrush",
+  children: "Dental mirrors and probes standing in a glass at the clinic workstation",
 };
 const pageCredits = photos.credits();
 
@@ -61,8 +61,8 @@ const tileSizes: Record<string, string> = {
 const TILE_SIZES = "(min-width: 56rem) 30vw, (min-width: 30rem) 60vw, 44vw";
 
 const alt = {
+  hero: "Striped toothpaste being squeezed onto a toothbrush",
   handpieces: "Dental handpieces hanging ready at the treatment unit, beside a tray of instruments",
-  tools: "Dental probes and mirrors standing in a glass at the clinic workstation",
 };
 
 const jsonLd = graph(
@@ -70,7 +70,7 @@ const jsonLd = graph(
   businessLd(d, {
     type: "Dentist",
     description: "Family, cosmetic and emergency dentist in Carrollton, Texas, open Saturdays.",
-    image: [img.handpieces.src, img.room.src],
+    image: [img.toothbrushes.src, img.room.src],
     priceRange: "$$",
     areaServed,
     services: treatments.map((t) => ({ name: t.name, description: t.detail, price: t.price })),
@@ -142,12 +142,12 @@ export default function DentalPage() {
         </div>
         <div className={styles.heroPhoto}>
           <Image
-            src={img.handpieces.src}
-            alt={alt.handpieces}
+            src={img.toothbrushes.src}
+            alt={alt.hero}
             fill
             preload
             fetchPriority="high"
-            /* Full-height half of the screen, cropped from a 4:3 photo: its width follows the height */
+            /* Full-height half of the screen, cropped from a landscape photo: its width follows the height */
             sizes="(min-width: 56rem) 125vh, 140vw"
             quality={75}
             className={styles.cover}
@@ -163,7 +163,7 @@ export default function DentalPage() {
               {about.heading}
             </h2>
             <div className={styles.aboutPhoto} data-reveal style={delay(120)}>
-              <Image src={img.tools.src} alt={alt.tools} fill sizes="(min-width: 56rem) 40vw, 90vw" className={styles.cover} />
+              <Image src={img.handpieces.src} alt={alt.handpieces} fill sizes="(min-width: 56rem) 40vw, 90vw" className={styles.cover} />
             </div>
           </div>
           <div className={styles.aboutRight}>

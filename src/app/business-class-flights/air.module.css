@@ -15,6 +15,13 @@
   grid-template-rows: 50svh auto;
 }
 
+/* Phones held sideways: a strip of sky, so the offer is on the first screen */
+@media (max-height: 31.25rem) {
+  .hero {
+    grid-template-rows: 30svh auto;
+  }
+}
+
 .heroPhoto {
   position: relative;
   overflow: hidden;
@@ -51,6 +58,41 @@
 .heroCopy {
   display: grid;
   gap: 0.5rem;
+  justify-items: start;
+}
+
+.heroCta {
+  margin-top: 0.75rem;
+}
+
+/* The sample fare: the offer made concrete on the first screen (wide screens) */
+.momentDoc.heroDoc {
+  display: none;
+}
+
+@media (min-width: 56rem) {
+  .momentDoc.heroDoc {
+    display: flex;
+    min-height: 0;
+    margin-top: 0;
+    gap: 0.9rem;
+    width: min(100%, 24rem);
+    justify-self: end;
+    align-self: start;
+    padding: 1.25rem;
+  }
+  .heroDoc .docBig {
+    margin-top: 0.25rem;
+  }
+  .heroDoc .docBig strong {
+    font-size: 2.5rem;
+  }
+  .heroDoc > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    align-self: start;
+  }
 }
 
 .heroRow p {
@@ -105,9 +147,8 @@
     padding: 1.25rem var(--margin) 2rem;
   }
   .heroRow {
-    grid-template-columns: minmax(0, 40ch) auto;
-    justify-content: start;
-    align-items: end;
+    grid-template-columns: minmax(0, 40ch) 1fr;
+    align-items: start;
     column-gap: 4rem;
   }
   .heroName {
@@ -1172,5 +1213,12 @@
     width: min(560px, 46vw);
     margin: 0 0 0 auto;
     padding: 2rem;
+  }
+}
+
+/* Short phones: a shorter strip of sky, so "Get my fare" is on the first screen */
+@media (max-width: 55.99rem) and (max-height: 45rem) and (min-height: 31.26rem) {
+  .hero {
+    grid-template-rows: 35svh auto;
   }
 }
