@@ -39,8 +39,10 @@ function str(v: FormDataEntryValue | null, max = 300): string {
   return typeof v === "string" ? v.trim().slice(0, max) : "";
 }
 
+/** Each send gets its own reference, so the page counts one conversion per send. */
 function thankYou(formId: FormId): never {
-  redirect(`/thank-you?form=${encodeURIComponent(formId)}`);
+  const ref = crypto.randomUUID().slice(0, 8);
+  redirect(`/thank-you?form=${encodeURIComponent(formId)}&ref=${ref}`);
 }
 
 /**

@@ -758,7 +758,7 @@ async function stepForms(browser) {
   out.submits++;
   await page.waitForURL(/\/thank-you/, { timeout: 15000 }).catch(() => {});
   out.contactValid = { landedOn: page.url().replace(BASE, ""), expected: "/thank-you?form=contact-general" };
-  out.contactValid.ok = out.contactValid.landedOn === out.contactValid.expected;
+  out.contactValid.ok = out.contactValid.landedOn.startsWith(out.contactValid.expected + "&ref=");
   if (!out.contactValid.ok) {
     out.contactValid.alert = await page.evaluate(() => [...document.querySelectorAll('[role="alert"]')].map((n) => n.textContent.trim()));
     await page.screenshot({ path: path.join(SHOTS, "form-contact-valid-fail.png") });
@@ -782,7 +782,7 @@ async function stepForms(browser) {
   out.submits++;
   await page.waitForURL(/\/thank-you/, { timeout: 15000 }).catch(() => {});
   out.taxValid = { landedOn: page.url().replace(BASE, ""), expected: "/thank-you?form=tax-consult" };
-  out.taxValid.ok = out.taxValid.landedOn === out.taxValid.expected;
+  out.taxValid.ok = out.taxValid.landedOn.startsWith(out.taxValid.expected + "&ref=");
   if (!out.taxValid.ok) {
     out.taxValid.alert = await page.evaluate(() => [...document.querySelectorAll('[role="alert"]')].map((n) => n.textContent.trim()));
     await page.screenshot({ path: path.join(SHOTS, "form-tax-valid-fail.png") });

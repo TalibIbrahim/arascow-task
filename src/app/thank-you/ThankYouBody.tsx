@@ -76,18 +76,21 @@ function Body({ id, division, thumbs }: { id: FormId; division?: Division; thumb
 export function ThankYouBody({ thumbs }: { thumbs: Thumbs }) {
   const params = useSearchParams();
   const { id, division } = resolve(params.get("form"));
+  const ref = params.get("ref");
 
   useEffect(() => {
-    // One conversion per send: a reload of this page in the same tab is not a new lead.
-    const key = `lh-lead:${id}`;
+    // One conversion per send. The form's redirect carries a fresh ref; a reload
+    // or a return to the same page keeps it, and a visit without one is no send.
+    if (!ref || !/^[a-f0-9]{8}$/.test(ref)) return;
+    const key = `lh-lead:${ref}`;
     try {
-      if (sessionStorage.getItem(key) === document.referrer) return;
-      sessionStorage.setItem(key, document.referrer);
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, "1");
     } catch {
       /* storage blocked: count it */
     }
     track("generate_lead", { form_id: id, service: division?.key ?? "group" });
-  }, [id, division]);
+  }, [id, division, ref]);
 
   return <Body id={id} division={division} thumbs={thumbs} />;
 }
