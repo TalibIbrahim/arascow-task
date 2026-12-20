@@ -3,8 +3,14 @@ import Link from "next/link";
 import { ArrowRight, Phone } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteShell } from "@/components/shell/SiteShell";
+import { anton } from "@/lib/fonts/anton";
+import { boska } from "@/lib/fonts/boska";
+import { chillax } from "@/lib/fonts/chillax";
+import { generalSans } from "@/lib/fonts/general-sans";
 import { sourceSerif } from "@/lib/fonts/source-serif";
-import { hero, homeMeta, index, letter, office, places } from "@/content/home";
+import { workSans } from "@/lib/fonts/work-sans";
+import { FileDrawer, type DrawerFile } from "./_components/FileDrawer";
+import { drawerFiles, hero, homeMeta, index, letter, office, places } from "@/content/home";
 import { photoSet, type Photo } from "@/lib/images";
 import { graph, organizationLd, webPageLd, websiteLd } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
@@ -43,11 +49,48 @@ const jsonLd = graph(
 /* Folder tabs sit at different points along the top edge, like a real drawer. */
 const TAB_X = ["4%", "22%", "41%", "60%", "78%"];
 
+/* Each business's display face on its own page, for the file in its folder */
+const FILE_FONT: Record<string, string> = {
+  dental: "var(--font-chillax)",
+  restoration: "var(--font-anton)",
+  air: "var(--font-boska)",
+  digital: "var(--font-general-sans)",
+  tax: "var(--font-work-sans)",
+};
+
+const files: DrawerFile[] = DIVISION_LIST.map((d, i) => {
+  const f = drawerFiles[d.key];
+  const entry = index.entries.findIndex((e) => e.key === d.key);
+  const photo = preview[entry];
+  const img = index.entries[entry].image;
+  return {
+    key: d.key,
+    short: d.short,
+    tagline: d.tagline,
+    path: d.path,
+    style: vars({ "--folder": d.swatch.bg, "--folder-ink": d.swatch.ink, "--tab-x": TAB_X[i], "--d": `${120 + i * 70}ms`, "--file-font": FILE_FONT[d.key] }),
+    title: f.title,
+    offer: f.offer,
+    cta: f.cta.tel ? { ...f.cta, href: telHref(d.phone) } : f.cta,
+    photo: (
+      <Image
+        src={photo.src}
+        alt={img.alt}
+        fill
+        loading={i === 0 ? "eager" : "lazy"}
+        sizes="(min-width: 64rem) 36rem, 100vw"
+        style={{ objectPosition: img.position }}
+        className={styles.cover}
+      />
+    ),
+  };
+});
+
 export default function Home() {
   return (
     <SiteShell
       theme="group"
-      fontClassName={sourceSerif.variable}
+      fontClassName={`${sourceSerif.variable} ${chillax.variable} ${anton.variable} ${boska.variable} ${generalSans.variable} ${workSans.variable}`}
       current="/"
       action={{ label: "Contact us", href: "/contact" }}
       phone={BRAND.phone}
@@ -67,28 +110,17 @@ export default function Home() {
           </h1>
           <p className={styles.lead}>{hero.lead}</p>
         </div>
-        <nav className={styles.drawer} aria-label="Our businesses">
-          {DIVISION_LIST.map((d, i) => (
-            <Link
-              key={d.key}
-              href={d.path}
-              className={styles.folder}
-              style={vars({ "--folder": d.swatch.bg, "--folder-ink": d.swatch.ink, "--tab-x": TAB_X[i], "--d": `${120 + i * 70}ms` })}
-            >
-              <span className={styles.tab}>{d.short}</span>
-              <span className={styles.folderLine}>
-                <span>{d.tagline}</span>
-                <ArrowRight aria-hidden size={18} />
-              </span>
-            </Link>
-          ))}
-          <div className={styles.front} style={vars({ "--d": "520ms" })}>
-            <span className={`${styles.tab} ${styles.frontTab}`}>{hero.front.tab}</span>
-            <a href="#services" className={`btn ${styles.frontBtn}`}>
-              {hero.front.action}
-            </a>
-          </div>
-        </nav>
+        <FileDrawer
+          files={files}
+          front={
+            <div className={styles.front} style={vars({ "--d": "520ms" })}>
+              <span className={`${styles.tab} ${styles.frontTab}`}>{hero.front.tab}</span>
+              <a href="#services" className={`btn ${styles.frontBtn}`}>
+                {hero.front.action}
+              </a>
+            </div>
+          }
+        />
       </section>
 
       {/* The index: a giant word, filled bars, one preview frame */}

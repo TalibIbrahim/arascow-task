@@ -19,6 +19,39 @@ export const hero = {
   front: { tab: "Larkhaven Group", action: "Find the right business" },
 };
 
+/**
+ * What each folder's file shows on the home page: the business's own headline
+ * and offer, in its own type, with its main action. The figures repeat each
+ * service page's own.
+ */
+export const drawerFiles: Record<DivisionKey, { title: string; offer: string; cta: { label: string; href: string; tel?: boolean } }> = {
+  dental: {
+    title: "Your dentist in Carrollton",
+    offer: "Same-day emergencies from $79, Saturday hours, and every price in writing before treatment.",
+    cta: { label: "Book a visit", href: "/dentist-carrollton-tx#book" },
+  },
+  restoration: {
+    title: "Water coming in?",
+    offer: "A crew reaches most Carrollton homes within 60 minutes, day or night. A person answers in three rings.",
+    cta: { label: "Call 24/7", href: "tel", tel: true },
+  },
+  air: {
+    title: "50% off business class",
+    offer: "On every business class ticket we sell: the same seat, flight and date as the airline's own fare.",
+    cta: { label: "Get my fare", href: "/business-class-flights#quote" },
+  },
+  digital: {
+    title: "Google Ads, run from Shoreditch",
+    offer: "From £450 a month on 30-day terms, with a free audit of your account in two working days.",
+    cta: { label: "Get a free audit", href: "/google-ads-agency-london#audit" },
+  },
+  tax: {
+    title: "Your accountant in Carrollton",
+    offer: "Tax returns from $350, bookkeeping from $250 a month, at a fixed fee agreed before we start.",
+    cta: { label: "Book a consultation", href: "/accounting-services-carrollton-tx#consult" },
+  },
+};
+
 export type IndexEntry = {
   key: DivisionKey;
   title: string;

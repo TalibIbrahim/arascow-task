@@ -81,7 +81,211 @@
 }
 
 .folder {
-  height: 88px;
+  min-height: 88px;
+}
+
+.folderHead {
+  margin: 0;
+  font: inherit;
+}
+
+/* The whole folder edge is the button: tab plus the line below it */
+.folderButton {
+  /* A button centres its content; the folder's line sits at its top edge */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  width: 100%;
+  min-height: 88px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.folderButton {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* A press you can feel: the folder edge dips as it is tapped */
+.folderButton:active .folderLine {
+  opacity: 0.8;
+}
+
+.folder {
+  scroll-margin-top: calc(var(--header-h) + 48px);
+  scroll-margin-bottom: 96px;
+}
+
+.folderButton:focus-visible {
+  outline: 3px solid var(--folder-ink);
+  outline-offset: -6px;
+}
+
+.chevron {
+  transition: transform 260ms var(--ease-out);
+}
+
+.folderOpen .chevron {
+  transform: rotate(180deg);
+}
+
+/* The file slides out of its folder: the row grows from nothing to its
+   content (a grid track, so no height is guessed), the sheet rises into it */
+.file {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 420ms var(--ease-out);
+}
+
+.file[data-open] {
+  grid-template-rows: 1fr;
+}
+
+:global(html:not(.js)) .file {
+  grid-template-rows: 1fr;
+}
+
+.fileClip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.fileSheet {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0 var(--margin) 1.5rem;
+  padding: 1rem;
+  background: #fbfaf7;
+  color: #1d1b18;
+  border-radius: 4px 4px 0 0;
+  box-shadow: 0 -1px 0 rgb(0 0 0 / 0.08), 0 18px 40px -24px rgb(0 0 0 / 0.55);
+  transform: translateY(18px);
+  opacity: 0;
+  transition:
+    transform 480ms var(--ease-out),
+    opacity 300ms ease;
+}
+
+.file[data-open] .fileSheet,
+:global(html:not(.js)) .fileSheet {
+  transform: none;
+  opacity: 1;
+}
+
+.filePhoto {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-height: 34svh;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #e7e3da;
+}
+
+.filePhoto img {
+  transition: transform 1200ms var(--ease-out);
+  transform: scale(1.06);
+}
+
+.file[data-open] .filePhoto img {
+  transform: scale(1);
+}
+
+.fileText {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  justify-items: start;
+}
+
+/* The headline in the business's own face, and its colour as the accent */
+.fileTitle {
+  font-family: var(--file-font, var(--display));
+  font-weight: 600;
+  font-size: clamp(1.75rem, 7vw, 3.25rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #15130f;
+}
+
+.folder:nth-child(2) .fileTitle {
+  text-transform: uppercase;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.fileOffer {
+  max-width: 44ch;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  color: #3b3731;
+}
+
+.fileActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.fileCta {
+  background: var(--folder);
+  color: var(--folder-ink);
+}
+
+.fileMore {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  color: #1d1b18;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (min-width: 48rem) {
+  .fileSheet {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    align-items: center;
+    gap: 2rem;
+    padding: 1.25rem 1.25rem 1.25rem 2rem;
+  }
+  .fileText {
+    order: -1;
+  }
+  .filePhoto {
+    aspect-ratio: auto;
+    height: clamp(220px, 30svh, 300px);
+    max-height: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fileCta:hover {
+    filter: brightness(1.08);
+  }
+  .fileMore:hover svg {
+    transform: translateX(3px);
+  }
+  .fileMore svg {
+    transition: transform 200ms var(--ease-out);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .file,
+  .fileSheet,
+  .filePhoto img,
+  .chevron {
+    transition: none;
+  }
 }
 
 .tab {
@@ -93,8 +297,8 @@
   align-items: center;
   height: 32px;
   padding: 0 1.25rem;
-  background: inherit;
-  color: inherit;
+  background: var(--folder);
+  color: var(--folder-ink);
   font-family: var(--text);
   font-weight: 600;
   font-size: 0.9375rem;
@@ -168,11 +372,9 @@
   .folder {
     transition: transform 240ms var(--ease-out);
   }
-  .folder:hover {
-    transform: translateY(-10px);
-  }
-  .folder:hover .folderLine svg {
-    transform: translateX(4px);
+  /* A closed folder lifts a little under the pointer, as if about to open */
+  .folder:not(.folderOpen):hover {
+    transform: translateY(-6px);
   }
 }
 
@@ -203,8 +405,12 @@
   .front {
     width: 86vw;
   }
-  .folder {
-    height: 74px;
+  .folder,
+  .folderButton {
+    min-height: 74px;
+  }
+  .fileSheet {
+    margin: 0 2rem 1.75rem;
   }
   .tab {
     left: var(--tab-x);
@@ -666,4 +872,9 @@
   .tearOff {
     max-width: 46rem;
   }
+}
+
+/* The last file clears the drawer front's tab below it */
+.folder:nth-child(5) .fileSheet {
+  margin-bottom: 2.75rem;
 }
