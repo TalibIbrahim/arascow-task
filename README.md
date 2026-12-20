@@ -6,7 +6,7 @@ Larkhaven Group is a fictional company made for this assessment. It runs a denti
 
 > Concept project. The businesses, people, phone numbers and offers are fictional. Phone numbers use the ranges reserved for fiction (555-01xx in the US and 020 7946 0xxx in the UK), addresses stop at the city, and there are no reviews, testimonials, client logos or statistics on the site. Nothing on it should be mistaken for a real Carrollton or London business.
 
-**Live site:** _added after deployment_ · **Stack:** Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS v4 with CSS modules, Neon Postgres, deployed on Vercel.
+**Live site:** [arascow-task.vercel.app](https://arascow-task.vercel.app) · **Stack:** Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS v4 with CSS modules, Neon Postgres, deployed on Vercel.
 
 ---
 
@@ -168,6 +168,15 @@ Without `DATABASE_URL`, forms still validate, rate-limit and redirect; leads are
 2. Add Neon from the Vercel Marketplace. It sets `DATABASE_URL`, and the tables are created on first use.
 3. Set `ADMIN_USER`, `ADMIN_PASSWORD` and `LEAD_IP_SALT`. Optionally set `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_GSC_VERIFICATION`, `NEXT_PUBLIC_BING_VERIFICATION`, `RESEND_API_KEY` and `LEAD_NOTIFY_TO`.
 4. After the first production deploy: submit `/sitemap.xml` in Search Console and Bing Webmaster Tools, then run `node scripts/indexnow.mjs https://<your-domain>`.
+
+What was checked on the live deployment:
+
+- All 8 pages return 200, unknown paths return the 404 page, and `/admin/leads` asks for credentials.
+- Canonicals, Open Graph URLs, `robots.txt` and `sitemap.xml` all use the production domain; `/thank-you` is `noindex`.
+- Security headers (CSP, HSTS, frame, referrer and permissions policies) are present on every response.
+- A test lead sent through the live contact form reached `/thank-you` and was stored in Neon, visible in `/admin/leads`.
+- GA4 loads only after consent: no Google request or cookie before "Accept", then page views for both full loads and in-app navigation.
+- The site is verified in Google Search Console, and IndexNow accepted all 9 sitemap URLs (HTTP 202).
 
 ## Project layout
 
