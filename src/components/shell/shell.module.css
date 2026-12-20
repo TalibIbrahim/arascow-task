@@ -521,6 +521,15 @@
   min-height: 48px;
   padding: 0.5rem 0.75rem;
   font-size: 1rem;
+  white-space: nowrap;
+}
+
+/* The narrowest phones: labels such as "Free consultation" stay on one line */
+@media (max-width: 22.5rem) {
+  .actionBar :global(.btn) {
+    padding-inline: 0.5rem;
+    font-size: 0.9375rem;
+  }
 }
 
 @media (min-width: 48rem) {

@@ -106,9 +106,8 @@
   margin-top: 0.25rem;
 }
 
+/* The main action in the page's green, the same as the header's */
 .darkBtn {
-  --accent: var(--ink);
-  --accent-ink: var(--bg);
   --btn-radius: 4px;
 }
 

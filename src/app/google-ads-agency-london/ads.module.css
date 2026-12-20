@@ -257,9 +257,11 @@
     order: 0;
     min-height: 0;
     padding: 0 1.5rem;
+    /* Any slack splits evenly, so the name never runs to one edge */
+    justify-content: center;
   }
   .name {
-    font-size: clamp(4rem, 7.6vw, 9rem);
+    font-size: clamp(4rem, 7.3vw, 9rem);
     white-space: nowrap;
   }
   .linkRow {

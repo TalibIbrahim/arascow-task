@@ -32,9 +32,9 @@ export function FileDrawer({ files, front }: { files: DrawerFile[]; front: React
   const folders = useRef<(HTMLDivElement | null)[]>([]);
 
   const choose = (i: number) => {
-    const next = open === i ? -1 : i;
-    setOpen(next);
-    if (next < 0) return;
+    // One file is always out: the open folder's button does nothing more
+    if (open === i) return;
+    setOpen(i);
     // Once the file has slid out, bring the whole folder into view if it
     // ended up partly off screen (the folder above it may have closed)
     const el = folders.current[i];
@@ -75,6 +75,7 @@ export function FileDrawer({ files, front }: { files: DrawerFile[]; front: React
                 id={`${id}-h${i}`}
                 className={styles.folderButton}
                 aria-expanded={isOpen}
+                aria-disabled={isOpen || undefined}
                 aria-controls={`${id}-f${i}`}
                 onClick={() => choose(i)}
               >

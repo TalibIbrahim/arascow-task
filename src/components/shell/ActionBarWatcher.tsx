@@ -29,9 +29,10 @@ export function ActionBarWatcher({ targetId }: { targetId: string }) {
         }
         bar.toggleAttribute("data-away", visible.size > 0);
       },
-      // Extend the watch area below the screen so the bar is gone before a
-      // target arrives under it.
-      { rootMargin: "0px 0px 25% 0px" },
+      // Extend the watch area below the screen by the bar's own height, so
+      // the bar is gone before a target arrives under it, but still shows
+      // while the buttons are further down
+      { rootMargin: "0px 0px 80px 0px" },
     );
     targets.forEach((t) => io.observe(t));
     return () => io.disconnect();

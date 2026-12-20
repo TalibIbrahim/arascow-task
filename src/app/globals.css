@@ -109,7 +109,9 @@
   --accent: #7a1f2b;
   --accent-ink: #ffffff;
   --display: var(--font-boska), Georgia, serif;
-  --text: var(--font-boska), Georgia, serif;
+  /* Boska is a display face: headings and prices use it, running text a
+     sturdier book serif, which stays readable on a phone */
+  --text: Georgia, "Times New Roman", serif;
   --display-tracking: -0.02em;
   --display-leading: 0.95;
   /* A Didone's hairlines fade below about 18px: body copy runs at 18 */
@@ -396,13 +398,13 @@ html:has(.theme-dental) { background: #f7f7f5; }
 html:has(.theme-restoration) { background: #111111; color-scheme: dark; }
 html:has(.theme-air) { background: #e5e1d8; }
 
-/* Working text on the flights page (form fields and labels, the route
-   table, email addresses) is set in a sturdier serif: Boska's hairlines are
-   for headings and prose, and its subset has no "@" */
+/* Form fields, the route table and email addresses on the flights page stay
+   in the book serif even where a block sets the display face (Boska's
+   subset has no "@") */
 .theme-air form,
 .theme-air table,
 .theme-air a[href^="mailto:"] {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--text);
 }
 html:has(.theme-digital) { background: #f7f9fa; }
 html:has(.theme-tax) { background: #ebe5e3; }

@@ -29,11 +29,17 @@
   height: 20px;
   gap: 6px;
   margin-top: var(--section-gap);
-  margin-bottom: calc(-1 * var(--section-gap));
+  /* The row sits on the footer's top edge: the footer drops its own top
+     margin on this page, so the teeth can never land on its headings */
+  margin-bottom: 0;
   padding-inline: var(--margin);
   justify-content: space-between;
   position: relative;
   z-index: 1;
+}
+
+main:has(.teethFooter) + footer {
+  margin-top: 0;
 }
 
 .teethFooter span {

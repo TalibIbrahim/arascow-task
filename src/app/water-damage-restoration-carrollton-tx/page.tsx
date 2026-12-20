@@ -107,8 +107,8 @@ export default function WaterPage() {
             preload
             fetchPriority="high"
             sizes="(min-width: 56rem) 56vw, 100vw"
-            /* Rippling water is detail-heavy: 60 keeps it sharp and about a third lighter */
-            quality={60}
+            /* The LCP image, and the photo people judge the page by: full quality */
+            quality={75}
             className={styles.cover}
           />
         </div>

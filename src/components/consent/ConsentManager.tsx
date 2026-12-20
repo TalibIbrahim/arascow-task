@@ -13,7 +13,8 @@ import styles from "./consent.module.css";
 export function ConsentManager() {
   const [open, setOpen] = useState(false);
   const [custom, setCustom] = useState(false);
-  const [analytics, setAnalytics] = useState(true);
+  // Nothing is pre-ticked: under PECR and GDPR a ticked box is not consent
+  const [analytics, setAnalytics] = useState(false);
   const [ads, setAds] = useState(false);
   const titleId = useId();
 
@@ -51,7 +52,7 @@ export function ConsentManager() {
     }
     const reopen = () => {
       const c = readConsent();
-      setAnalytics(c?.analytics ?? true);
+      setAnalytics(c?.analytics ?? false);
       setAds(c?.ads ?? false);
       setCustom(true);
       setOpen(true);
