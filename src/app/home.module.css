@@ -453,6 +453,10 @@
 }
 
 .tearOff a:first-child {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  justify-self: start;
   font-weight: 600;
   font-size: 1.125rem;
   text-decoration: underline;

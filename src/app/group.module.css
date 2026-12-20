@@ -499,6 +499,10 @@
 
 .dirName a {
   text-decoration: none;
+  /* A 44px hit area around a 1.15-line title, without moving the text */
+  display: inline-block;
+  padding-block: 10px;
+  margin-block: -10px;
 }
 
 .dirMeta {

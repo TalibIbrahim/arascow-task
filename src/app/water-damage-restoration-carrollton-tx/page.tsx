@@ -27,7 +27,7 @@ const img = {
   flooded: photos.get("flooded-house-interior"),
   drying: photos.get("drying-equipment-fan-dehumidifier"),
   storm: photos.get("winter-storm-uri-north-texas"),
-  mould: photos.get("mould-on-ceiling-wall"),
+  mold: photos.get("mold-on-ceiling-wall"),
   ceiling: photos.get("water-stained-ceiling-tile"),
   pipe: photos.get("leaking-pipe-under-sink"),
 };
@@ -37,7 +37,7 @@ const alts: Record<string, string> = {
   flooded: "Dining chairs standing in brown floodwater inside a house",
   drying: "An air mover fan and a dehumidifier drying a wet wooden floor in a hallway",
   storm: "Snow covering front yards and pickup trucks on a North Texas street during Winter Storm Uri in February 2021",
-  mould: "Dark mold spreading along the top of a damp wall below a ceiling",
+  mold: "Dark mold spreading along the top of a damp wall below a ceiling",
   ceiling: "A ceiling tile with a large brown water stain from a leak above",
   pipe: "A white drain pipe under a sink with a drip of water falling from the joint",
 };

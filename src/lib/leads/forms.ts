@@ -207,6 +207,7 @@ export const FORMS: Record<FormId, FormDef> = {
         options: ["More enquiries", "More online sales", "Lower cost per lead", "Launch a new campaign", "Fix an account that isn't working"],
       },
       { ...phoneUS, required: false, label: "Phone (optional)", placeholder: "020 7946 0000" },
+      { ...message, required: false, label: "Anything we should know?", maxLength: 1000 },
     ],
   },
   "tax-consult": {

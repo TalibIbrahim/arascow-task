@@ -895,6 +895,12 @@
   justify-items: start;
 }
 
+.priceTerms > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 .priceIncluded h3,
 .priceTerms h3 {
   font-weight: 600;

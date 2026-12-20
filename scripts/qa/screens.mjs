@@ -7,6 +7,8 @@
  *
  *   baseUrl  defaults to http://localhost:3100 (a running production build).
  *   --only   comma list of steps to run. Default: all of them.
+ *   --strict exit 1 on any blocking issue (overflow, clipped text, axe, console
+ *            errors, broken images or links, failed forms). Used by CI.
  *            screens     every route x width: overflow, tap targets, small text,
  *                        broken images, failed requests, console errors, scroll
  *                        reveal, phone action bar, mobile menu (390) and axe
@@ -1048,8 +1050,23 @@ async function main() {
   // A partial run (--only) gets its own file so it does not overwrite a full report
   const reportFile = path.join(OUT, onlyArg ? `report-${[...STEPS].join("-")}.json` : "report.json");
   await writeFile(reportFile, JSON.stringify(report, null, 2));
-  console.log("\n" + summarise().join("\n"));
+  const lines = summarise();
+  console.log("\n" + lines.join("\n"));
   console.log(`\nReport: ${reportFile}`);
+
+  // --strict (CI): fail on anything a visitor would hit. Tap-target and small-text
+  // notes stay advisory; they are reviewed by eye.
+  if (args.includes("--strict")) {
+    const blocking = lines.filter((l) => /^(ERROR|OVERFLOW|IMG|CONSOLE|PAGEERR|REVEAL|CLIPPED|MENU|ACTIONBAR|AXE) /.test(l));
+    if (report.links && (report.links.bad.length || report.links.badFragments.length)) blocking.push("LINKS: broken links");
+    for (const f of [report.forms?.contactValid, report.forms?.taxValid]) if (f && !f.ok) blocking.push(`FORM: landed on ${f.landedOn}`);
+    if (report.nojs?.submit && !/\/thank-you\?/.test(report.nojs.submit.landedOn)) blocking.push(`NOJS: landed on ${report.nojs.submit.landedOn}`);
+    if (blocking.length) {
+      console.error(`\n${blocking.length} blocking issue(s):\n` + blocking.join("\n"));
+      process.exit(1);
+    }
+    console.log("\nstrict: no blocking issues");
+  }
 }
 
 main().catch((err) => {

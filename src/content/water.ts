@@ -146,7 +146,7 @@ export const services: Sheet[] = [
     name: "Mold prevention and removal",
     body: "Fast drying prevents most mold. Where it has grown, we contain the area and remove it, working with licensed assessors as Texas rules require.",
     points: ["Containment and HEPA air scrubbing", "Antimicrobial treatment", "Clearance testing by an independent assessor"],
-    imageKey: "mould",
+    imageKey: "mold",
   },
   {
     name: "Insurance claim help",

@@ -79,7 +79,19 @@ export function BudgetEstimator({
         <a
           href="#audit"
           className="btn"
-          onClick={() => prefillForm({ formId: "ads-audit", values: { spend: spendBand(budget) } })}
+          onClick={() =>
+            prefillForm({
+              formId: "ads-audit",
+              values: {
+                spend: spendBand(budget),
+                goal: sector.id === "retail" ? "More online sales" : "More enquiries",
+                message:
+                  `From the budget estimator (${sector.label}): ${gbp.format(budget)} a month, ` +
+                  `about ${whole.format(clicks)} clicks at £${sector.cpc.toFixed(2)}, ` +
+                  `${whole.format(leads)} enquiries at ${gbp.format(cpl)} each. Please check these against my account.`,
+              },
+            })
+          }
         >
           Check these figures for my account
         </a>

@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Lint, types, build and browser QA
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Production build
+        run: npm run build
+
+      - name: Start the production server
+        run: |
+          npx next start -p 3100 > server.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -fsS http://localhost:3100/ > /dev/null && exit 0
+            sleep 1
+          done
+          cat server.log
+          exit 1
+
+      # 11 routes x 6 widths: overflow, clipped text, axe, console errors,
+      # broken images, the mobile menu, the call bar; then links, both lead
+      # forms, and the contact form with JavaScript off. Leads are only logged
+      # here (no DATABASE_URL in CI).
+      - name: Browser QA
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: node scripts/qa/screens.mjs http://localhost:3100 --only=screens,links,forms,nojs --strict
+
+      - name: Upload the QA report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-report
+          path: |
+            test-results/qa/*.json
+            server.log
+          retention-days: 14

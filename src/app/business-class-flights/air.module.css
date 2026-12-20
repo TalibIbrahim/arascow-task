@@ -965,6 +965,12 @@
   justify-items: start;
 }
 
+.faqActions > a:not(:global(.btn)) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 .faqActions :global(.btn) {
   --accent: #f3f2ef;
   --accent-ink: #7a1f2b;

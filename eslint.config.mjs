@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Local QA output and scratch scripts (gitignored)
+    "test-results/**",
+    ".taste-skill/**",
   ]),
 ]);
 

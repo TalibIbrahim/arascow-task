@@ -131,6 +131,8 @@
 .heroLinks a {
   display: inline-flex;
   min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
   align-items: center;
 }
 
@@ -965,6 +967,12 @@
   display: flex;
   align-items: center;
   gap: 0.6rem;
+}
+
+.couponFacts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .couponSmall {

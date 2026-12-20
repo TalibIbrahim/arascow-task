@@ -116,14 +116,14 @@ Images were downloaded at 1920 px wide (Wikimedia's standard thumbnail size) or 
 - Size: 1920 × 1440 px
 - Alt: A brown water stain spreading across a suspended ceiling tile above a tiled wall.
 
-### `images/water/mould-on-ceiling-wall.jpg`
+### `images/water/mold-on-ceiling-wall.jpg`
 
 - Title: Indoor Mold
 - Creator: Alexander Davronov
 - Licence: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - Source: https://commons.wikimedia.org/wiki/File:Indoor_Mold.jpg
 - Size: 1920 × 1080 px
-- Alt: Black mould growing along the join between a white ceiling and wall above a window.
+- Alt: Black mold growing along the join between a white ceiling and wall above a window.
 
 ### `images/water/drying-equipment-fan-dehumidifier.jpg`
 
