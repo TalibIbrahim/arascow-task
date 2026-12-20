@@ -21,7 +21,7 @@ Status: ✅ done · 🟡 partly done, see the note · ⏳ waiting on deployment.
 | P4 | **Google Ads, London:** management, PPC campaigns, optimisation, audits, lead generation; benefits, process, results-focused content, FAQs, CTAs | ✅ | `/google-ads-agency-london` has: "PPC management, done for you" (five campaign types), a budget estimator (enquiries and cost per enquiry by sector), "Audit, rebuild, grow", "Lead generation, sector by sector" (how each sector is run), published pricing and terms, seven FAQs, and a free audit form. |
 | P5 | **Accounting, Carrollton TX:** tax preparation, bookkeeping, business accounting, tax planning and more; professional, trustworthy feel | ✅ | `/accounting-services-carrollton-tx` has: the live deadline panel, the quote builder, "Our accounting services" (tax preparation, bookkeeping, business accounting, tax planning, payroll, franchise tax, IRS letters, each with a price), a named CPA, the forms filed, "How a year with us goes", seven FAQs, and the consultation form. |
 | P6 | Home introduces all five services and links to each | ✅ | `/`: the folder drawer in the hero (five links) and the services index, which shows each business's prices and a link to it. |
-| P7 | About: business, purpose, values, credibility | ✅ | `/about`: what the group is, the four rules against each business, the five businesses with their hours and phones, and an honest note that this is a concept. |
+| P7 | About: business, purpose, values, credibility | ✅ | `/about`: what the group is, the four rules against each business, the people behind each business and the founding year (2014), the five businesses with their hours and phones, and an honest note that this is a concept. |
 | P8 | Contact: contact options and a working form | ✅ | `/contact`: the phone, email and hours for every business, plus a general form routed by team. It redirects to `/thank-you` on success. |
 
 ## Research
@@ -59,7 +59,7 @@ Status: ✅ done · 🟡 partly done, see the note · ⏳ waiting on deployment.
 | S1 | SEO-friendly structure and URLs | ✅ | Keyword-plus-location URLs and a flat architecture. See [seo-strategy.md](seo-strategy.md). |
 | S2 | Correct H1/H2/H3 order | ✅ | One `h1` per page, and no skipped levels. Checked in the technical SEO audit. |
 | S3 | Optimised images with alt text | ✅ | AVIF or WebP at responsive sizes, with preloaded heroes and descriptive alt text. Decorative images use `alt=""`. |
-| S4 | Fast loading and clean code | ✅ | All pages are static, there is no animation library, and the JavaScript is small. Largest paint 1.0–1.6 s on a throttled mobile connection; layout shift 0. See README › Results. |
+| S4 | Fast loading and clean code | ✅ | All pages are static, there is no animation library, and the JavaScript is small. Largest paint 1.1–2.0 s on a throttled mobile connection; layout shift 0 on the pages measured. See README › Results. |
 | S5 | Mobile-first | ✅ | Styles are written for phones first, with `min-width` media queries. |
 | S6 | Internal links between pages | ✅ | Header and footer links to every service, with keyword anchors, plus cross-links between related services in the page copy. |
 | S7 | Working forms with success confirmation | ✅ | Server Actions that validate on the server, a honeypot, rate limiting, accessible errors, and the `/thank-you` page. They also work without JavaScript. |

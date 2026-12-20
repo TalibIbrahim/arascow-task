@@ -105,6 +105,8 @@ export default function WaterPage() {
             preload
             fetchPriority="high"
             sizes="(min-width: 56rem) 45vw, 120vw"
+            /* A detailed flood scene: 60 keeps it sharp and about a third lighter */
+            quality={60}
             className={styles.cover}
           />
         </div>

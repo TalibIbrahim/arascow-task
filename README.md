@@ -8,6 +8,55 @@ Larkhaven Group is a fictional company made for this assessment. It runs a denti
 
 **Live site:** [arascow-task.vercel.app](https://arascow-task.vercel.app) · **Stack:** Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS v4 with CSS modules, Neon Postgres, deployed on Vercel.
 
+[![CI](https://github.com/TalibIbrahim/arascow-task/actions/workflows/ci.yml/badge.svg)](https://github.com/TalibIbrahim/arascow-task/actions/workflows/ci.yml)
+
+---
+
+## Start here (for reviewers)
+
+**Five minutes on the live site:**
+
+1. Open a service page on a phone, or narrow the browser: [dentist](https://arascow-task.vercel.app/dentist-carrollton-tx), [water damage](https://arascow-task.vercel.app/water-damage-restoration-carrollton-tx), [business class](https://arascow-task.vercel.app/business-class-flights), [Google Ads](https://arascow-task.vercel.app/google-ads-agency-london), [accounting](https://arascow-task.vercel.app/accounting-services-carrollton-tx). Each has its own design, and the same header and footer.
+2. Use each page's tool, then look at the form below it. The fare picker, the budget estimator and the quote builder fill the form with what you chose, so the lead arrives with its context.
+3. Send the [contact form](https://arascow-task.vercel.app/contact) empty, then with a mistake: the errors are named and tied to their fields. A valid send lands on `/thank-you`. That page is `noindex` and records one GA4 `generate_lead` per send.
+4. View the source of any page for the title, description, canonical, Open Graph tags and one JSON-LD graph. Then check [`/sitemap.xml`](https://arascow-task.vercel.app/sitemap.xml) and [`/robots.txt`](https://arascow-task.vercel.app/robots.txt).
+
+**What proves it works:** every push runs the [CI workflow](.github/workflows/ci.yml): lint, type check, production build, then a real browser over 11 routes × 7 widths (320–1920px). The run fails on:
+- horizontal overflow, or text that is clipped or spills out of its box
+- an axe accessibility violation
+- a console error or a broken image
+- a dead link or anchor
+- an open phone menu that lets keyboard focus escape
+- a form, with or without JavaScript, that does not reach `/thank-you`
+
+The badge above is that run.
+
+**Where the reasoning is:**
+- [docs/REQUIREMENTS-CHECKLIST.md](docs/REQUIREMENTS-CHECKLIST.md): every line of the brief, with where it is met
+- [docs/competitor-research.md](docs/competitor-research.md): the 14 competitor sites
+- [docs/seo-strategy.md](docs/seo-strategy.md): keywords, intent and a 90-day plan for each page
+
+### The brief, line by line
+
+| The brief asks for | Where it is |
+| --- | --- |
+| Five service pages, each with its own intent, audience, structure and design | [The pages](#the-pages) below; one CSS module, copy deck and interactive tool per page |
+| Dentist: about the practice, services, why choose us, FAQs, contact | `/dentist-carrollton-tx`: visit planner with prices, a named dentist, insurance and a savings plan, FAQs, booking form |
+| Water damage: emergency restoration, extraction, structural drying, emergency contact, trust, FAQs | `/water-damage-restoration-carrollton-tx`: 24/7 call and text, arrival times by ZIP, the four-step process, IICRC drying standard, FAQs, emergency form |
+| Business class: "50% OFF on Every Business Class Ticket" as the main selling point | `/business-class-flights`: the H1 is "50% off business class", and a fare picker shows the airline fare struck through beside the half fare |
+| Google Ads, London: management, PPC, optimisation, audits, results-focused content | `/google-ads-agency-london`: published pricing, a budget estimator (labelled as an estimate), sectors, process, free audit form |
+| Accounting: tax prep, bookkeeping, business accounting, tax planning; trustworthy | `/accounting-services-carrollton-tx`: the next three tax deadlines counted in days, priced services, a named CPA, quote builder |
+| Home, About and Contact | `/` routes to all five businesses; `/about` covers the group, its four rules, its people and its founding year; `/contact` has a direct line for each business and one routed form |
+| Competitor research | [docs/competitor-research.md](docs/competitor-research.md) |
+| Unique layouts, clean type, subtle animation, good images, strong heroes | No shared hero or section layout; CSS-only motion that respects reduced motion; openly licensed photos sized to their crops |
+| Consistent header and footer | `src/components/shell/`, themed per page |
+| Responsive on phone, tablet, laptop and desktop | Tested at 320, 360, 390, 768, 1024, 1440 and 1920px in CI; 44px tap targets; a compact cookie banner and a call bar on phones |
+| SEO structure, headings, image alt text, internal links | Keyword-plus-location URLs, one `h1` per page and no skipped levels, alt text on every meaningful image, keyword anchors in the footer and between related services |
+| Fast loading | Static pages, no animation library; largest paint 1.1–2.0 s on a throttled phone ([Results](#results)) |
+| Working forms with success handling | Server Actions with server-side validation, honeypot, rate limit, `/thank-you`; they work without JavaScript |
+| Technical SEO, GA and Search Console | Canonicals, Open Graph, JSON-LD, sitemap with images, robots, real 404; GA4 behind Consent Mode v2; Search Console verified on the live site |
+| Final testing | [Results](#results) and the CI workflow |
+
 ---
 
 ## The pages
@@ -22,7 +71,7 @@ Each service page started from the same question: what does a person searching f
 | [Google Ads agency, London](src/app/google-ads-agency-london/page.tsx) | A results board: published price, sectors and process | A budget estimator: choose a sector and a monthly spend to see the expected enquiries and cost per enquiry, then send those figures with the audit request |
 | [Accounting, Carrollton TX](src/app/accounting-services-carrollton-tx/page.tsx) | A quiet instrument built around the tax calendar | The next three tax deadlines counted in days (Carrollton time), plus a quote builder whose total becomes the consultation request |
 | [Home](src/app/page.tsx) | A filing drawer: one folder per business | A services index: point at a business to print its photograph in the group's blue |
-| [About](src/app/about/page.tsx) | Four rules every business keeps | A table showing each rule against each business, every cell repeating a promise made on that business's own page |
+| [About](src/app/about/page.tsx) | Four rules every business keeps | A table showing each rule against each business, every cell repeating a promise made on that business's own page; then the people who keep them |
 | [Contact](src/app/contact/page.tsx) | One directory, one form | Direct lines for all five teams, plus a general form routed by team |
 
 Plus a privacy policy, a `/thank-you` page (not indexed) and a custom 404.
@@ -99,20 +148,22 @@ The keyword and intent choices for each page are explained in [docs/seo-strategy
 
 ## Results
 
-Measured on the production build (`next build && next start`), 19 December 2026.
+Measured on the production build (`next build && next start`), 20 December 2026.
 
-**Speed** (mobile, throttled to a 4× slower CPU, 150 ms latency and 1.6 Mbps; median of 3 runs for the first three pages):
+**Speed** (mobile, throttled to a 4× slower CPU, 150 ms latency and 1.6 Mbps; median of 3 runs):
 
-| Page | Largest paint | Layout shift |
+| Page | Largest paint | Largest element |
 | --- | --- | --- |
-| Home | 1.0 s | 0 |
-| Dentist | 1.4 s | 0.002 |
-| Water damage | 1.6 s | 0 |
-| Business class | 1.2 s | 0 |
-| Google Ads | 1.3 s | 0 |
-| Accounting | 1.1 s | 0 |
-| About | 1.2 s | 0 |
-| Contact | 1.1 s | 0 |
+| Home | 1.2 s | intro text |
+| About | 1.2 s | hero photo |
+| Contact | 1.3 s | intro text |
+| Dentist | 1.4 s | hero photo |
+| Water damage | 2.0 s | hero photo (a detailed flood scene, served at quality 60) |
+| Business class | 1.5 s | hero photo |
+| Google Ads | 1.6 s | hero photo |
+| Accounting | 1.4 s | hero photo |
+
+Layout shift was 0 on the pages the QA script measures (Home, Dentist, Business class).
 
 Google's "good" threshold is 2.5 s. Two fixes found by QA got us there:
 - **Fonts:** only the wordmark face is preloaded. This Next.js build preloads every `next/font` family on every route, which cost about 400 KB per page; each page now fetches only its own type.
@@ -123,12 +174,13 @@ Lighthouse itself could not run here: Chrome 159 records a trace Lighthouse 12/1
 **Accessibility:**
 - axe-core: **0 violations** on all 11 routes at 390 and 1440 px.
 - Every form works with the keyboard, shows errors linked to their fields, and submits without JavaScript.
-- Phone, email and footer links are 44 px tap targets. Every other control is at least 24 px (WCAG 2.2 AA).
+- Every link and control is at least a 44 px tap target on touch screens, and no text is under 12 px (the QA run reports none).
+- The phone menu moves focus inside it and keeps it there (the page behind is inert), closes with Escape and hands focus back to the menu button.
 
 **Responsive:**
-- 11 routes × 6 widths (360, 390, 768, 1024, 1440, 1920): no horizontal overflow, no text cut off, no broken images, no console errors.
-- The mobile menu opens, closes with Escape and returns focus.
-- The phone call bar stays hidden while the hero, a form or the footer is on screen.
+- 11 routes × 7 widths (320, 360, 390, 768, 1024, 1440, 1920): no horizontal overflow, no text cut off or spilling out of its box, no broken images, no console errors.
+- Every photo is served at least as large as its crop needs on a 2× phone screen.
+- The phone call bar stays hidden while the hero, a form or the footer is on screen. The cookie banner is a 150 px strip on phones.
 
 **Links:** 9 internal pages and 33 in-page anchors, none broken.
 
@@ -136,7 +188,7 @@ Lighthouse itself could not run here: Chrome 159 records a trace Lighthouse 12/1
 - Every page passes a browser-based design inspector at 390, 768 and 1440 px: headline length, contrast, equal margins, overflow, covered text, motion.
 - Two deliberate exceptions: the privacy policy and the 404 page carry no photographs.
 
-Re-run the checks with `npm run test:screens` (needs the production server on port 3100).
+Re-run the checks with `npm run test:screens` (needs the production server on port 3100); add `--strict` to fail on any blocking issue, as CI does.
 
 ## How it was built
 
@@ -148,8 +200,15 @@ Re-run the checks with `npm run test:screens` (needs the production server on po
    - Digital: a teal board
    - Accounting: green, quiet, on one vertical line
 3. **Copy first.** Every page was written as a full copy deck before any markup: real prices, terms and FAQ answers, no lorem ipsum, and no filler like "we are passionate about…".
-4. **Build, then measure.** Every page was checked in a real browser at 390, 768 and 1440px for heading lengths, contrast, margins, overflow, covered text and motion, and fixed until clean. A separate pass ran Playwright at six widths (360–1920), plus axe accessibility checks, throttled mobile speed runs and a dead-link crawl.
-5. **Independent review.** A reviewer playing an Arascow lead developer marked the site against every line of the brief, using [docs/REQUIREMENTS-CHECKLIST.md](docs/REQUIREMENTS-CHECKLIST.md).
+4. **Build, then measure.** Every page was checked in a real browser at 390, 768 and 1440px for heading lengths, contrast, margins, overflow, covered text and motion, and fixed until clean. A separate pass ran Playwright at seven widths (320–1920), plus axe accessibility checks, throttled mobile speed runs and a dead-link crawl. That pass now runs in CI on every push.
+5. **Independent review, three rounds.** A reviewer playing an Arascow lead developer marked the live site against every line of the brief, using [docs/REQUIREMENTS-CHECKLIST.md](docs/REQUIREMENTS-CHECKLIST.md), and a second reviewer tested every page at nine widths for layout and design. Each round's findings were fixed and the QA script was extended to catch that kind of fault next time: text spilling out of a card at tablet width, the 320px phone, focus escaping the menu.
+
+### Deliberate choices
+
+- **No reviews, testimonials, client logos or statistics.** The businesses are fictional, so any of these would be invented. Trust comes from what a real business could publish: prices, named people and their stated credentials, opening hours, guarantees and how the work is done.
+- **No street addresses or map embeds.** Addresses stop at the city, so no real Carrollton or London address is implied.
+- **The Google Ads estimator is labelled as an estimate.** It uses typical cost-per-click and conversion rates for each sector, shows its sum, and claims no client results.
+- **Photographs are openly licensed archive and Creative Commons photos**, credited on each page and in [docs/image-credits.md](docs/image-credits.md). With a real client, these would be replaced by the business's own photography.
 
 ## Run it locally
 
@@ -188,7 +247,8 @@ src/lib/schema.ts, seo.ts     JSON-LD builders and the metadata helper
 src/lib/leads/, actions/      form definitions, validation, storage, notifications
 src/components/shell/         the shared header, footer and phone action bar
 src/proxy.ts                  the admin gate
-scripts/                      IndexNow submitter and QA scripts
+scripts/                      IndexNow submitter, QA (scripts/qa/screens.mjs), photo-credit generator
+.github/workflows/ci.yml      lint, type check, build and browser QA on every push
 docs/                         competitor research, SEO strategy, requirements checklist, image credits
 ```
 
