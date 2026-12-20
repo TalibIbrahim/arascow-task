@@ -9,7 +9,7 @@ import type { Faq } from "@/lib/schema";
 export const airMeta = {
   title: "Business Class Flights at 50% Off | Larkhaven Air",
   description:
-    "50% off every business class ticket: the same seat, flight and date as the airline's own fare, at half the price. Quotes within two hours from our London desk.",
+    "50% off every business class ticket: the same seat, flight and date as the airline's own fare, at half the price. Quotes within two hours.",
 };
 
 export const hero = {

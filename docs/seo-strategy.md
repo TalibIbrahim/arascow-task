@@ -4,7 +4,7 @@ This is how the site is meant to be found, page by page, and what would come nex
 
 ## 1. Architecture
 
-- **One page per search intent.** Each service has its own URL, written the way people search and the way Arascow structures its own site: keyword plus location, lowercase, hyphenated, with no folders and no IDs.
+- **One page per search intent.** Each service has its own URL, written the way people search: keyword plus location, lowercase, hyphenated, with no folders and no IDs.
 
   | Page | URL | Primary intent |
   | --- | --- | --- |

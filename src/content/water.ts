@@ -9,7 +9,7 @@ import type { Faq } from "@/lib/schema";
 export const waterMeta = {
   title: "Water Damage Restoration Carrollton, TX | 24/7 Emergency",
   description:
-    "24/7 water damage restoration in Carrollton, TX. Emergency water extraction, structural drying and mold prevention, with a crew at most homes within 60 minutes.",
+    "24/7 water damage restoration in Carrollton, TX: water extraction, structural drying and mold prevention, with a crew at most homes in 60 minutes.",
 };
 
 export const hero = {

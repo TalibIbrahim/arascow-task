@@ -31,7 +31,7 @@ const img = {
   light: photos.get("dental-operating-light"),
   xray: photos.get("panoramic-dental-x-ray"),
   tools: photos.get("dental-workstation-tools"),
-  square: photos.get("carrollton-square-gazebo"),
+  waiting: photos.get("dental-waiting-room"),
 };
 /* One photo per service, keyed by the service's imageKey; none repeats on the page */
 const tileImage: Record<string, (typeof img)[keyof typeof img]> = {
@@ -276,8 +276,8 @@ export default function DentalPage() {
           </li>
           <li className={styles.boardPhoto}>
             <Image
-              src={img.square.src}
-              alt="The white gazebo on the lawn of the historic downtown square in Carrollton, Texas"
+              src={img.waiting.src}
+              alt="A calm dental waiting room with armchairs, a sofa and soft daylight"
               fill
               sizes="(min-width: 75rem) 50vw, 100vw"
               className={styles.cover}
@@ -317,6 +317,18 @@ export default function DentalPage() {
             </details>
           ))}
         </div>
+        {/* Sister businesses, linked here rather than beside the booking form */}
+        <p className={styles.faqMore}>
+          Need water damage help or a tax return instead? See{" "}
+          <Link href="/water-damage-restoration-carrollton-tx" className="link">
+            Larkhaven Restoration
+          </Link>{" "}
+          and{" "}
+          <Link href="/accounting-services-carrollton-tx" className="link">
+            Larkhaven Tax &amp; Accounting
+          </Link>
+          , also in Carrollton.
+        </p>
       </section>
 
       {/* Contact: the clip-out coupon */}
@@ -339,17 +351,7 @@ export default function DentalPage() {
                 </li>
               ))}
             </ul>
-            <p className={styles.couponSmall}>
-              Serving {areaServed.slice(0, -1).join(", ")} and North Dallas. Need water damage help or a tax return instead? See{" "}
-              <Link href="/water-damage-restoration-carrollton-tx" className="link">
-                Larkhaven Restoration
-              </Link>{" "}
-              and{" "}
-              <Link href="/accounting-services-carrollton-tx" className="link">
-                Larkhaven Tax &amp; Accounting
-              </Link>
-              .
-            </p>
+            <p className={styles.couponSmall}>Serving {areaServed.slice(0, -1).join(", ")} and North Dallas.</p>
           </div>
           <div className={styles.couponRight}>
             <LeadForm formId="dental-booking" page={PATH} columns={2} className={styles.couponForm} note="We never share your details. Reply within one business hour." />

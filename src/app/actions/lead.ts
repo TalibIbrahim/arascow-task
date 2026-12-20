@@ -39,7 +39,6 @@ function str(v: FormDataEntryValue | null, max = 300): string {
   return typeof v === "string" ? v.trim().slice(0, max) : "";
 }
 
-/** Each send gets its own reference, so the page counts one conversion per send. */
 /**
  * The success page. `ref` marks a real send: the page counts one conversion
  * per ref, so a bot shown the same page (without one) is never counted.

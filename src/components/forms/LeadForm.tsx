@@ -67,6 +67,16 @@ export function LeadForm({ formId, page, className = "", columns = 1, submitClas
         if (el instanceof RadioNodeList) el.value = value;
         else el.value = value;
       }
+      // Hand the visitor on to the first field still to fill, so keyboard and
+      // screen reader users land in the form the tool just filled in. The
+      // link's own jump to the form section has already scrolled the page.
+      const form = formRef.current;
+      requestAnimationFrame(() => {
+        const next = Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>("input, select, textarea")).find(
+          (f) => f.type !== "hidden" && !f.closest("[aria-hidden='true']") && !f.disabled && f.required && !f.value,
+        );
+        next?.focus({ preventScroll: true });
+      });
     };
     window.addEventListener(PREFILL_EVENT, onPrefill);
     return () => window.removeEventListener(PREFILL_EVENT, onPrefill);

@@ -102,15 +102,22 @@
   }
 }
 
+/* Phones: the photograph runs edge to edge under the headline, wide enough
+   to read as standing water at a glance */
 .heroPhoto {
   position: relative;
   z-index: 1;
-  width: 72%;
-  aspect-ratio: 3 / 4;
-  max-height: 62svh;
+  width: calc(100% + 2 * var(--margin));
+  margin-inline: calc(var(--margin) * -1);
+  aspect-ratio: 16 / 10;
+  max-height: 32svh;
   /* Clear of the headline: no letter sits on the photograph */
   margin-top: 1rem;
   overflow: hidden;
+}
+
+.heroPhoto img {
+  object-position: 50% 40%;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -142,29 +149,29 @@
   }
 }
 
-.heroFlankLeft {
+.heroCopy {
   display: grid;
-  gap: 1.25rem;
+  gap: 1rem;
   justify-items: start;
   width: 100%;
-  padding: 1.75rem 0 0;
+  padding: 1.5rem 0 0;
 }
 
-.heroFlankLeft p {
-  max-width: 36ch;
+.heroLead {
+  max-width: 38ch;
+  font-size: 1.0625rem;
+}
+
+/* Directly above the call button: someone is there now */
+.heroStatus {
+  font-weight: 600;
+  font-size: 0.9375rem;
 }
 
 .heroButtons {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-}
-
-.heroFlankRight {
-  width: 100%;
-  padding: 1rem 0 0;
-  color: var(--muted);
-  font-size: 0.9375rem;
 }
 
 /* From a small tablet up the service shares a line: "Water damage restoration / Carrollton, TX" */
@@ -183,12 +190,17 @@
   }
 }
 
+/* Desktop: headline across the top, then one column of copy, status and
+   buttons beside a wide photograph */
 @media (min-width: 56rem) {
   .hero {
-    grid-template-columns: 1fr minmax(0, 30vw) 1fr;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--gutter, 2.5rem);
     align-items: end;
+    justify-items: stretch;
     min-height: calc(100svh - var(--header-h));
     padding-top: 2rem;
+    padding-bottom: 2rem;
   }
   .heroTitle {
     grid-column: 1 / -1;
@@ -197,29 +209,22 @@
     grid-column: 2;
     grid-row: 2;
     width: 100%;
-    max-height: none;
-    aspect-ratio: auto;
-    height: 56svh;
-    margin-top: clamp(16px, 2vw, 32px);
-    align-self: start;
+    margin: clamp(16px, 2vw, 32px) 0 0;
+    aspect-ratio: 4 / 3;
+    max-height: calc(100svh - var(--header-h) - 21rem);
+    align-self: end;
   }
-  .heroFlankLeft {
+  .heroCopy {
     grid-column: 1;
     grid-row: 2;
     align-self: end;
-    justify-self: start;
-    max-width: 340px;
-    padding: 0 2rem 2rem 0;
+    gap: 1.25rem;
+    padding: 0;
   }
-  .heroFlankRight {
-    grid-column: 3;
-    grid-row: 2;
-    align-self: end;
-    justify-self: end;
-    max-width: 260px;
-    padding: 0 0 2rem 2rem;
-    text-align: right;
-    color: var(--ink);
+  .heroLead {
+    font-size: 1.25rem;
+  }
+  .heroStatus {
     font-size: 1.0625rem;
   }
 }
@@ -446,6 +451,14 @@
   .timelineNow,
   .timelineDo {
     padding: 2.5rem;
+  }
+  /* The damage meter sits at the foot of its card, level with the call
+     button beside it, instead of leaving the lower card empty */
+  .timelineNow {
+    grid-template-rows: auto auto 1fr;
+  }
+  .timelineNow .risk {
+    align-self: end;
   }
   .ticks {
     font-size: 1rem;
@@ -895,8 +908,9 @@
   margin-top: 0.75rem;
 }
 
-.closeSmall {
-  font-size: 0.9375rem;
+.faqMore {
+  padding-block: 2rem 0;
+  font-size: 1rem;
   color: var(--muted);
 }
 
@@ -920,8 +934,12 @@
 }
 
 /* Short phones: a shorter photo, so the call button is on the first screen */
-@media (max-width: 39.99rem) and (max-height: 45rem) {
+@media (max-width: 55.99rem) and (max-height: 45rem) {
   .heroPhoto {
-    max-height: 27svh;
+    max-height: 21svh;
+  }
+  .heroCopy {
+    gap: 0.75rem;
+    padding-top: 1.1rem;
   }
 }

@@ -430,10 +430,15 @@ const COVER_STATE = (sel) => {
     [r.right - r.width * 0.2, r.top + r.height / 2],
   ];
   const coveredBy = [];
+  let consentOver = false;
   for (const [x, y] of points) {
     if (y < 0 || y > window.innerHeight) continue;
     const top = document.elementFromPoint(x, y);
-    if (top && top !== el && !el.contains(top)) coveredBy.push(window.__qaSel(top));
+    if (!top || top === el || el.contains(top)) continue;
+    // The cookie banner (analytics builds only) sits over the foot of the
+    // screen until the visitor chooses; it is reported apart from the bar
+    if (top.closest('[role="dialog"]')) consentOver = true;
+    else coveredBy.push(window.__qaSel(top));
   }
   const overlap =
     barOnScreen && br.top < r.bottom && br.bottom > r.top && br.left < r.right && br.right > r.left;
@@ -442,6 +447,7 @@ const COVER_STATE = (sel) => {
     bar: br ? { top: Math.round(br.top), bottom: Math.round(br.bottom), away: bar.hasAttribute("data-away"), onScreen: barOnScreen } : null,
     overlapsBar: !!overlap,
     coveredBy: [...new Set(coveredBy)],
+    consentOver,
   };
 };
 
@@ -1048,6 +1054,7 @@ function summarise() {
     if (i.clippedText?.length) lines.push(`CLIPPED ${tag}: ${i.clippedText.map((c) => `"${c.text}" cut ${c.cutPx}px`).slice(0, 4).join("; ")}`);
     if (s.menu && !s.menu.ok) lines.push(`MENU ${tag}: ${JSON.stringify(s.menu)}`);
     if (s.actionBar?.checks?.some((c) => c.overlapsBar || c.coveredBy?.length)) lines.push(`ACTIONBAR ${tag}: covers a submit button`);
+    if (s.actionBar?.checks?.some((c) => c.consentOver)) lines.push(`CONSENT-OVER ${tag}: the open cookie banner sits over a submit button at the foot of the screen (until a choice is made)`);
     if (s.actionBar?.footerCovered?.length) lines.push(`ACTIONBAR ${tag}: covers footer ${s.actionBar.footerCovered.join(", ")}`);
     if (s.axe?.length) lines.push(`AXE ${tag}: ${s.axe.map((v) => `${v.id}(${v.impact})x${v.nodes.length}`).join(", ")}`);
   }

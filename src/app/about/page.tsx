@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { FocusableScrollers } from "@/components/FocusableScrollers";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteShell } from "@/components/shell/SiteShell";
 import { sourceSerif } from "@/lib/fonts/source-serif";
@@ -87,6 +88,9 @@ export default function AboutPage() {
           Each rule below is a promise made on that business&apos;s own page. Read across to see how it works in a dental chair, a flooded kitchen, a
           business class cabin, an ads account and a tax return.
         </p>
+        <p className={styles.swipeHint} aria-hidden="true">
+          Swipe each rule to see all five businesses <ArrowRight size={16} />
+        </p>
         <div className={styles.tableWrap} data-reveal style={delay(120)}>
           <table className={styles.table}>
             <caption className="sr-only">How each Larkhaven business keeps the four group rules</caption>
@@ -115,6 +119,7 @@ export default function AboutPage() {
               ))}
             </tbody>
           </table>
+          <FocusableScrollers selector={`.${styles.table} tbody tr`} label="scroll sideways for all five businesses" />
         </div>
       </section>
 

@@ -115,6 +115,16 @@
   max-width: 92%;
 }
 
+.offer {
+  display: block;
+  margin-top: 0.6rem;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
 .leftRail {
   display: contents;
 }

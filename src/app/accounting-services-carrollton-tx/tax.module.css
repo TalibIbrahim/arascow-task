@@ -1,7 +1,7 @@
 /*
  * Larkhaven Tax & Accounting.
- * On wide screens everything hangs on one vertical alignment (--axis); below
- * that the content uses the full width. Sections are separated by space
+ * Every section hangs on one left edge (--axis): the page margin, and on wide
+ * screens a centred 78rem frame, so no screen has an empty strip down one side. Sections are separated by space
  * alone, Carrollton today is shown in colour and the old records in grey,
  * and the green is kept for the one thing on each screen that needs it.
  */
@@ -30,7 +30,7 @@
   .process,
   .faq,
   .contact {
-    --axis: 27vw;
+    --axis: max(var(--margin), calc((100vw - 78rem) / 2));
   }
 }
 
@@ -40,7 +40,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas: "column" "photo" "panel";
-  padding-inline: var(--axis) var(--margin);
+  padding-inline: var(--axis);
 }
 
 .column {
@@ -138,14 +138,14 @@
   max-width: 560px;
 }
 
-/* The street outside: under the text on phones, beside it on tablets and
-   laptops, hung in the gutter left of the axis on wide screens */
+/* A bright desk: under the text on phones, a large photo beside the text and
+   the deadlines from a tablet up, so the first screen has one clear anchor */
 .heroPhoto {
   grid-area: photo;
   display: grid;
   gap: 0.6rem;
   max-width: 40rem;
-  margin-bottom: 2.5rem;
+  margin: 0 0 2.5rem;
 }
 
 .heroFrame {
@@ -157,7 +157,7 @@
 }
 
 .heroFrame img {
-  object-position: 30% 60%;
+  object-position: 42% 50%;
 }
 
 .heroPhoto figcaption {
@@ -167,51 +167,33 @@
 
 @media (min-width: 56rem) {
   .hero {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 30%);
-    grid-template-rows: minmax(calc(100svh - var(--header-h) - 240px), auto) auto;
-    grid-template-areas: "column photo" "panel panel";
-    column-gap: clamp(2rem, 4vw, 4rem);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-areas: "column photo" "panel photo";
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(2rem, 4vw, 4.5rem);
+    padding-top: clamp(2rem, 7svh, 4rem);
   }
   .column {
-    padding-top: 10svh;
-    padding-bottom: 3rem;
+    padding-top: 0;
+    padding-bottom: 2.5rem;
+  }
+  .heroPanel {
+    align-self: start;
   }
   .heroPhoto {
     align-self: start;
-    margin: calc(10svh + 0.5rem) 0 0;
-    gap: 0.75rem;
+    max-width: none;
+    margin: 0;
   }
   .heroFrame {
-    aspect-ratio: 3 / 4;
-  }
-  .heroPhoto figcaption {
-    max-width: 30ch;
+    aspect-ratio: 4 / 5;
   }
   .title {
-    font-size: clamp(3rem, 4.6vw, 5.5rem);
-    white-space: nowrap;
+    font-size: clamp(2.75rem, 4.4vw, 5rem);
   }
   .lead {
     font-size: 1.1875rem;
-  }
-}
-
-@media (min-width: 75rem) {
-  .hero {
-    position: relative;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "column" "panel";
-  }
-  .heroPhoto {
-    grid-area: auto;
-    position: absolute;
-    top: calc(10svh + 0.5rem);
-    left: var(--margin);
-    width: calc(var(--axis) - var(--margin) - clamp(2rem, 4vw, 4rem));
-    margin: 0;
-  }
-  .title {
-    font-size: clamp(3.25rem, 5.4vw, 5.5rem);
+    max-width: 44ch;
   }
 }
 
@@ -605,14 +587,14 @@
     font-size: clamp(2.5rem, 3vw, 2.75rem);
     margin-bottom: 3rem;
   }
+  /* Steps close together, so the sticky quote stays beside the choice just
+     made and "Send me this quote" is never far away */
   .block {
     max-width: 44ch;
-    min-height: 50svh;
     align-content: start;
+    padding-bottom: 3rem;
   }
-  /* The last choice ends the section: no empty half-screen after it */
   .block:last-child {
-    min-height: 0;
     padding-bottom: 2rem;
   }
   .blockLine {
@@ -686,7 +668,7 @@
   display: grid;
   gap: 2rem;
   margin-top: var(--section-gap);
-  padding-inline: var(--axis) var(--margin);
+  padding-inline: var(--axis);
 }
 
 .servicesTitle {
@@ -697,7 +679,6 @@
 .serviceList {
   display: grid;
   gap: 1.75rem;
-  max-width: 980px;
 }
 
 .serviceRow {
@@ -714,11 +695,11 @@
 
 .serviceRow p {
   max-width: 52ch;
-  color: var(--muted);
+  color: color-mix(in srgb, var(--ink) 82%, var(--bg));
 }
 
 .servicePrice {
-  font-weight: 500;
+  font-weight: 600;
 }
 
 @media (min-width: 40rem) {
@@ -747,13 +728,15 @@
     gap: 2.25rem;
   }
   .serviceRow {
-    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 18rem) minmax(0, 1fr) auto;
     column-gap: 3rem;
+    padding-bottom: 2.25rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
   }
   .serviceRow p {
     grid-column: 2;
     grid-row: 1;
-    max-width: 52ch;
+    max-width: 60ch;
   }
   .servicePrice {
     grid-column: 3;
@@ -784,23 +767,27 @@
   font-size: 0.9375rem;
 }
 
-.aboutFacts dt,
-.files li span:last-child {
+.aboutFacts dt {
   color: var(--muted);
+}
+
+/* What we file: a list to read, in ink, with the timing beside each form */
+.files li span:last-child {
+  color: color-mix(in srgb, var(--ink) 75%, var(--bg));
 }
 
 .filesWord {
   font-family: var(--text);
   font-weight: 500;
-  font-size: 1.0625rem;
+  font-size: 1.375rem;
   letter-spacing: 0;
   margin-top: 1.5rem;
 }
 
 .files {
   display: grid;
-  gap: 0.6rem;
-  font-size: 1rem;
+  gap: 0.75rem;
+  font-size: 1.0625rem;
 }
 
 .files li {
@@ -844,9 +831,9 @@
     margin: 0;
   }
   .files {
-    grid-template-columns: repeat(2, minmax(0, 300px));
-    column-gap: 64px;
-    row-gap: 0.65rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 3.5rem;
+    row-gap: 0.85rem;
     align-content: start;
     max-width: none;
   }
@@ -854,9 +841,12 @@
 
 @media (min-width: 75rem) {
   .about {
-    --gutter: calc(var(--axis) - var(--margin));
-    row-gap: 7.5rem;
-    padding-right: 10vw;
+    --gutter: 16rem;
+    row-gap: 5rem;
+    padding-inline: var(--axis);
+  }
+  .files {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -864,7 +854,7 @@
 
 .process {
   margin-top: var(--section-gap);
-  padding-inline: var(--axis) var(--margin);
+  padding-inline: var(--axis);
 }
 
 .processGrid {
@@ -999,9 +989,9 @@
 
 .faq {
   display: grid;
-  gap: 0.25rem;
+  gap: 1.25rem;
   margin-top: var(--section-gap);
-  padding-inline: var(--axis) var(--margin);
+  padding-inline: var(--axis);
 }
 
 /* A heading like the page's other section titles, not a grey label */
@@ -1011,122 +1001,100 @@
   font-size: 1.75rem;
   letter-spacing: 0;
   color: var(--ink);
-  margin-bottom: 0.75rem;
 }
 
-.faqPair {
-  display: grid;
+.faqList {
+  border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
 }
 
-.faqQ {
+.faqItem {
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+}
+
+.faqItem summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 60px;
+  padding: 0.9rem 0;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faqItem summary::-webkit-details-marker {
+  display: none;
+}
+
+.faqItem summary h3 {
   font-family: var(--text);
-  font-weight: 400;
+  font-weight: 500;
   font-size: 1.125rem;
   letter-spacing: 0;
-}
-
-.faqQ button {
-  display: flex;
-  align-items: baseline;
-  gap: 0.75rem;
-  width: 100%;
-  min-height: 44px;
-  padding: 0.6rem 0;
-  background: none;
-  border: 0;
-  color: var(--muted);
-  font: inherit;
   line-height: 1.35;
-  text-align: left;
-  cursor: pointer;
-  transition: color 150ms ease;
 }
 
-.faqQ .faqOn {
-  color: var(--ink);
+.faqItem p {
+  max-width: 62ch;
+  padding: 0 2.5rem 1.5rem 0;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--ink) 85%, var(--bg));
 }
 
-.dot {
+/* A plus that turns into a minus */
+.faqSign {
+  position: relative;
   flex: none;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--muted);
-  transform: translateY(-0.1em);
-  transition: background-color 150ms ease;
+  width: 14px;
+  height: 14px;
 }
 
-.faqOn .dot {
-  background: var(--accent);
+.faqSign::before,
+.faqSign::after {
+  content: "";
+  position: absolute;
+  inset: 6px 0 auto;
+  height: 2px;
+  background: currentColor;
+  transition: transform 200ms var(--ease-out);
 }
 
-.faqA {
-  display: none;
-  padding: 0 0 1rem 1.25rem;
+.faqSign::after {
+  transform: rotate(90deg);
 }
 
-.faqAOn {
-  display: block;
+.faqItem[open] .faqSign::after {
+  transform: rotate(0deg);
 }
 
-.faqA p {
-  font-size: 1.1875rem;
-  line-height: 1.45;
-  max-width: 40ch;
+@media (hover: hover) and (pointer: fine) {
+  .faqItem summary:hover h3 {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
 }
 
 @media (min-width: 56rem) {
   .faq {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: 4vw;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    column-gap: clamp(2rem, 5vw, 5rem);
     align-items: start;
   }
   .faqHeading {
-    grid-column: 1;
-  }
-  .faqPair {
-    display: contents;
-  }
-  .faqQ {
-    grid-column: 1;
-  }
-  .faqA {
-    display: block;
-    grid-column: 2;
-    grid-row: 1 / span var(--rows);
-    align-self: stretch;
-    padding: 0;
-    visibility: hidden;
-    opacity: 0;
-    transition:
-      opacity 150ms ease,
-      visibility 0s linear 150ms;
-  }
-  .faqAOn {
-    visibility: visible;
-    opacity: 1;
-    transition: opacity 150ms ease;
-  }
-  .faqA p {
     position: sticky;
-    top: calc(var(--header-h) + 3rem);
-    font-size: clamp(1.5rem, 1.8vw, 1.75rem);
-    line-height: 1.3;
-    max-width: 30ch;
+    top: calc(var(--header-h) + 2rem);
+    font-size: 2rem;
   }
-}
-
-@media (min-width: 75rem) {
-  .faq {
-    grid-template-columns: minmax(0, 30vw) minmax(0, 1fr);
-    column-gap: 6vw;
+  .faqItem summary h3 {
+    font-size: 1.25rem;
   }
 }
 
 /* ---------- Contact: one prompt, one form ---------- */
 
 .contact {
-  padding: calc(var(--section-gap) + 1.5rem) var(--margin) 2rem var(--axis);
+  padding: calc(var(--section-gap) + 1.5rem) var(--axis) 2rem;
   scroll-margin-top: var(--header-h);
 }
 
@@ -1221,11 +1189,18 @@
     padding-top: 5.5rem;
   }
   .contactPhoto {
-    display: block;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .contactFrame {
     position: relative;
     aspect-ratio: 4 / 3;
     overflow: hidden;
     background: var(--surface);
+  }
+  .contactPhoto figcaption {
+    font-size: 0.9375rem;
+    color: var(--muted);
   }
   .contactRows {
     margin-top: 0;

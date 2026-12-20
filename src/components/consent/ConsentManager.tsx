@@ -20,11 +20,33 @@ export function ConsentManager() {
   useEffect(() => {
     if (!GA_ID) return;
     const existing = readConsent();
+    let stopWaiting = () => {};
     if (existing) {
       applyConsent(existing);
-    } else {
+    } else if (window.innerWidth >= 1024 && window.innerHeight >= 600 || location.pathname === "/thank-you") {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- the stored choice only exists in the browser
       setOpen(true);
+    } else {
+      // On a phone the banner would cover the first screen's call or book
+      // button, so it waits for the visitor's first scroll (or Tab key).
+      // Nothing is measured before a choice either way: Google's tag only
+      // loads once analytics is allowed.
+      const show = () => {
+        stopWaiting();
+        setOpen(true);
+      };
+      const onScroll = () => {
+        if (window.scrollY > 120) show();
+      };
+      const onKey = (e: KeyboardEvent) => {
+        if (e.key === "Tab") show();
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("keydown", onKey);
+      stopWaiting = () => {
+        window.removeEventListener("scroll", onScroll);
+        window.removeEventListener("keydown", onKey);
+      };
     }
     const reopen = () => {
       const c = readConsent();
@@ -34,7 +56,10 @@ export function ConsentManager() {
       setOpen(true);
     };
     window.addEventListener(CONSENT_EVENT, reopen);
-    return () => window.removeEventListener(CONSENT_EVENT, reopen);
+    return () => {
+      stopWaiting();
+      window.removeEventListener(CONSENT_EVENT, reopen);
+    };
   }, []);
 
   // Click-to-call is the most valuable conversion on a local service site.

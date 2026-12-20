@@ -147,11 +147,15 @@
 
 .rules {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
   padding: var(--section-gap) var(--margin) 0;
 }
 
 .tableWrap {
+  /* A grid item may shrink below its content, so the rows scroll instead of
+     widening the page */
+  min-width: 0;
   margin-top: 1.5rem;
 }
 
@@ -163,17 +167,57 @@
   line-height: 1.45;
 }
 
+/* Phones: plain blocks, so the table cannot grow past the screen; each row
+   below scrolls on its own */
+.table,
+.table tbody {
+  display: block;
+  width: 100%;
+}
+
 .table thead {
   display: none;
 }
 
+/* Phones: each rule is one row that swipes sideways through the five
+   businesses, the rule's name staying put, instead of twenty stacked cards */
 .table tbody tr {
   display: grid;
-  gap: 4px;
-  margin-bottom: 2rem;
+  grid-template-columns: repeat(5, 84%);
+  column-gap: 8px;
+  margin: 0 calc(var(--margin) * -1) 1.75rem;
+  padding: 0 var(--margin) 0.5rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--margin);
+  scrollbar-width: thin;
+}
+
+.table tbody tr:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.table tbody tr > td {
+  scroll-snap-align: start;
+}
+
+.swipeHint {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  color: var(--muted);
 }
 
 .table tbody th {
+  grid-column: 1 / -1;
+  justify-self: start;
+  position: sticky;
+  left: 0;
+  max-width: calc(100vw - 2 * var(--margin));
   padding: 0 0 0.6rem;
   text-align: left;
   font-family: var(--display);
@@ -237,6 +281,12 @@
     margin: -6px;
     width: calc(100% + 12px);
   }
+  .table {
+    display: table;
+  }
+  .table tbody {
+    display: table-row-group;
+  }
   .table thead {
     display: table-header-group;
   }
@@ -255,8 +305,15 @@
   .table tbody tr {
     display: table-row;
     margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .swipeHint {
+    display: none;
   }
   .table tbody th {
+    position: static;
+    max-width: none;
     padding: 1rem 1rem 1rem 0;
     vertical-align: top;
     font-size: 1.25rem;

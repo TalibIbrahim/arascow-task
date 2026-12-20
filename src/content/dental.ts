@@ -8,7 +8,7 @@ import type { Faq } from "@/lib/schema";
 export const dentalMeta = {
   title: "Dentist in Carrollton, TX | Family & Emergency Dental",
   description:
-    "Family, cosmetic and same-day emergency dentistry in Carrollton, Texas. Saturday hours, prices shown before treatment and a $29/month savings plan. Book online.",
+    "Family, cosmetic and same-day emergency dentistry in Carrollton, TX. Saturday hours, prices shown before treatment and a $29/month savings plan.",
 };
 
 export const hero = {

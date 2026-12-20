@@ -2,13 +2,20 @@ import type { Credit } from "@/components/shell/Footer";
 
 /**
  * Photographs come from open collections (Wikimedia Commons, Openverse) under
- * licences that allow commercial use with attribution. Each folder's
- * credits.json is written by the download tool; this turns it into typed
- * image records and the credit lines each page prints in its footer.
+ * licences that allow commercial use with attribution, and from Unsplash under
+ * the Unsplash License. Each folder's credits.json records them; this turns it
+ * into typed image records and the credit lines each page prints in its footer.
+ *
+ * An Unsplash photo carries a `src` on images.unsplash.com: the Unsplash API
+ * terms ask for photos to be loaded from Unsplash, so the file is not copied
+ * into /public. next/image still resizes and serves it from this site, and
+ * next.config.ts allows exactly these photo paths and no others.
  */
 
 type RawCredit = {
   file: string;
+  /** A remote source (Unsplash); without it the photo is the local `file` */
+  src?: string;
   title: string;
   creator: string;
   license: string;
@@ -30,7 +37,7 @@ export function photoSet(raw: RawCredit[]) {
   for (const r of raw) {
     const name = r.file.split("/").pop()!.replace(/\.[a-z0-9]+$/i, "");
     byName.set(name, {
-      src: r.file.replace(/^public/, ""),
+      src: r.src ?? r.file.replace(/^public/, ""),
       width: r.width,
       height: r.height,
       credit: {

@@ -9,7 +9,8 @@ import styles from "./group.module.css";
 export const metadata = {
   title: { absolute: "Page not found | Larkhaven Group" },
   description: "This page isn't on file. Every Larkhaven business is one tap away from here.",
-  robots: { index: false, follow: true },
+  // No robots entry: Next.js already marks a not-found response noindex, and a
+  // second tag here would duplicate it
 };
 
 /** The drawer again: one folder per business, so a lost visitor is one tap from the right page. */

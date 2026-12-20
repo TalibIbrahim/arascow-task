@@ -24,7 +24,7 @@ export const metadata = pageMetadata({ ...waterMeta, path: PATH });
 
 const photos = photoSet(credits);
 const img = {
-  street: photos.get("houston-flood-harvey"),
+  hero: photos.get("chair-in-floodwater"),
   flooded: photos.get("flooded-house-interior"),
   drying: photos.get("drying-equipment-fan-dehumidifier"),
   storm: photos.get("winter-storm-uri-north-texas"),
@@ -35,7 +35,7 @@ const img = {
 const pageCredits = photos.credits();
 
 const alts: Record<string, string> = {
-  street: "Floodwater filling the walkway between brick apartment buildings after Hurricane Harvey in Texas",
+  hero: "A wooden chair standing in shallow floodwater, the water lit orange by lights nearby",
   flooded: "Dining chairs standing in brown floodwater inside a house",
   drying: "An air mover fan and a dehumidifier drying a wet wooden floor in a hallway",
   storm: "Snow covering front yards and pickup trucks on a North Texas street during Winter Storm Uri in February 2021",
@@ -49,7 +49,7 @@ const jsonLd = graph(
   businessLd(d, {
     type: ["HomeAndConstructionBusiness", "EmergencyService"],
     description: "24/7 emergency water damage restoration, water extraction, structural drying and mold remediation in Carrollton, Texas.",
-    image: [img.street.src, img.flooded.src, img.drying.src],
+    image: [img.hero.src, img.flooded.src, img.drying.src],
     priceRange: "$$",
     areaServed: coverage.rows.map((r) => r.area.replace(/ \(west\)$/, "")),
     services: services.map((s) => ({ name: s.name, description: s.body })),
@@ -76,7 +76,9 @@ export default function WaterPage() {
     >
       <JsonLd data={jsonLd} />
 
-      {/* Hero: shouted headline, rising photograph */}
+      {/* Hero: shouted headline, then the photograph beside one column that
+          answers an emergency visitor's three questions in reading order: is
+          this my problem, is someone available now, how do I call */}
       <section className={styles.hero} aria-labelledby="water-title">
         <h1 id="water-title" className={styles.heroTitle}>
           {/* The service, then the place: two lines on desktop, three on a phone */}
@@ -99,20 +101,23 @@ export default function WaterPage() {
         </h1>
         <div className={styles.heroPhoto}>
           <Image
-            src={img.street.src}
-            alt={alts.street}
+            src={img.hero.src}
+            alt={alts.hero}
             fill
             preload
             fetchPriority="high"
-            /* The file is cropped to the box's 3:4, so its width is all it needs */
-            sizes="(min-width: 56rem) 38vw, 66vw"
-            /* A detailed flood scene: 60 keeps it sharp and about a third lighter */
+            sizes="(min-width: 56rem) 56vw, 100vw"
+            /* Rippling water is detail-heavy: 60 keeps it sharp and about a third lighter */
             quality={60}
             className={styles.cover}
           />
         </div>
-        <div className={styles.heroFlankLeft}>
-          <p>{hero.lead}</p>
+        <div className={styles.heroCopy}>
+          <p className={styles.heroLead}>{hero.lead}</p>
+          <p className={styles.heroStatus}>
+            <span className={styles.alertDot} aria-hidden="true" />
+            Crews on call now. {hero.fact}
+          </p>
           <div className={styles.heroButtons}>
             <a href={telHref(d.phone)} className="btn" data-track="call">
               <Phone aria-hidden size={18} /> Call {d.phone.display}
@@ -122,10 +127,6 @@ export default function WaterPage() {
             </a>
           </div>
         </div>
-        <p className={styles.heroFlankRight}>
-          <span className={styles.alertDot} aria-hidden="true" />
-          Crews on call now. {hero.fact}
-        </p>
       </section>
 
       {/* Timeline: what the water is doing right now */}
@@ -242,6 +243,14 @@ export default function WaterPage() {
             </div>
           </div>
         ))}
+        {/* A sister business, linked here rather than under the dispatch form */}
+        <p className={`frame ${styles.faqMore}`}>
+          Water damage often means a claim and an unexpected bill.{" "}
+          <Link href="/accounting-services-carrollton-tx" className="link">
+            Larkhaven Tax &amp; Accounting
+          </Link>{" "}
+          can help you keep the paperwork straight.
+        </p>
       </section>
 
       {/* Close: the object returns, with the dispatch form */}
@@ -270,13 +279,6 @@ export default function WaterPage() {
             className={styles.dispatchForm}
             note="We call back within 10 minutes, any hour."
           />
-          <p className={styles.closeSmall}>
-            Water damage often means a claim and an unexpected bill.{" "}
-            <Link href="/accounting-services-carrollton-tx" className="link">
-              Larkhaven Tax &amp; Accounting
-            </Link>{" "}
-            can help you keep the paperwork straight.
-          </p>
         </div>
       </section>
     </SiteShell>

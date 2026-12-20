@@ -19,6 +19,7 @@ function friendly(field: FieldDef): string {
  * under the field it belongs to.
  */
 function missingMessage(field: FieldDef): string {
+  if (field.requiredMessage) return field.requiredMessage;
   const name = friendly(field).replace(/^your /, "");
   const isNoun = !field.label.includes("?") && name.split(" ").length <= 3;
   if (field.type === "select" || field.type === "radio") {

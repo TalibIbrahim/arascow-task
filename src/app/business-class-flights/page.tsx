@@ -24,7 +24,7 @@ export const metadata = pageMetadata({ ...airMeta, path: PATH, locale: "en_GB" }
 const photos = photoSet(credits);
 const img = {
   wing: photos.get("wing-above-clouds-sunset"),
-  seat: photos.get("business-class-seat"),
+  seat: photos.get("business-class-suite"),
   terminal: photos.get("airport-terminal-hall"),
   tokyo: photos.get("tokyo-tower-night"),
   dubai: photos.get("dubai-skyline-dusk"),
@@ -38,7 +38,7 @@ const pageCredits = photos.credits();
 
 const alts: Record<ImgKey, string> = {
   wing: "An aircraft wing above the clouds at sunset",
-  seat: "A business class seat beside the window on a long-haul aircraft",
+  seat: "A business class suite by the window, with a leather seat, a cushion and a large screen",
   terminal: "Travellers crossing a bright airport terminal hall under a glass roof",
   tokyo: "Tokyo at night with Tokyo Tower lit orange among the skyscrapers",
   dubai: "The Dubai skyline in silhouette at dusk with the Burj Khalifa at its centre",

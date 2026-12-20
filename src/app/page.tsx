@@ -60,7 +60,9 @@ export default function Home() {
       <section className={styles.hero} aria-labelledby="home-title">
         <div className={styles.heroText}>
           <h1 id="home-title" className={styles.name}>
-            {hero.name}{" "}
+            {hero.name}
+            {/* Read as one sentence; the colon is for screen readers and search snippets */}
+            <span className="sr-only">: </span>
             <span className={styles.nameSub}>{hero.sub}</span>
           </h1>
           <p className={styles.lead}>{hero.lead}</p>

@@ -22,7 +22,7 @@ export const metadata = pageMetadata({ ...adsMeta, path: PATH, locale: "en_GB" }
 
 const photos = photoSet(credits);
 const img = {
-  thames: photos.get("thames-city-of-london-dusk"),
+  thames: photos.get("city-of-london-dusk"),
   shoreditch: photos.get("shoreditch-high-street-station"),
   laptop: photos.get("laptop-analytics-dashboard"),
   moreLondon: photos.get("more-london-offices-dusk"),
@@ -41,7 +41,7 @@ const growSizes = [
 ];
 
 const alts: Record<ImgKey, string> = {
-  thames: "The City of London skyline over the Thames at dusk",
+  thames: "The City of London towers lit up at dusk across the Thames, with a boat passing",
   shoreditch: "A red London bus passing under Shoreditch High Street station",
   laptop: "A laptop on a desk showing a web analytics dashboard",
   moreLondon: "Offices at More London beside the Thames, with The Shard behind, at dusk",
@@ -125,7 +125,11 @@ export default function AdsPage() {
         </div>
         <div className={styles.centre}>
           <Image src={img.thames.src} alt={alts.thames} fill preload fetchPriority="high" sizes="(min-width: 56rem) 66vw, 100vw" className={styles.cover} />
-          <p className={styles.statement}>{hero.statement}</p>
+          <p className={styles.statement}>
+            {hero.statement}
+            {/* The offer in the first sentence a visitor reads, not only in the tiles */}
+            <span className={styles.offer}>{hero.offer}</span>
+          </p>
         </div>
         <ul className={styles.rail}>
           {hero.rail.map((r, i) => (

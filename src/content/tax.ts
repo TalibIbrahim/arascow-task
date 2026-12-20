@@ -7,7 +7,7 @@ import type { Faq } from "@/lib/schema";
  */
 
 export const taxMeta = {
-  title: "Accountant in Carrollton, TX | Tax Preparation & Bookkeeping",
+  title: "Accountant in Carrollton, TX | Tax Prep & Bookkeeping",
   description:
     "Tax preparation, bookkeeping, payroll and Texas franchise tax for families and small businesses in Carrollton, TX. Fixed fees agreed before work starts.",
 };

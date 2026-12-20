@@ -24,7 +24,7 @@ export const metadata = pageMetadata({ ...taxMeta, path: PATH });
 
 const photos = photoSet(credits);
 const img = {
-  desk: photos.get("desk-laptop-calculator"),
+  desk: photos.get("calculator-laptop-desk"),
   ledger: photos.get("vintage-account-book"),
   receipt: photos.get("water-tax-receipt-1871"),
   bookkeeper: photos.get("bookkeeper-at-his-desk-lievens"),
@@ -34,7 +34,7 @@ type ImgKey = keyof typeof img;
 const pageCredits = photos.credits();
 
 const alts: Record<ImgKey, string> = {
-  desk: "A calculator, a notebook and a laptop on a desk",
+  desk: "A calculator and printed charts on a bright desk beside a laptop",
   ledger: "Handwritten columns of figures in an account book from the 1770s",
   receipt: "A printed receipt for water tax from 1871",
   bookkeeper: "A seventeenth-century painting of a bookkeeper at his desk by Jan Lievens",
@@ -84,20 +84,19 @@ export default function TaxPage() {
 
       {/* Hero: everything on one alignment, the street in the gutter */}
       <section className={styles.hero} aria-labelledby="tax-title">
-        <figure className={styles.heroPhoto}>
+        <div className={styles.heroPhoto}>
           <div className={styles.heroFrame}>
             <Image
-              src={img.carrollton.src}
-              alt={alts.carrollton}
+              src={img.desk.src}
+              alt={alts.desk}
               fill
               preload
               fetchPriority="high"
-              sizes="(min-width: 75rem) 42vw, (min-width: 56rem) 60vw, (min-width: 40rem) 40rem, 100vw"
+              sizes="(min-width: 75rem) 32rem, (min-width: 56rem) 40vw, (min-width: 40rem) 40rem, 100vw"
               className={styles.cover}
             />
           </div>
-          <figcaption>{hero.photoCaption}</figcaption>
-        </figure>
+        </div>
         <div className={styles.column}>
           <h1 id="tax-title" className={styles.title}>
             {hero.lines.map((l) => (
@@ -214,9 +213,13 @@ export default function TaxPage() {
           <LeadForm formId="tax-consult" page={PATH} className={styles.form} note={contact.next} />
         </div>
         <div className={styles.contactAside}>
-          <div className={styles.contactPhoto}>
-            <Image src={img.desk.src} alt={alts.desk} fill sizes="(min-width: 64rem) 40vw, 1px" className={styles.cover} />
-          </div>
+          {/* The street outside the office, beside the address */}
+          <figure className={styles.contactPhoto}>
+            <div className={styles.contactFrame}>
+              <Image src={img.carrollton.src} alt={alts.carrollton} fill sizes="(min-width: 64rem) 40vw, 1px" className={styles.cover} />
+            </div>
+            <figcaption>{hero.photoCaption}</figcaption>
+          </figure>
           <dl className={styles.contactRows}>
             <div>
               <dt>Phone</dt>

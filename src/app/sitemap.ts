@@ -38,22 +38,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     page("/", 1, [...pics("group", ["dallas-arts-district-skyline"]), ...pics("dental", ["carrollton-square-gazebo"])]),
-    page(DIVISIONS.dental.path, 0.9, pics("dental", ["toothbrush-toothpaste", "dental-handpieces", "dental-workstation-tools", "dental-treatment-room", "panoramic-dental-x-ray", "carrollton-square-gazebo"])),
+    page(DIVISIONS.dental.path, 0.9, pics("dental", ["toothbrush-toothpaste", "dental-handpieces", "dental-workstation-tools", "dental-treatment-room", "panoramic-dental-x-ray", "dental-waiting-room"])),
     page(
       DIVISIONS.restoration.path,
       0.9,
-      pics("water", ["houston-flood-harvey", "flooded-house-interior", "drying-equipment-fan-dehumidifier", "winter-storm-uri-north-texas", "leaking-pipe-under-sink"]),
+      pics("water", ["chair-in-floodwater", "flooded-house-interior", "drying-equipment-fan-dehumidifier", "winter-storm-uri-north-texas", "leaking-pipe-under-sink"]),
     ),
-    page(DIVISIONS.air.path, 0.9, pics("air", ["wing-above-clouds-sunset", "business-class-seat", "airport-terminal-hall", "dubai-skyline-dusk"]), "weekly"),
+    page(DIVISIONS.air.path, 0.9, pics("air", ["wing-above-clouds-sunset", "business-class-suite", "airport-terminal-hall", "dubai-skyline-dusk"]), "weekly"),
     page(
       DIVISIONS.digital.path,
       0.9,
-      pics("ads", ["thames-city-of-london-dusk", "shoreditch-high-street-station", "more-london-offices-dusk", "canary-wharf-towers-dusk"]),
+      pics("ads", ["city-of-london-dusk", "shoreditch-high-street-station", "more-london-offices-dusk", "canary-wharf-towers-dusk"]),
     ),
     page(
       DIVISIONS.tax.path,
       0.9,
-      pics("tax", ["desk-laptop-calculator", "vintage-account-book", "carrollton-broadway-street", "bookkeeper-at-his-desk-lievens"]),
+      pics("tax", ["calculator-laptop-desk", "vintage-account-book", "carrollton-broadway-street", "bookkeeper-at-his-desk-lievens"]),
     ),
     page("/about", 0.6, pics("group", ["glass-facade-corner", "glass-facade-sky", "minimal-desk-interior"])),
     page("/contact", 0.6),

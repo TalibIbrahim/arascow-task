@@ -12,7 +12,7 @@ Larkhaven Group is a fictional company made for this assessment. It runs a denti
 
 ---
 
-## Start here (for reviewers)
+## Quick tour
 
 **Five minutes on the live site:**
 
@@ -52,7 +52,7 @@ The badge above is that run.
 | Consistent header and footer | `src/components/shell/`, themed per page |
 | Responsive on phone, tablet, laptop and desktop | Tested at 320, 360, 390, 768, 1024, 1440 and 1920px in CI; 44px tap targets; a compact cookie banner and a call bar on phones |
 | SEO structure, headings, image alt text, internal links | Keyword-plus-location URLs, one `h1` per page and no skipped levels, alt text on every meaningful image, keyword anchors in the footer and between related services |
-| Fast loading | Static pages, no animation library; largest paint 1.1–2.0 s on a throttled phone, at 2× and 3× density ([Results](#results)) |
+| Fast loading | Static pages, no animation library; largest paint 1.2–2.0 s on a throttled phone, at 2× and 3× density ([Results](#results)) |
 | Working forms with success handling | Server Actions with server-side validation, honeypot, rate limit, `/thank-you`; they work without JavaScript |
 | Technical SEO, GA and Search Console | Canonicals, Open Graph, JSON-LD, sitemap with images, robots, real 404; GA4 behind Consent Mode v2; Search Console verified on the live site |
 | Final testing | [Results](#results) and the CI workflow |
@@ -76,10 +76,10 @@ Each service page started from the same question: what does a person searching f
 
 Plus a privacy policy, a `/thank-you` page (not indexed) and a custom 404.
 
-## What a reviewer at an SEO agency will look for
+## Technical details
 
 ### Search
-- **URLs written the way people search:** keyword plus location (`/dentist-carrollton-tx`, `/google-ads-agency-london`), the same pattern Arascow uses.
+- **URLs written the way people search:** keyword plus location (`/dentist-carrollton-tx`, `/google-ads-agency-london`).
 - **Titles and descriptions:**
   - titles of 60 characters or fewer with the service and city first
   - descriptions of about 150 characters that name the offer
@@ -112,7 +112,8 @@ The keyword and intent choices for each page are explained in [docs/seo-strategy
   - website and spend for the ads agency
   - entity type and services for the accountant
 - **The live tools feed the forms.** The fare picker, budget estimator and quote builder prefill the form with the visitor's choices, so a lead arrives with its context.
-- **A call bar on phones** with tap-to-call. It stays out of the way while the hero, a form or the footer is on screen, since each has its own call to action, so it never covers one.
+- **A call to action on every first screen,** including a 375×667 phone: each service hero's own call or book button is above the fold.
+- **A call bar on phones** with tap-to-call. It steps aside while the hero's own buttons, a form or the footer is on screen, since each has its own call to action, so it never covers one.
 - **Attribution on every lead:** landing page, referrer, UTM tags and the Google Ads click ID (`gclid`).
 - **Where leads go:** they're stored in Neon Postgres, readable at a password-protected `/admin/leads` page with a CSV export, and optionally emailed (Resend) or posted to a webhook (Zapier, Make or a CRM).
 - **Analytics:** GA4 `generate_lead` (once per send) and `click_to_call` events, behind Consent Mode v2.
@@ -123,7 +124,7 @@ The keyword and intent choices for each page are explained in [docs/seo-strategy
 - **Images:**
   - `next/image` serves AVIF or WebP at responsive sizes
   - hero images are preloaded, everything else is lazy-loaded
-  - photos are capped at 1920px
+  - archive photos are stored at up to 1920px; Unsplash photos are loaded from Unsplash (as its API terms ask) and resized by `next/image`, which is allowed to fetch only those exact photo paths
 - **Fonts:** self-hosted through `next/font`, with one or two families per page.
 
 ### Security
@@ -143,7 +144,7 @@ The keyword and intent choices for each page are explained in [docs/seo-strategy
 
 ### Accessibility
 - **Structure:** a skip link, landmarks, one `h1` per page and headings in order.
-- **Interaction:** visible focus, keyboard-operable controls (the sliders, the FAQ index and the menu), and tap targets of at least 44px.
+- **Interaction:** visible focus, keyboard-operable controls (the sliders, the FAQ lists, the swipe rows and the menu), and tap targets of at least 44px.
 - **Forms:** every input has a label; errors are the site's own (not the browser's bubbles), announced, tied to their fields, and focus moves to the first one. Without JavaScript the browser's checks take over.
 - **Without JavaScript or motion:** forms work with JavaScript off, and content is never hidden when JavaScript is off or reduced motion is set.
 
@@ -155,14 +156,14 @@ Measured on the production build (`next build && next start`), 20 December 2026.
 
 | Page | Largest paint, 2× | Largest paint, 3× | Largest element |
 | --- | --- | --- | --- |
-| Home | 1.1 s | 1.1 s | intro text |
-| About | 1.3 s | 1.4 s | hero photo |
-| Contact | 1.2 s | 1.3 s | intro text |
-| Dentist | 1.4 s | 1.6 s | hero photo |
-| Water damage | 1.8 s | 2.0 s | hero photo (a detailed flood scene, cropped to its 3:4 box and served at quality 60) |
-| Business class | 1.4 s | 1.3 s | hero photo |
+| Home | 1.2 s | 1.2 s | intro text |
+| About | 1.4 s | 1.3 s | hero photo |
+| Contact | 1.3 s | 1.3 s | intro text |
+| Dentist | 1.5 s | 1.6 s | hero photo |
+| Water damage | 1.9 s | 2.0 s | hero photo (rippling floodwater, detail-heavy, served at quality 60) |
+| Business class | 1.4 s | 1.5 s | hero photo |
 | Google Ads | 1.5 s | 1.6 s | hero photo |
-| Accounting | 1.4 s | 1.5 s | hero photo |
+| Accounting | 1.3 s | 1.4 s | hero photo |
 
 Layout shift was 0 on the pages the QA script measures (Home, Dentist, Business class).
 
@@ -181,7 +182,8 @@ Lighthouse itself could not run here: Chrome 159 records a trace Lighthouse 12/1
 **Responsive:**
 - 11 routes × 7 widths (320, 360, 390, 768, 1024, 1440, 1920): no horizontal overflow, no text cut off or spilling out of its box, no broken images, no console errors.
 - Every photo is served at least as large as its crop needs on a 2× phone screen.
-- The phone call bar stays hidden while the hero, a form or the footer is on screen. The cookie banner is a 150 px strip on phones.
+- The phone call bar stays hidden while the hero's own buttons, a form or the footer is on screen.
+- The cookie banner never covers a first screen's call to action. On phones it appears on the first scroll (Google's tag still loads only after a choice), is one row on a phone held sideways, and appears at once on desktops.
 
 **Links:** 9 internal pages and 33 in-page anchors, none broken.
 
@@ -199,17 +201,17 @@ Re-run the checks with `npm run test:screens` (needs the production server on po
    - Restoration: condensed capitals, safety orange
    - Air: wine and paper, a boarding pass
    - Digital: a teal board
-   - Accounting: green, quiet, on one vertical line
+   - Accounting: green, quiet, everything on one left edge
 3. **Copy first.** Every page was written as a full copy deck before any markup: real prices, terms and FAQ answers, no lorem ipsum, and no filler like "we are passionate about…".
 4. **Build, then measure.** Every page was checked in a real browser at 390, 768 and 1440px for heading lengths, contrast, margins, overflow, covered text and motion, and fixed until clean. A separate pass ran Playwright at seven widths (320–1920), plus axe accessibility checks, throttled mobile speed runs and a dead-link crawl. That pass now runs in CI on every push.
-5. **Independent review, three rounds.** A reviewer playing an Arascow lead developer marked the live site against every line of the brief, using [docs/REQUIREMENTS-CHECKLIST.md](docs/REQUIREMENTS-CHECKLIST.md), and a second reviewer tested every page at nine widths for layout and design. Each round's findings were fixed and the QA script was extended to catch that kind of fault next time: text spilling out of a card at tablet width, the 320px phone, focus escaping the menu.
+5. **Review rounds.** The live site was checked against every line of the brief, using [docs/REQUIREMENTS-CHECKLIST.md](docs/REQUIREMENTS-CHECKLIST.md), and every page was tested at nine widths for layout and design. Each round's findings were fixed, and the QA script was extended to catch that kind of fault next time: text spilling out of a card at tablet width, the 320px phone, focus escaping the menu.
 
 ### Deliberate choices
 
 - **No reviews, testimonials, client logos or statistics.** The businesses are fictional, so any of these would be invented. Trust comes from what a real business could publish: prices, named people and their stated credentials, opening hours, guarantees and how the work is done.
 - **No street addresses or map embeds.** Addresses stop at the city, so no real Carrollton or London address is implied.
 - **The Google Ads estimator is labelled as an estimate.** It uses typical cost-per-click and conversion rates for each sector, shows its sum, and claims no client results.
-- **Photographs are openly licensed archive and Creative Commons photos**, credited on each page and in [docs/image-credits.md](docs/image-credits.md). With a real client, these would be replaced by the business's own photography.
+- **Photographs are openly licensed:** archive and Creative Commons photos plus Unsplash photos, credited on each page and in [docs/image-credits.md](docs/image-credits.md). None shows a person presented as staff. With a real client, these would be replaced by the business's own photography.
 
 ## Run it locally
 
@@ -255,4 +257,4 @@ docs/                         competitor research, SEO strategy, requirements ch
 
 ## Credits
 
-The photographs are openly licensed from Wikimedia Commons and Openverse, and none is presented as a Larkhaven location, person or product. Each page credits its own photographs in its footer, and the full list with licences is in [docs/image-credits.md](docs/image-credits.md). Typefaces are self-hosted: Young Serif, Source Serif 4, Anton and Work Sans from Google Fonts under the SIL Open Font License, and Chillax, Boska and General Sans from Fontshare under the ITF Free Font License (free for commercial use).
+The photographs are openly licensed from Wikimedia Commons, Openverse and Unsplash, and none is presented as a Larkhaven location, person or product. Each page credits its own photographs in its footer, and the full list with licences is in [docs/image-credits.md](docs/image-credits.md). Typefaces are self-hosted: Young Serif, Source Serif 4, Anton and Work Sans from Google Fonts under the SIL Open Font License, and Chillax, Boska and General Sans from Fontshare under the ITF Free Font License (free for commercial use).

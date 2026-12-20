@@ -208,6 +208,7 @@ export const NAV_PRIMARY = [
 export const LEGAL_LINKS = [{ label: "Privacy policy", href: "/privacy-policy" }] as const;
 
 export function absoluteUrl(path = "/"): string {
+  if (/^https?:\/\//.test(path)) return path; // already absolute, such as a photo on Unsplash
   return path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`;
 }
 

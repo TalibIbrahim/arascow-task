@@ -1,4 +1,16 @@
+import { readFileSync, readdirSync } from "node:fs";
 import type { NextConfig } from "next";
+
+/*
+ * Photos loaded from Unsplash (its API terms ask for that) are allowed by exact
+ * path, read from the credit files, so the image optimiser cannot be used to
+ * resize any other image on the internet.
+ */
+const unsplashPhotos = readdirSync("public/images", { withFileTypes: true })
+  .filter((d) => d.isDirectory())
+  .flatMap((d) => JSON.parse(readFileSync(`public/images/${d.name}/credits.json`, "utf8")) as { src?: string }[])
+  .filter((r) => r.src)
+  .map((r) => ({ protocol: "https" as const, hostname: "images.unsplash.com", pathname: new URL(r.src!).pathname }));
 
 const isDev = process.env.NODE_ENV === "development";
 
@@ -57,6 +69,7 @@ const nextConfig: NextConfig = {
     deviceSizes: [390, 640, 828, 1080, 1280, 1600, 1920, 2400],
     imageSizes: [64, 128, 256, 384],
     qualities: [60, 75],
+    remotePatterns: unsplashPhotos,
   },
   async headers() {
     return [

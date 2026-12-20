@@ -15,6 +15,7 @@ export const adsMeta = {
 export const hero = {
   name: "Google Ads agency, London",
   statement: "Google Ads built to bring in enquiries, run from Shoreditch.",
+  offer: "From £450 a month on 30-day terms, with a free audit of your account in two working days.",
   links: [
     { label: "Services", href: "#services" },
     { label: "Budget calculator", href: "#estimate" },

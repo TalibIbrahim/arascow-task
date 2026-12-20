@@ -12,9 +12,9 @@ export const homeMeta = {
 };
 
 export const hero = {
-  name: "Larkhaven",
+  name: "Larkhaven Group",
   /** Part of the H1: the group's name and what it is, under the wordmark */
-  sub: "Group: five specialist service businesses",
+  sub: "Five specialist service businesses",
   lead: "A dentist, a water damage crew and an accountant in Carrollton, Texas, plus a business class travel desk and a Google Ads agency in London, all working to the same four rules.",
   front: { tab: "Larkhaven Group", action: "Find the right business" },
 };

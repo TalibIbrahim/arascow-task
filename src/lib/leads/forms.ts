@@ -23,6 +23,8 @@ export type FieldDef = {
   maxLength?: number;
   pattern?: string;
   patternMessage?: string;
+  /** The message when a required field is left empty, where the automatic one would read badly */
+  requiredMessage?: string;
   /** Lay the field across the full row of a two-column form */
   wide?: boolean;
   defaultValue?: string;
@@ -114,10 +116,11 @@ export const FORMS: Record<FormId, FormDef> = {
     submitLabel: "Send a crew",
     fields: [
       name,
-      { ...phoneUS, label: "Phone we can call back" },
+      { ...phoneUS, label: "Phone we can call back", requiredMessage: "Please enter a phone number we can call you back on" },
       {
         name: "zip",
         label: "ZIP code",
+        requiredMessage: "Please enter your ZIP code",
         type: "text",
         required: true,
         inputMode: "numeric",
@@ -157,9 +160,9 @@ export const FORMS: Record<FormId, FormDef> = {
     service: "air",
     submitLabel: "Get my business class fare",
     fields: [
-      { name: "from", label: "Flying from", type: "text", required: true, maxLength: 60, placeholder: "City or airport", autoComplete: "off" },
-      { name: "to", label: "Flying to", type: "text", required: true, maxLength: 60, placeholder: "City or airport", autoComplete: "off" },
-      { name: "depart", label: "Departure date", type: "date", required: true },
+      { name: "from", label: "Flying from", requiredMessage: "Please tell us where you are flying from", type: "text", required: true, maxLength: 60, placeholder: "City or airport", autoComplete: "off" },
+      { name: "to", label: "Flying to", requiredMessage: "Please tell us where you are flying to", type: "text", required: true, maxLength: 60, placeholder: "City or airport", autoComplete: "off" },
+      { name: "depart", label: "Departure date", type: "date", required: true, requiredMessage: "Please choose a departure date (tick \"flexible\" below if it can move)" },
       { name: "return", label: "Return date (optional)", type: "date" },
       {
         name: "passengers",
@@ -182,7 +185,7 @@ export const FORMS: Record<FormId, FormDef> = {
     fields: [
       name,
       { ...email, label: "Work email" },
-      { name: "company", label: "Company", type: "text", required: true, autoComplete: "organization", maxLength: 100 },
+      { name: "company", label: "Company", requiredMessage: "Please enter your company name", type: "text", required: true, autoComplete: "organization", maxLength: 100 },
       {
         name: "website",
         label: "Website",

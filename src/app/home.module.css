@@ -497,8 +497,9 @@
 }
 
 @media (min-width: 56rem) {
+  /* The band frames the letter; it should not dwarf it */
   .letterWrap {
-    padding: 10rem 0;
+    padding: clamp(3.5rem, 6vw, 5.5rem) 0;
   }
   .sheet {
     padding: 60px;
@@ -650,5 +651,19 @@
   .visitBtn {
     margin: 0.75rem -32px 0;
     min-height: 52px;
+  }
+}
+
+/* Wide screens: a letter sheet in proportion to the band around it */
+@media (min-width: 80rem) {
+  .sheet {
+    max-width: 46rem;
+    padding: 64px 72px;
+  }
+  .sheet p {
+    font-size: 1.125rem;
+  }
+  .tearOff {
+    max-width: 46rem;
   }
 }
