@@ -32,7 +32,6 @@ const img = {
   capetown: photos.get("cape-town-lions-head"),
   newyork: photos.get("new-york-lower-manhattan"),
   singapore: photos.get("singapore-marina-bay-dusk"),
-  paris: photos.get("paris-eiffel-tower-night"),
 };
 type ImgKey = keyof typeof img;
 const pageCredits = photos.credits();
@@ -47,7 +46,6 @@ const alts: Record<ImgKey, string> = {
   capetown: "Lion's Head mountain above the Atlantic coast of Cape Town",
   newyork: "Lower Manhattan across the Hudson River under a pink evening sky",
   singapore: "Marina Bay in Singapore at dusk with the city lights coming on",
-  paris: "The Eiffel Tower and the Seine at night with light trails from passing boats",
 };
 
 const jsonLd = graph(
@@ -169,8 +167,22 @@ export default function AirPage() {
             >
               <h3>{s.title}</h3>
               <p>{s.body}</p>
-              <div className={styles.momentPhoto}>
-                <Image src={img[s.imageKey as ImgKey].src} alt={alts[s.imageKey as ImgKey]} fill sizes="(min-width: 56rem) 280px, 72vw" className={styles.cover} />
+              <div className={styles.momentDoc} data-ui>
+                <p className={styles.docKind}>{s.doc.kind}</p>
+                <dl className={styles.docRows}>
+                  {s.doc.rows.map((r) => (
+                    <div key={r.label}>
+                      <dt>{r.label}</dt>
+                      <dd className="tabular">{r.was ? <s>{r.value}</s> : r.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                {s.doc.big ? (
+                  <p className={styles.docBig}>
+                    <span>{s.doc.big.label}</span>
+                    <strong className="tabular">{s.doc.big.value}</strong>
+                  </p>
+                ) : null}
               </div>
             </li>
           ))}
@@ -232,7 +244,7 @@ export default function AirPage() {
             <Image src={img.newyork.src} alt={alts.newyork} fill sizes="(min-width: 56rem) 45vw, 100vw" className={styles.cover} />
           </div>
           <div className={styles.faqSquare} data-reveal style={delay(120)}>
-            <Image src={img.dubai.src} alt={alts.dubai} fill sizes="(min-width: 56rem) 16vw, 38vw" className={styles.cover} />
+            <Image src={img.terminal.src} alt={alts.terminal} fill sizes="(min-width: 56rem) 16vw, 38vw" className={styles.cover} />
           </div>
         </div>
       </section>

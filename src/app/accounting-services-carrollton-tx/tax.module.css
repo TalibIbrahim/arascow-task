@@ -98,6 +98,36 @@
   max-width: 560px;
 }
 
+/* The street outside, hung in the gutter left of the axis (wide screens) */
+.heroPhoto {
+  display: none;
+}
+
+@media (min-width: 56rem) {
+  .hero {
+    position: relative;
+  }
+  .heroPhoto {
+    display: grid;
+    gap: 0.75rem;
+    position: absolute;
+    top: calc(18svh + 0.5rem);
+    left: var(--margin);
+    width: calc(var(--axis) - var(--margin) - clamp(2rem, 4vw, 4rem));
+  }
+  .heroFrame {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .heroPhoto figcaption {
+    font-size: 0.9375rem;
+    color: var(--muted);
+    max-width: 28ch;
+  }
+}
+
 @media (min-width: 56rem) {
   .title {
     font-size: clamp(3.25rem, 5.4vw, 5.5rem);
@@ -628,16 +658,20 @@
   }
 }
 
-/* ---------- Process: a run-in column with evidence ---------- */
+/* ---------- Process: the records beside the year ---------- */
 
 .process {
   margin-top: var(--section-gap);
   padding-inline: var(--axis) var(--margin);
 }
 
-.processColumn {
+.processGrid {
   display: grid;
   max-width: 560px;
+}
+
+.stages {
+  display: grid;
 }
 
 .processTitle {
@@ -702,9 +736,7 @@
 }
 
 .stage {
-  display: grid;
-  gap: 1.25rem;
-  margin-bottom: 3.5rem;
+  margin-bottom: 2.5rem;
 }
 
 .stage p {
@@ -717,27 +749,47 @@
   font-weight: 600;
 }
 
-.evidence {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-}
-
-/* A night photograph, lifted so it still reads in greyscale */
-.lift img {
-  filter: grayscale(1) brightness(1.7) contrast(0.92);
-}
 
 @media (min-width: 56rem) {
   .processTitle {
     font-size: 2rem;
     margin-bottom: 3rem;
   }
-  .stage {
-    margin-bottom: 4.5rem;
-  }
   .stage p {
-    font-size: 1.125rem;
+    font-size: 1.375rem;
+    line-height: 1.5;
+    max-width: 30ch;
+  }
+}
+
+@media (min-width: 64rem) {
+  /* The records stay in view while the year runs down beside them */
+  .processGrid {
+    max-width: none;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(3rem, 6vw, 7rem);
+    align-items: start;
+  }
+  .processAside {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+  }
+  .fade {
+    aspect-ratio: 4 / 5;
+    max-height: calc(100svh - var(--header-h) - 14rem);
+    width: 100%;
+  }
+  .fadeCaption {
+    margin-bottom: 0;
+  }
+  .stages {
+    padding-top: 5.5rem;
+  }
+  .stage {
+    margin-bottom: 5rem;
+  }
+  .stage:last-child {
+    margin-bottom: 0;
   }
 }
 
@@ -874,6 +926,16 @@
   max-width: 520px;
 }
 
+.contactAside {
+  display: grid;
+  gap: 1.75rem;
+  max-width: 520px;
+}
+
+.contactPhoto {
+  display: none;
+}
+
 .prompt {
   display: grid;
   font-family: var(--text);
@@ -928,5 +990,31 @@
   .contactRows > div {
     display: grid;
     grid-template-columns: 120px 1fr;
+  }
+}
+
+/* The form on the axis, the practice's details beside it, once both fit */
+@media (min-width: 72rem) {
+  .contact {
+    display: grid;
+    grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+    gap: clamp(3rem, 6vw, 7rem);
+    align-items: start;
+  }
+  .contactAside {
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+    min-width: 0;
+    padding-top: 5.5rem;
+  }
+  .contactPhoto {
+    display: block;
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .contactRows {
+    margin-top: 0;
   }
 }

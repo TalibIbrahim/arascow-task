@@ -53,7 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page(
       DIVISIONS.tax.path,
       0.9,
-      pics("tax", ["desk-laptop-calculator", "vintage-account-book", "carrollton-broadway-street", "dallas-skyline-dusk"]),
+      pics("tax", ["desk-laptop-calculator", "vintage-account-book", "carrollton-broadway-street", "bookkeeper-at-his-desk-lievens"]),
     ),
     page("/about", 0.6, pics("group", ["glass-facade-corner", "glass-facade-sky", "minimal-desk-interior"])),
     page("/contact", 0.6),

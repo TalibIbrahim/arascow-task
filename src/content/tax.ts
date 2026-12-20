@@ -99,22 +99,18 @@ export const process = {
     {
       run: "To begin,",
       body: "a free 20-minute call or visit. We look at last year's return and your books, then send a fixed quote in writing.",
-      imageKey: "desk",
     },
     {
       run: "Within a week,",
       body: "you upload documents to a secure portal from your phone. No printing, no envelopes.",
-      imageKey: "ledger",
     },
     {
       run: "Before each deadline,",
       body: "we send a reminder and a draft to review. Nothing is filed until you have approved it, and you keep a copy of every filing.",
-      imageKey: "carrollton",
     },
     {
       run: "All year,",
       body: "you can ask a question by email or phone without a meter running. It's in the fee.",
-      imageKey: "dallas",
     },
   ],
 };

@@ -83,16 +83,109 @@ export const included = {
   ],
 };
 
-export const howItWorks = {
+export type MomentDoc = {
+  kind: string;
+  rows: { label: string; value: string; was?: boolean }[];
+  big?: { label: string; value: string };
+};
+
+/* Each step shows the paper it produces: one sample trip, London to New York,
+   priced from the route table above (airline fare £4,860, ours £2,430). */
+export const howItWorks: { heading: string; steps: { title: string; body: string; doc: MomentDoc }[] } = {
   heading: "How the 50% works",
   steps: [
-    { title: "You tell us the trip", body: "From, to, dates and how many. A minute on the form below, or call the travel desk.", imageKey: "terminal" },
-    { title: "We find the seat", body: "We check the business seats we have contracted on full-service airlines for your dates.", imageKey: "seat" },
-    { title: "You see both fares", body: "Your quote shows the airline's own fare for that flight beside ours, so you can check it.", imageKey: "wing" },
-    { title: "You pay half", body: "Payment is taken only when the seat is confirmed and the ticket is ready to issue.", imageKey: "sydney" },
-    { title: "A ticket in your name", body: "The airline's e-ticket and booking reference arrive by email, like any ticket.", imageKey: "capetown" },
-    { title: "Then you fly", body: "Choose seats and meals and check in through the airline's own app.", imageKey: "paris" },
-    { title: "We stay on call", body: "Delays or changes, the travel desk answers from 7am to 11pm UK time, every day.", imageKey: "tokyo" },
+    {
+      title: "You tell us the trip",
+      body: "From, to, dates and how many. A minute on the form below, or call the travel desk.",
+      doc: {
+        kind: "Trip request",
+        rows: [
+          { label: "From", value: "London Heathrow" },
+          { label: "To", value: "New York JFK" },
+          { label: "Out", value: "12 March" },
+          { label: "Back", value: "19 March" },
+          { label: "Travellers", value: "1 adult" },
+        ],
+      },
+    },
+    {
+      title: "We find the seat",
+      body: "We check the business seats we have contracted on full-service airlines for your dates.",
+      doc: {
+        kind: "Seat held",
+        rows: [
+          { label: "Departs", value: "08:25 LHR" },
+          { label: "Arrives", value: "11:15 JFK" },
+          { label: "Flight time", value: "7h 50m, non-stop" },
+          { label: "Seat", value: "7A, lie-flat, window" },
+        ],
+        big: { label: "Held for you", value: "24 hours" },
+      },
+    },
+    {
+      title: "You see both fares",
+      body: "Your quote shows the airline's own fare for that flight beside ours, so you can check it.",
+      doc: {
+        kind: "Your quote",
+        rows: [
+          { label: "Airline's own fare", value: "£4,860", was: true },
+          { label: "You save", value: "£2,430" },
+        ],
+        big: { label: "Your fare, return", value: "£2,430" },
+      },
+    },
+    {
+      title: "You pay half",
+      body: "Payment is taken only when the seat is confirmed and the ticket is ready to issue.",
+      doc: {
+        kind: "Payment",
+        rows: [
+          { label: "Seat", value: "Confirmed" },
+          { label: "Ticket", value: "Ready to issue" },
+          { label: "Taken", value: "Only now" },
+        ],
+        big: { label: "Paid", value: "£2,430" },
+      },
+    },
+    {
+      title: "A ticket in your name",
+      body: "The airline's e-ticket and booking reference arrive by email, like any ticket.",
+      doc: {
+        kind: "E-ticket",
+        rows: [
+          { label: "Passenger", value: "As on your passport" },
+          { label: "Issued by", value: "The airline" },
+          { label: "Manage it", value: "On the airline's app" },
+        ],
+        big: { label: "Booking reference", value: "K7QF2M" },
+      },
+    },
+    {
+      title: "Then you fly",
+      body: "Choose seats and meals and check in through the airline's own app.",
+      doc: {
+        kind: "Check-in",
+        rows: [
+          { label: "Lounge", value: "Open from 05:30" },
+          { label: "Boarding", value: "Group 1, 07:45" },
+          { label: "Bags", value: "2 × 32kg" },
+        ],
+        big: { label: "Seat", value: "7A" },
+      },
+    },
+    {
+      title: "We stay on call",
+      body: "Delays or changes, the travel desk answers from 7am to 11pm UK time, every day.",
+      doc: {
+        kind: "Travel desk",
+        rows: [
+          { label: "Open", value: "Every day" },
+          { label: "Changes", value: "Handled for you" },
+          { label: "Delays", value: "We rebook with the airline" },
+        ],
+        big: { label: "Hours, UK time", value: "7am–11pm" },
+      },
+    },
   ],
 };
 

@@ -29,7 +29,6 @@ const img = {
   receipt: photos.get("water-tax-receipt-1871"),
   bookkeeper: photos.get("bookkeeper-at-his-desk-lievens"),
   carrollton: photos.get("carrollton-broadway-street"),
-  dallas: photos.get("dallas-skyline-dusk"),
 };
 type ImgKey = keyof typeof img;
 const pageCredits = photos.credits();
@@ -39,8 +38,7 @@ const alts: Record<ImgKey, string> = {
   ledger: "Handwritten columns of figures in an account book from the 1770s",
   receipt: "A printed receipt for water tax from 1871",
   bookkeeper: "A seventeenth-century painting of a bookkeeper at his desk by Jan Lievens",
-  carrollton: "South Broadway Street in Downtown Carrollton, Texas",
-  dallas: "The Dallas skyline at dusk",
+  carrollton: "Brick shopfronts on South Broadway Street in Downtown Carrollton, Texas",
 };
 
 const jsonLd = graph(
@@ -84,8 +82,14 @@ export default function TaxPage() {
     >
       <JsonLd data={jsonLd} />
 
-      {/* Hero: everything on one alignment */}
+      {/* Hero: everything on one alignment, the street in the gutter */}
       <section className={styles.hero} aria-labelledby="tax-title">
+        <figure className={styles.heroPhoto}>
+          <div className={styles.heroFrame}>
+            <Image src={img.carrollton.src} alt={alts.carrollton} fill loading="eager" fetchPriority="high" sizes="(min-width: 56rem) 22vw, 1px" className={styles.cover} />
+          </div>
+          <figcaption>South Broadway, Downtown Carrollton. The office is a short walk away.</figcaption>
+        </figure>
         <div className={styles.column}>
           <h1 id="tax-title" className={styles.title}>
             {hero.lines.map((l) => (
@@ -157,35 +161,36 @@ export default function TaxPage() {
         </ul>
       </section>
 
-      {/* How it works: a run-in column with evidence */}
+      {/* How it works: three centuries of records beside the year */}
       <section className={styles.process} aria-labelledby="tax-process">
-        <div className={styles.processColumn}>
-          <h2 id="tax-process" className={styles.processTitle} data-reveal>
-            {process.heading}
-          </h2>
-          <div className={styles.fade}>
-            {(["bookkeeper", "ledger", "receipt"] as const).map((k) => (
-              <Image key={k} src={img[k].src} alt={alts[k]} fill sizes="(min-width: 56rem) 560px, 100vw" className={styles.cover} />
+        <div className={styles.processGrid}>
+          <div className={styles.processAside}>
+            <h2 id="tax-process" className={styles.processTitle} data-reveal>
+              {process.heading}
+            </h2>
+            <div className={styles.fade}>
+              {(["bookkeeper", "ledger", "receipt"] as const).map((k) => (
+                <Image key={k} src={img[k].src} alt={alts[k]} fill sizes="(min-width: 56rem) 40vw, 100vw" className={styles.cover} />
+              ))}
+            </div>
+            <p className={styles.fadeCaption}>Three centuries of keeping books: a bookkeeper painted by Jan Lievens around 1650, an account book from the 1770s and a water-tax receipt from 1871.</p>
+          </div>
+          <div className={styles.stages}>
+            {process.steps.map((s, i) => (
+              <div key={s.run} className={styles.stage} data-reveal style={delay(i * 40)}>
+                <p>
+                  <strong>{s.run}</strong> {s.body}
+                </p>
+              </div>
             ))}
           </div>
-          <p className={styles.fadeCaption}>Three centuries of keeping books: a bookkeeper painted by Jan Lievens around 1650, an account book from the 1770s and a water-tax receipt from 1871.</p>
-          {process.steps.map((s, i) => (
-            <div key={s.run} className={styles.stage} data-reveal style={delay(i * 40)}>
-              <p>
-                <strong>{s.run}</strong> {s.body}
-              </p>
-              <div className={`${styles.evidence} ${s.imageKey === "dallas" ? styles.lift : ""}`}>
-                <Image src={img[s.imageKey as ImgKey].src} alt={alts[s.imageKey as ImgKey]} fill sizes="(min-width: 56rem) 560px, 100vw" className={styles.cover} />
-              </div>
-            </div>
-          ))}
         </div>
       </section>
 
       {/* FAQ: question index, one answer */}
       <FaqIndex heading="Common questions" faqs={faqs} />
 
-      {/* Contact: one prompt, one form */}
+      {/* Contact: one prompt, one form, the practice's details beside it */}
       <section className={styles.contact} id="consult" aria-labelledby="consult-title" data-hide-bar>
         <div className={styles.contactColumn}>
           <h2 id="consult-title" className={styles.prompt}>
@@ -193,6 +198,11 @@ export default function TaxPage() {
             <span>{contact.prompt[1]}</span>
           </h2>
           <LeadForm formId="tax-consult" page={PATH} className={styles.form} note={contact.next} />
+        </div>
+        <div className={styles.contactAside}>
+          <div className={styles.contactPhoto}>
+            <Image src={img.desk.src} alt={alts.desk} fill sizes="(min-width: 56rem) 30vw, 100vw" className={styles.cover} />
+          </div>
           <dl className={styles.contactRows}>
             <div>
               <dt>Phone</dt>

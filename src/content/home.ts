@@ -41,7 +41,7 @@ export const index: { word: string; entries: IndexEntry[] } = {
     {
       key: "restoration",
       title: "Water damage restoration, Carrollton, TX",
-      image: { folder: "water", name: "flooded-house-interior", alt: "Dining chairs standing in floodwater inside a house" },
+      image: { folder: "water", name: "houston-flood-harvey", alt: "Floodwater filling the walkway between brick apartment buildings" },
       items: [
         { name: "Emergency water extraction", price: "24/7" },
         { name: "Crew at most Carrollton homes", price: "within 60 min" },
@@ -52,7 +52,7 @@ export const index: { word: string; entries: IndexEntry[] } = {
     {
       key: "air",
       title: "Business class flights at 50% off",
-      image: { folder: "air", name: "wing-above-clouds-sunset", alt: "An aircraft wing above the clouds at sunset" },
+      image: { folder: "air", name: "business-class-seat", alt: "A lie-flat business class seat by the window" },
       items: [
         { name: "London to New York, return", price: "from £2,430" },
         { name: "London to Dubai, return", price: "from £1,820" },
