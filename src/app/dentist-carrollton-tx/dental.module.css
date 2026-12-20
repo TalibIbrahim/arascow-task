@@ -1099,6 +1099,8 @@
 
 /* The sister businesses, after the questions and away from the booking form */
 .faqMore {
+  /* In the answers' column, so the sticky heading never passes over it */
+  grid-column: -2 / -1;
   margin-top: 2rem;
   max-width: 60ch;
   font-size: 1rem;

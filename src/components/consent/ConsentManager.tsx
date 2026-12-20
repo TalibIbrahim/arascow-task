@@ -23,12 +23,13 @@ export function ConsentManager() {
     let stopWaiting = () => {};
     if (existing) {
       applyConsent(existing);
-    } else if (window.innerWidth >= 1024 && window.innerHeight >= 600 || location.pathname === "/thank-you") {
+    } else if (location.pathname === "/thank-you") {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- the stored choice only exists in the browser
       setOpen(true);
     } else {
-      // On a phone the banner would cover the first screen's call or book
-      // button, so it waits for the visitor's first scroll (or Tab key).
+      // Shown at once, the banner would cover a first screen's call or book
+      // button on some screens, so it waits for the visitor's first scroll
+      // (or Tab key).
       // Nothing is measured before a choice either way: Google's tag only
       // loads once analytics is allowed.
       const show = () => {

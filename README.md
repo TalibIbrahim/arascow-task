@@ -183,7 +183,7 @@ Lighthouse itself could not run here: Chrome 159 records a trace Lighthouse 12/1
 - 11 routes × 7 widths (320, 360, 390, 768, 1024, 1440, 1920): no horizontal overflow, no text cut off or spilling out of its box, no broken images, no console errors.
 - Every photo is served at least as large as its crop needs on a 2× phone screen.
 - The phone call bar stays hidden while the hero's own buttons, a form or the footer is on screen.
-- The cookie banner never covers a first screen's call to action. On phones it appears on the first scroll (Google's tag still loads only after a choice), is one row on a phone held sideways, and appears at once on desktops.
+- The cookie banner never covers a first screen's call to action. It appears on the first scroll or Tab key (Google's tag still loads only after a choice), sits above the phone call bar, and is one row on a phone held sideways.
 
 **Links:** 9 internal pages and 33 in-page anchors, none broken.
 

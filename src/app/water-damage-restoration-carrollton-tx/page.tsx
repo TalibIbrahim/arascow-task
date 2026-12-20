@@ -247,7 +247,7 @@ export default function WaterPage() {
         <p className={`frame ${styles.faqMore}`}>
           Water damage often means a claim and an unexpected bill.{" "}
           <Link href="/accounting-services-carrollton-tx" className="link">
-            Larkhaven Tax &amp; Accounting
+            Our accountants in Carrollton
           </Link>{" "}
           can help you keep the paperwork straight.
         </p>

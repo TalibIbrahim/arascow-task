@@ -103,7 +103,6 @@ export const concept = {
   heading: "About this site",
   body: [
     "Larkhaven Group is a concept business made for a web development assessment. The businesses, people, phone numbers and offers are fictional, and the phone numbers use ranges reserved for fiction.",
-    "What is real is the work: five service pages with their own design, written for the searches people in Carrollton and London actually make, with working forms, structured data, and pages that load fast on a cheap phone.",
   ],
 };
 

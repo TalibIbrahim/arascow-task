@@ -321,13 +321,13 @@ export default function DentalPage() {
         <p className={styles.faqMore}>
           Need water damage help or a tax return instead? See{" "}
           <Link href="/water-damage-restoration-carrollton-tx" className="link">
-            Larkhaven Restoration
+            water damage restoration in Carrollton
           </Link>{" "}
           and{" "}
           <Link href="/accounting-services-carrollton-tx" className="link">
-            Larkhaven Tax &amp; Accounting
+            tax preparation and bookkeeping in Carrollton
           </Link>
-          , also in Carrollton.
+          , from the same group.
         </p>
       </section>
 

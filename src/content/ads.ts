@@ -24,7 +24,13 @@ export const hero = {
   ],
   // Every campaign type named here has its own row under Services
   facts: ["Search", "Performance Max", "Shopping", "YouTube"],
-  rail: ["Free account audit", "30-day rolling contract", "You own the account", "Weekly report in plain English"],
+  // Each promise with the term behind it, as the pricing section states it
+  rail: [
+    { name: "Free account audit", line: "Findings in two working days, yours to keep" },
+    { name: "30-day rolling contract", line: "No set-up fee and no minimum term" },
+    { name: "You own the account", line: "Ad spend goes from you straight to Google" },
+    { name: "Weekly report in plain English", line: "And a call with your specialist each month" },
+  ],
 };
 
 export const services = {

@@ -133,8 +133,9 @@ export default function AdsPage() {
         </div>
         <ul className={styles.rail}>
           {hero.rail.map((r, i) => (
-            <li key={r} className={styles.railTile} data-reveal style={delay(i * 70)}>
-              {r}
+            <li key={r.name} className={styles.railTile} data-reveal style={delay(i * 70)}>
+              <strong>{r.name}</strong>
+              <span>{r.line}</span>
             </li>
           ))}
           <li className={styles.railAction} data-reveal style={delay(280)}>

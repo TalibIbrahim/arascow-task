@@ -395,6 +395,15 @@ noscript ~ * [data-reveal] {
 html:has(.theme-dental) { background: #f7f7f5; }
 html:has(.theme-restoration) { background: #111111; color-scheme: dark; }
 html:has(.theme-air) { background: #e5e1d8; }
+
+/* Working text on the flights page (form fields and labels, the route
+   table, email addresses) is set in a sturdier serif: Boska's hairlines are
+   for headings and prose, and its subset has no "@" */
+.theme-air form,
+.theme-air table,
+.theme-air a[href^="mailto:"] {
+  font-family: Georgia, "Times New Roman", serif;
+}
 html:has(.theme-digital) { background: #f7f9fa; }
 html:has(.theme-tax) { background: #ebe5e3; }
 html:has(.theme-group) { background: #dfdedb; }

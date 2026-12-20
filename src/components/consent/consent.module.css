@@ -182,3 +182,11 @@
     margin-top: 0.5rem;
   }
 }
+
+/* On phones the banner sits above the call bar, so Call and Book stay in
+   reach while a choice is pending */
+@media (max-width: 47.99rem) {
+  :global(body:has(#action-bar:not([data-away]))) .banner {
+    bottom: calc(4.75rem + env(safe-area-inset-bottom));
+  }
+}

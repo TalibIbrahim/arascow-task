@@ -175,6 +175,21 @@
   line-height: 1.25;
 }
 
+.railTile {
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.railTile strong {
+  font-weight: 600;
+}
+
+.railTile span {
+  font-weight: 400;
+  font-size: 0.9375rem;
+  opacity: 0.82;
+}
+
 .railTile:nth-child(1) {
   background: #e3eaed;
 }
@@ -776,7 +791,8 @@
     grid-row: 1;
     grid-template-columns: 3fr 4fr 5fr;
     align-items: end;
-    gap: 10px;
+    /* Captions clearly apart, so each step reads on its own */
+    gap: 10px 2.5rem;
   }
   .growStage:nth-child(1) .growTile {
     height: 30vh;

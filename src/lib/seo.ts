@@ -14,7 +14,7 @@ type PageMeta = {
 
 /**
  * One place that builds every page's metadata: unique title and description,
- * a self-referencing canonical, Open Graph and Twitter cards. The Open Graph
+ * a self-referencing canonical (indexable pages only), Open Graph and Twitter cards. The Open Graph
  * image comes from each route's opengraph-image file automatically.
  */
 export function pageMetadata({ title, description, path, locale = "en_US", noindex, keywords }: PageMeta): Metadata {
@@ -23,7 +23,8 @@ export function pageMetadata({ title, description, path, locale = "en_US", noind
     title: { absolute: title },
     description,
     keywords,
-    alternates: { canonical: url },
+    // A noindex page gets no canonical: the two would send mixed signals
+    alternates: noindex ? undefined : { canonical: url },
     openGraph: {
       type: "website",
       url,
