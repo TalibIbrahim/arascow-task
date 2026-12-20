@@ -49,7 +49,7 @@ jobs:
           cat server.log
           exit 1
 
-      # 11 routes x 6 widths: overflow, clipped text, axe, console errors,
+      # 11 routes x 7 widths (320-1920): overflow, clipped or spilling text, axe, console errors,
       # broken images, the mobile menu, the call bar; then links, both lead
       # forms, and the contact form with JavaScript off. Leads are only logged
       # here (no DATABASE_URL in CI).

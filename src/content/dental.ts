@@ -32,6 +32,10 @@ export const about = {
       title: "A practice built around your week",
       body: "Appointments start at 7:30am, run to 6pm Monday to Thursday, and we open Saturday mornings. If you're in pain, call before 11am and we'll see you the same day.",
     },
+    {
+      title: "A price before any treatment",
+      body: "Your plan is written down with each price, what your insurance should cover and what can safely wait. Nothing starts until you've agreed to it.",
+    },
   ],
 };
 
@@ -49,7 +53,7 @@ export const treatments: Treatment[] = [
     name: "Check-ups and cleanings",
     fact: "An hour the first time, then 45 minutes twice a year",
     detail: "A hygienist cleans and polishes, the dentist checks every tooth and your gums, and you leave knowing exactly what (if anything) needs attention.",
-    imageKey: "toothbrushes",
+    imageKey: "checkup",
     field: 2,
     price: "149",
   },
@@ -57,7 +61,7 @@ export const treatments: Treatment[] = [
     name: "Same-day emergencies",
     fact: "Call before 11am, seen today",
     detail: "Toothache, a cracked tooth or a lost filling. We keep two chairs free every day for patients in pain.",
-    imageKey: "instruments",
+    imageKey: "emergency",
     field: 3,
     price: "79",
   },
@@ -72,21 +76,21 @@ export const treatments: Treatment[] = [
     name: "Teeth whitening",
     fact: "Up to eight shades in one visit",
     detail: "In-chair whitening in about 90 minutes, or custom trays to use at home over two weeks.",
-    imageKey: "smile",
+    imageKey: "whitening",
     field: 4,
   },
   {
     name: "Implants and crowns",
     fact: "A gap filled, permanently",
     detail: "A titanium implant and porcelain crown that looks, feels and cleans like your own tooth. Crowns on existing teeth are fitted in two visits.",
-    imageKey: "xray",
+    imageKey: "implants",
     field: 2,
   },
   {
     name: "Children's dentistry",
     fact: "From the first tooth",
     detail: "Gentle first visits, sealants and fluoride. Bring them along to your own check-up first so the room feels familiar.",
-    imageKey: "room",
+    imageKey: "children",
     field: 3,
   },
 ];
@@ -160,14 +164,23 @@ export const visitOptions: VisitOption[] = [
   },
 ];
 
-export const reasons = {
+export type Reason = { name: string; body: string; phrases?: { lang: string; text: string }[] };
+
+export const reasons: { heading: string; items: Reason[] } = {
   heading: "Why patients choose us",
   items: [
     { name: "Most PPO plans", body: "We file the claim for you." },
     { name: "$29 a month", body: "Savings plan: two cleanings, X-rays and 20% off treatment, no insurance needed." },
     { name: "0% financing", body: "Spread treatment over 12 months on approved credit." },
     { name: "Saturday mornings", body: "8am to 1pm, every week." },
-    { name: "Spanish and Korean spoken", body: "Spanish-speaking team every day, Korean-speaking front desk on weekdays. Se habla español · 한국어 가능" },
+    {
+      name: "Spanish and Korean spoken",
+      body: "Spanish-speaking team every day, Korean-speaking front desk on weekdays.",
+      phrases: [
+        { lang: "es", text: "Se habla español" },
+        { lang: "ko", text: "한국어 가능" },
+      ],
+    },
     { name: "Anxious? Say so", body: "Nitrous oxide, breaks on request, headphones in every room." },
   ],
 };

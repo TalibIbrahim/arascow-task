@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Mail, Phone } from "lucide-react";
+import { ArrowDown, ArrowRight, Mail, Phone } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
 import { LeadForm } from "@/components/forms/LeadForm";
 import { SiteShell } from "@/components/shell/SiteShell";
@@ -65,7 +65,13 @@ export default function ContactPage() {
           ))}
         </h1>
         {/* No reveal on the first screen: it would hold back the largest paint */}
-        <p className={styles.heroLead}>{contactHero.lead}</p>
+        <div className={styles.contactHeroSide}>
+          <p className={styles.heroLead}>{contactHero.lead}</p>
+          {/* Phones see the form first; this jumps past it to the five direct lines */}
+          <a href="#contact-directory" className={styles.contactJump}>
+            {contactNotes.jump} <ArrowDown aria-hidden size={16} />
+          </a>
+        </div>
       </section>
 
       <div className={styles.contactSplit}>
@@ -107,7 +113,7 @@ export default function ContactPage() {
                       </a>
                     </p>
                     <Link href={`${d.path}`} className={styles.dirCta}>
-                      {d.cta} on its page <ArrowRight aria-hidden size={16} />
+                      Go to {d.name} <ArrowRight aria-hidden size={16} />
                     </Link>
                   </div>
                 </div>

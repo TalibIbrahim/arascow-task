@@ -1,12 +1,16 @@
 /*
  * Larkhaven Tax & Accounting.
- * Everything hangs on one vertical alignment (--axis), sections are
- * separated by space alone, photographs are greyscale, and the green is
- * kept for the one thing on each screen that needs it.
+ * On wide screens everything hangs on one vertical alignment (--axis); below
+ * that the content uses the full width. Sections are separated by space
+ * alone, Carrollton today is shown in colour and the old records in grey,
+ * and the green is kept for the one thing on each screen that needs it.
  */
 
 .cover {
   object-fit: cover;
+}
+
+.mono {
   filter: grayscale(1);
 }
 
@@ -19,14 +23,13 @@
   --axis: var(--margin);
 }
 
-@media (min-width: 56rem) {
+@media (min-width: 75rem) {
   .hero,
   .services,
   .about,
   .process,
   .faq,
-  .contact,
-  .builder {
+  .contact {
     --axis: 27vw;
   }
 }
@@ -35,17 +38,52 @@
 
 .hero {
   display: grid;
-  grid-template-rows: minmax(calc(100svh - var(--header-h) - 150px), auto) auto;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "column" "photo" "panel";
   padding-inline: var(--axis) var(--margin);
 }
 
 .column {
+  grid-area: column;
+  min-width: 0;
   align-self: start;
   display: grid;
   justify-items: start;
   gap: 1.5rem;
-  padding-top: 18svh;
-  padding-bottom: 3rem;
+  padding-top: clamp(2rem, 6svh, 4rem);
+  padding-bottom: 2.5rem;
+}
+
+/* Who signs the returns, under the buttons */
+.trust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.6rem;
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.trust strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* Phones: one fact a line; wider screens: one line, dot-separated */
+@media (max-width: 39.99rem) {
+  .trust {
+    flex-direction: column;
+    align-items: start;
+  }
+}
+
+@media (min-width: 40rem) {
+  .trust span::before {
+    content: "·";
+    margin-right: 0.6rem;
+    color: var(--accent);
+  }
 }
 
 .title {
@@ -94,47 +132,86 @@
 }
 
 .heroPanel {
+  grid-area: panel;
+  min-width: 0;
   width: 100%;
   max-width: 560px;
 }
 
-/* The street outside, hung in the gutter left of the axis (wide screens) */
+/* The street outside: under the text on phones, beside it on tablets and
+   laptops, hung in the gutter left of the axis on wide screens */
 .heroPhoto {
-  display: none;
+  grid-area: photo;
+  display: grid;
+  gap: 0.6rem;
+  max-width: 40rem;
+  margin-bottom: 2.5rem;
+}
+
+.heroFrame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--surface);
+  border-radius: 4px;
+}
+
+.heroFrame img {
+  object-position: 30% 60%;
+}
+
+.heroPhoto figcaption {
+  font-size: 0.9375rem;
+  color: var(--muted);
 }
 
 @media (min-width: 56rem) {
   .hero {
-    position: relative;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 30%);
+    grid-template-rows: minmax(calc(100svh - var(--header-h) - 150px), auto) auto;
+    grid-template-areas: "column photo" "panel panel";
+    column-gap: clamp(2rem, 4vw, 4rem);
+  }
+  .column {
+    padding-top: 18svh;
+    padding-bottom: 3rem;
   }
   .heroPhoto {
-    display: grid;
+    align-self: start;
+    margin: calc(18svh + 0.5rem) 0 0;
     gap: 0.75rem;
-    position: absolute;
-    top: calc(18svh + 0.5rem);
-    left: var(--margin);
-    width: calc(var(--axis) - var(--margin) - clamp(2rem, 4vw, 4rem));
   }
   .heroFrame {
-    position: relative;
     aspect-ratio: 3 / 4;
-    overflow: hidden;
-    background: var(--surface);
   }
   .heroPhoto figcaption {
-    font-size: 0.9375rem;
-    color: var(--muted);
-    max-width: 28ch;
+    max-width: 30ch;
   }
-}
-
-@media (min-width: 56rem) {
   .title {
-    font-size: clamp(3.25rem, 5.4vw, 5.5rem);
+    font-size: clamp(3rem, 4.6vw, 5.5rem);
     white-space: nowrap;
   }
   .lead {
     font-size: 1.1875rem;
+  }
+}
+
+@media (min-width: 75rem) {
+  .hero {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "column" "panel";
+  }
+  .heroPhoto {
+    grid-area: auto;
+    position: absolute;
+    top: calc(18svh + 0.5rem);
+    left: var(--margin);
+    width: calc(var(--axis) - var(--margin) - clamp(2rem, 4vw, 4rem));
+    margin: 0;
+  }
+  .title {
+    font-size: clamp(3.25rem, 5.4vw, 5.5rem);
   }
 }
 
@@ -197,6 +274,21 @@
 .panelNext .panelWhen span {
   color: var(--accent);
   font-weight: 500;
+}
+
+/* Small phones: the date goes under what is due, so the label has the width */
+@media (max-width: 30rem) {
+  .panelList li {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .panelWhen {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0 0.75rem;
+    text-align: left;
+  }
 }
 
 /* ---------- Quote builder: fixed output, live controls ---------- */
@@ -290,7 +382,7 @@
 .block {
   display: grid;
   gap: 0.75rem;
-  max-width: 44ch;
+  max-width: 60ch;
 }
 
 .blockLine {
@@ -361,9 +453,10 @@
 
 .toggle input {
   position: absolute;
+  inset: 0;
   opacity: 0;
-  width: 44px;
-  height: 26px;
+  width: 100%;
+  height: 100%;
   margin: 0;
   cursor: pointer;
 }
@@ -513,11 +606,77 @@
     margin-bottom: 3rem;
   }
   .block {
+    max-width: 44ch;
     min-height: 50svh;
     align-content: start;
   }
+  /* The last choice ends the section: no empty half-screen after it */
+  .block:last-child {
+    min-height: 0;
+    padding-bottom: 2rem;
+  }
   .blockLine {
     font-size: clamp(1.625rem, 2vw, 2rem);
+  }
+}
+
+/* Phones: the running total at the foot of the screen */
+.mini {
+  position: fixed;
+  z-index: 34;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem var(--margin) calc(0.75rem + env(safe-area-inset-bottom));
+  background: var(--bg);
+  border-top: 1px solid var(--surface-2);
+  box-shadow: 0 -8px 24px rgb(0 0 0 / 0.06);
+  transform: translateY(110%);
+  visibility: hidden;
+  transition:
+    transform 240ms var(--ease-out),
+    visibility 0s linear 240ms;
+}
+
+.mini[data-on] {
+  transform: none;
+  visibility: visible;
+  transition: transform 240ms var(--ease-out);
+}
+
+.miniTotal {
+  display: grid;
+  line-height: 1.15;
+}
+
+.miniTotal span {
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.miniTotal strong {
+  font-weight: 500;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.mini :global(.btn) {
+  --btn-radius: 4px;
+  min-height: 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mini,
+  .mini[data-on] {
+    transition: none;
+  }
+}
+
+@media (min-width: 56rem) {
+  .mini {
+    display: none;
   }
 }
 
@@ -562,6 +721,24 @@
   font-weight: 500;
 }
 
+@media (min-width: 40rem) {
+  .serviceRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 2rem;
+    align-items: baseline;
+  }
+  .serviceRow p {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    max-width: 64ch;
+  }
+  .servicePrice {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: right;
+  }
+}
+
 @media (min-width: 56rem) {
   .servicesTitle {
     font-size: 2rem;
@@ -572,10 +749,14 @@
   .serviceRow {
     grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) auto;
     column-gap: 3rem;
-    align-items: baseline;
+  }
+  .serviceRow p {
+    grid-column: 2;
+    grid-row: 1;
+    max-width: 52ch;
   }
   .servicePrice {
-    text-align: right;
+    grid-column: 3;
     white-space: nowrap;
   }
 }
@@ -628,12 +809,24 @@
   gap: 1rem;
 }
 
+@media (min-width: 40rem) {
+  .aboutFacts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .files {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 3rem;
+    max-width: 46rem;
+  }
+}
+
 @media (min-width: 56rem) {
   .about {
-    grid-template-columns: calc(var(--axis) - var(--margin)) minmax(0, 1fr);
+    --gutter: 13rem;
+    grid-template-columns: var(--gutter) minmax(0, 1fr);
     column-gap: 0;
-    row-gap: 7.5rem;
-    padding-right: 10vw;
+    row-gap: 6rem;
+    padding-right: 6vw;
   }
   .aboutFacts {
     grid-template-columns: 1fr;
@@ -651,10 +844,19 @@
     margin: 0;
   }
   .files {
-    grid-template-columns: repeat(2, 300px);
+    grid-template-columns: repeat(2, minmax(0, 300px));
     column-gap: 64px;
     row-gap: 0.65rem;
     align-content: start;
+    max-width: none;
+  }
+}
+
+@media (min-width: 75rem) {
+  .about {
+    --gutter: calc(var(--axis) - var(--margin));
+    row-gap: 7.5rem;
+    padding-right: 10vw;
   }
 }
 
@@ -667,7 +869,7 @@
 
 .processGrid {
   display: grid;
-  max-width: 560px;
+  max-width: 46rem;
 }
 
 .stages {
@@ -874,8 +1076,8 @@
 
 @media (min-width: 56rem) {
   .faq {
-    grid-template-columns: minmax(0, 30vw) minmax(0, 1fr);
-    column-gap: 6vw;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 4vw;
     align-items: start;
   }
   .faqHeading {
@@ -913,23 +1115,30 @@
   }
 }
 
+@media (min-width: 75rem) {
+  .faq {
+    grid-template-columns: minmax(0, 30vw) minmax(0, 1fr);
+    column-gap: 6vw;
+  }
+}
+
 /* ---------- Contact: one prompt, one form ---------- */
 
 .contact {
-  padding: 12.5rem var(--margin) 2rem var(--axis);
+  padding: calc(var(--section-gap) + 1.5rem) var(--margin) 2rem var(--axis);
   scroll-margin-top: var(--header-h);
 }
 
 .contactColumn {
   display: grid;
   gap: 1.75rem;
-  max-width: 520px;
+  max-width: 40rem;
 }
 
 .contactAside {
   display: grid;
   gap: 1.75rem;
-  max-width: 520px;
+  max-width: 40rem;
 }
 
 .contactPhoto {
@@ -983,18 +1192,21 @@
   max-width: 46ch;
 }
 
+@media (min-width: 40rem) {
+  .contactRows > div {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+  }
+}
+
 @media (min-width: 56rem) {
   .prompt {
     font-size: 1.75rem;
   }
-  .contactRows > div {
-    display: grid;
-    grid-template-columns: 120px 1fr;
-  }
 }
 
 /* The form on the axis, the practice's details beside it, once both fit */
-@media (min-width: 72rem) {
+@media (min-width: 64rem) {
   .contact {
     display: grid;
     grid-template-columns: minmax(0, 520px) minmax(0, 1fr);

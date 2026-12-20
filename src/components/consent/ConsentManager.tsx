@@ -60,8 +60,12 @@ export function ConsentManager() {
         Cookies, only with your say-so
       </h2>
       <p className={styles.text}>
-        We use Google Analytics to see which pages help people, and Google Ads measurement to know which adverts work. Neither
-        loads unless you allow it. <Link href="/privacy-policy" className="link">Privacy policy</Link>
+        <span className={styles.long}>
+          We use Google Analytics to see which pages help people, and Google Ads measurement to know which adverts work. Neither
+          loads unless you allow it.
+        </span>
+        <span className={styles.short}>Google Analytics and Ads measurement load only if you allow them.</span>{" "}
+        <Link href="/privacy-policy" className="link">Privacy policy</Link>
       </p>
 
       {custom ? (

@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteShell } from "@/components/shell/SiteShell";
 import { sourceSerif } from "@/lib/fonts/source-serif";
-import { aboutHero, aboutMeta, concept, rules } from "@/content/group";
+import { aboutHero, aboutMeta, concept, people, rules } from "@/content/group";
 import { index } from "@/content/home";
 import { photoSet } from "@/lib/images";
 import { breadcrumbLd, graph, organizationLd, webPageLd } from "@/lib/schema";
@@ -74,7 +74,7 @@ export default function AboutPage() {
           </Link>
         </div>
         <div className={styles.heroPrint}>
-          <Image src={facade.src} alt="The glass facade of an office building against a pale sky" fill preload sizes="(min-width: 56rem) 40vw, 100vw" className={styles.ink} />
+          <Image src={facade.src} alt="The glass facade of an office building against a pale sky" fill preload sizes="(min-width: 56rem) 65vw, 100vw" className={styles.inkDeep} />
         </div>
       </section>
 
@@ -107,7 +107,7 @@ export default function AboutPage() {
                 <tr key={r.name}>
                   <th scope="row">{r.name}</th>
                   {DIVISION_LIST.map((d) => (
-                    <td key={d.key} data-label={d.name}>
+                    <td key={d.key} data-label={d.name} style={vars({ "--folder": d.swatch.bg, "--folder-ink": d.swatch.ink })}>
                       {r.cells[d.key]}
                     </td>
                   ))}
@@ -116,6 +116,51 @@ export default function AboutPage() {
             </tbody>
           </table>
         </div>
+      </section>
+
+      {/* The people: only the names and credentials the site already gives */}
+      <section className={styles.people} aria-labelledby="about-people">
+        <div className={styles.peopleHead}>
+          <h2 id="about-people" className={styles.sectionTitle} data-reveal>
+            {people.heading}
+          </h2>
+          <p className={styles.sectionLead} data-reveal style={delay(60)}>
+            {people.lead}
+          </p>
+        </div>
+        <ul className={styles.peopleList}>
+          {people.list.map((p, i) => {
+            const d = p.division ? DIVISIONS[p.division] : undefined;
+            return (
+              <li
+                key={p.name}
+                className={styles.person}
+                style={{ ...vars({ "--folder": d?.swatch.bg ?? "var(--ink)", "--folder-ink": d?.swatch.ink ?? "#f1f1f0" }), ...delay(i * 70) }}
+                data-reveal
+              >
+                <div className={styles.personHead}>
+                  <h3 className={styles.personName}>{p.name}</h3>
+                  <p className={styles.personRole}>{p.role}</p>
+                </div>
+                <div className={styles.personBody}>
+                  <p>{p.line}</p>
+                  {d ? (
+                    <Link href={d.path} className={styles.arrowLink}>
+                      {d.name} <ArrowRight aria-hidden size={16} />
+                    </Link>
+                  ) : (
+                    <Link href="/contact" className={styles.arrowLink}>
+                      Write to the group <ArrowRight aria-hidden size={16} />
+                    </Link>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        <p className={styles.peopleNote} data-reveal>
+          {people.note}
+        </p>
       </section>
 
       {/* The businesses, one band each */}
@@ -169,7 +214,7 @@ export default function AboutPage() {
       <section className={styles.concept} aria-labelledby="about-concept" data-hide-bar>
         <div className={styles.conceptPhotos}>
           <div className={styles.conceptTall}>
-            <Image src={sky.src} alt="A glass building corner reflecting clouds" fill sizes="(min-width: 56rem) 26vw, 50vw" className={styles.ink} />
+            <Image src={sky.src} alt="A glass building corner reflecting clouds" fill sizes="(min-width: 56rem) 65vw, 130vw" className={styles.ink} />
           </div>
           <div className={styles.conceptSquare}>
             <Image src={desk.src} alt="A white desk and chair in a bright, empty room" fill sizes="(min-width: 56rem) 20vw, 50vw" className={styles.cover} />

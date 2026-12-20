@@ -49,7 +49,7 @@ Status: ✅ done · 🟡 partly done, see the note · ⏳ waiting on deployment.
 
 | ID | Requirement | Status | Evidence |
 | --- | --- | --- | --- |
-| M1 | Works on desktop, laptop, tablet and phone | ✅ | Tested at 360, 390, 768, 1024, 1440 and 1920px (`scripts/qa/`). |
+| M1 | Works on desktop, laptop, tablet and phone | ✅ | Tested at 320, 360, 390, 768, 1024, 1440 and 1920px (`scripts/qa/`). |
 | M2 | Mobile menu, readability, image sizing, buttons, forms, speed | ✅ | A full-screen menu that Escape closes and that returns focus. Body text is at least 16px. Tap targets are at least 44px. Images are served at responsive sizes. Forms are single-column on phones. |
 
 ## SEO and technical
@@ -76,6 +76,6 @@ Status: ✅ done · 🟡 partly done, see the note · ⏳ waiting on deployment.
 | F4 | Links, buttons and forms working | ✅ | A dead-link crawl and form submissions in the QA run. |
 | F5 | Light animations | ✅ | CSS only, using transform and opacity. |
 | F6 | Original content | ✅ | O2 |
-| F7 | Final testing | ✅ | Playwright at six widths (`npm run test:screens`), axe (0 violations), throttled mobile speed runs, a dead-link crawl, a technical SEO audit, and an independent review against this checklist. |
+| F7 | Final testing | ✅ | Playwright at seven widths (`npm run test:screens`), axe (0 violations), throttled mobile speed runs, a dead-link crawl, a technical SEO audit, and an independent review against this checklist. |
 | F8 | Not template-looking | ✅ | Each page is built around an idea from its own trade, such as a boarding pass, the tax calendar or a filing drawer. |
 | F9 | Design, UX, lead generation and speed first | ✅ | See the README sections on lead generation and speed. |

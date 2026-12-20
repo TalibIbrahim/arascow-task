@@ -100,9 +100,12 @@ export default function AirPage() {
       {/* Hero: the name under a photograph */}
       <section className={styles.hero} aria-labelledby="air-title">
         <div className={styles.heroPhoto}>
-          <Image src={img.wing.src} alt={alts.wing} fill preload fetchPriority="high" sizes="100vw" className={styles.cover} />
+          <Image src={img.wing.src} alt={alts.wing} fill preload fetchPriority="high" sizes="(max-width: 56rem) 165vw, 100vw" className={styles.cover} />
         </div>
         <div className={styles.heroBand}>
+          <h1 id="air-title" className={styles.heroName}>
+            {hero.name}
+          </h1>
           <div className={styles.heroRow}>
             <div className={styles.heroCopy}>
               <p className={styles.heroOffer}>{hero.offer}</p>
@@ -112,9 +115,6 @@ export default function AirPage() {
               {d.cta}
             </a>
           </div>
-          <h1 id="air-title" className={styles.heroName}>
-            {hero.name}
-          </h1>
         </div>
       </section>
 
@@ -134,7 +134,7 @@ export default function AirPage() {
         <ul className={styles.band}>
           {showcase.panels.map((p, i) => (
             <li key={p.title} className={styles.panel} style={vars({ "--g": [5, 2, 3, 2][i], "--d": `${i * 80}ms` })} data-reveal>
-              <Image src={img[p.imageKey as ImgKey].src} alt={p.alt} fill sizes="(min-width: 56rem) 40vw, 64vw" className={styles.cover} />
+              <Image src={img[p.imageKey as ImgKey].src} alt={p.alt} fill sizes="(min-width: 56rem) 70vw, 150vw" className={styles.cover} />
               <span className={styles.panelName}>{p.title}</span>
             </li>
           ))}
@@ -146,7 +146,7 @@ export default function AirPage() {
       <IncludedScene
         heading={included.heading}
         statements={included.statements}
-        photo={<Image src={img.seat.src} alt={alts.seat} fill sizes="100vw" className={styles.cover} />}
+        photo={<Image src={img.seat.src} alt={alts.seat} fill sizes="(max-width: 56rem) 300vw, 150vw" className={styles.cover} />}
       />
 
       {/* How it works: a drag row of moments */}
@@ -241,10 +241,10 @@ export default function AirPage() {
         </div>
         <div className={styles.faqPhotos} aria-hidden="true">
           <div className={styles.faqTall} data-reveal>
-            <Image src={img.newyork.src} alt={alts.newyork} fill sizes="(min-width: 56rem) 45vw, 100vw" className={styles.cover} />
+            <Image src={img.newyork.src} alt={alts.newyork} fill sizes="(min-width: 56rem) 200vw, 230vw" className={styles.cover} />
           </div>
           <div className={styles.faqSquare} data-reveal style={delay(120)}>
-            <Image src={img.terminal.src} alt={alts.terminal} fill sizes="(min-width: 56rem) 16vw, 38vw" className={styles.cover} />
+            <Image src={img.terminal.src} alt={alts.terminal} fill sizes="(min-width: 56rem) 22vw, 55vw" className={styles.cover} />
           </div>
         </div>
       </section>
@@ -252,7 +252,7 @@ export default function AirPage() {
       {/* Contact: the quote card on a photograph */}
       <section className={styles.contact} id="quote" aria-labelledby="quote-title" data-hide-bar>
         <div className={styles.contactPhoto}>
-          <Image src={img.singapore.src} alt={alts.singapore} fill sizes="100vw" className={styles.cover} />
+          <Image src={img.singapore.src} alt={alts.singapore} fill sizes="(max-width: 56rem) 230vw, 140vw" className={styles.cover} />
         </div>
         <div className={styles.card} data-reveal style={delay(0)}>
           <h2 id="quote-title" className={styles.cardTitle}>

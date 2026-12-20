@@ -21,7 +21,8 @@ export const hero = {
     { label: "Pricing", href: "#pricing" },
     { label: "Questions", href: "#faq" },
   ],
-  facts: ["Search", "Performance Max", "Shopping", "YouTube", "Local campaigns"],
+  // Every campaign type named here has its own row under Services
+  facts: ["Search", "Performance Max", "Shopping", "YouTube"],
   rail: ["Free account audit", "30-day rolling contract", "You own the account", "Weekly report in plain English"],
 };
 
@@ -43,6 +44,11 @@ export const services = {
       name: "Shopping",
       body: "Product ads built from a clean Merchant Center feed, with titles and prices that win the click.",
       terms: ["Feed optimisation", "Product groups", "Return on ad spend targets"],
+    },
+    {
+      name: "YouTube ads",
+      body: "Short video ads shown to people in your market before they search, judged on the enquiries they lead to, not on views.",
+      terms: ["Video ad scripts", "Audience targeting", "Demand Gen campaigns"],
     },
     {
       name: "Conversion tracking",
@@ -80,8 +86,9 @@ export const process = {
   heading: "Audit, rebuild, grow",
   stages: [
     { name: "Audit first", body: "A free review of your account, tracking and landing pages. You keep the findings either way.", imageKey: "laptop" },
-    { name: "Then rebuild", body: "We fix tracking, restructure campaigns and cut wasted spend, usually in the first two weeks.", imageKey: "moreLondon" },
-    { name: "And grow", body: "Once enquiries cost what they should, we raise budget on what works and test the rest.", imageKey: "canary" },
+    // Canary Wharf, cranes and all, for the rebuild; the sharper More London photo takes the largest tile
+    { name: "Then rebuild", body: "We fix tracking, restructure campaigns and cut wasted spend, usually in the first two weeks.", imageKey: "canary" },
+    { name: "And grow", body: "Once enquiries cost what they should, we raise budget on what works and test the rest.", imageKey: "moreLondon" },
   ],
 };
 
@@ -142,4 +149,10 @@ export const marquee = "Google Ads management in London. Free audit. No long con
 export const cta = {
   heading: "Get your free audit",
   body: "Send your website and we'll review your Google Ads account, tracking and landing pages within two working days.",
+  // The same scope as the FAQ answer "What's in the free audit?"
+  covers: {
+    heading: "What the audit covers",
+    items: ["Account structure and settings", "Search terms and wasted spend", "Conversion tracking", "Landing pages", "A written list of what to fix first"],
+    note: "About two working days. You keep the findings either way.",
+  },
 };

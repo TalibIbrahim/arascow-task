@@ -15,6 +15,9 @@ export const taxMeta = {
 export const hero = {
   lines: ["Your accountant", "in Carrollton, Texas"],
   lead: "Tax returns, bookkeeping and payroll for families and small businesses in Carrollton and North Dallas, at a fixed fee agreed before we start.",
+  /** The same facts the About section states, brought up to the first screen */
+  trust: { name: "Marcus Ellison, CPA", facts: ["14 years preparing Texas returns", "Signs every return we file"] },
+  photoCaption: "Downtown Carrollton, where our office is: South Broadway, a short walk from the square.",
 };
 
 /** Deadlines, with weekend dates already moved to the next business day. */

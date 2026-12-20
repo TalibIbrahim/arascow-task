@@ -60,6 +60,41 @@ export const rules: { name: string; cells: Record<DivisionKey, string> }[] = [
   },
 ];
 
+/*
+ * The people already named on the site, with only what their own pages say:
+ * the founder's letter on the home page, Dr. Raman on the dental page and
+ * Marcus Ellison on the accounting page.
+ */
+export const people: {
+  heading: string;
+  lead: string;
+  list: { name: string; role: string; division?: DivisionKey; line: string }[];
+  note: string;
+} = {
+  heading: "The people behind the rules",
+  lead: "Founded in Carrollton in 2014. Each business is run by specialists in its own field, and these are the names you'll see on the paperwork.",
+  list: [
+    {
+      name: "Daniel Reyes",
+      role: "Founder, Larkhaven Group",
+      line: "Reads the group inbox in person. If you're not sure which business you need, write to the group and Daniel will point you to the right team.",
+    },
+    {
+      name: "Dr. Priya Raman",
+      role: "Dentist, Larkhaven Dental",
+      division: "dental",
+      line: "Trained at the Texas A&M School of Dentistry in Dallas, with twelve years in general and cosmetic practice.",
+    },
+    {
+      name: "Marcus Ellison, CPA",
+      role: "Larkhaven Tax & Accounting",
+      division: "tax",
+      line: "Has prepared Texas returns for fourteen years and signs every return the office files.",
+    },
+  ],
+  note: "At Restoration you get the technician's name by text before the crew arrives, and every Digital account has a named specialist.",
+};
+
 export const aboutPlaces = {
   heading: "Where each business works",
 };
@@ -85,6 +120,7 @@ export const contactHero = {
 
 export const contactNotes = {
   directory: "Call a business directly",
-  form: "Or send us a message",
+  jump: "Or call a business directly",
+  form: "Send us a message",
   formNote: "We reply within one business day. For a water emergency, call Larkhaven Restoration now instead.",
 };

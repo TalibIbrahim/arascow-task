@@ -19,7 +19,7 @@ export const hero = {
 };
 
 export type Airport = { code: string; city: string };
-export type Route = { to: Airport; duration: string; stops: string; airlineFare: number; imageKey?: string };
+export type Route = { to: Airport; duration: string; stops: string; airlineFare: number };
 export type Origin = { id: string; label: string; from: Airport; currency: "GBP" | "USD"; routes: Route[] };
 
 export const origins: Origin[] = [
@@ -29,13 +29,13 @@ export const origins: Origin[] = [
     from: { code: "LHR", city: "London" },
     currency: "GBP",
     routes: [
-      { to: { code: "JFK", city: "New York" }, duration: "7h 50m", stops: "Non-stop", airlineFare: 4860, imageKey: "newyork" },
-      { to: { code: "DXB", city: "Dubai" }, duration: "6h 55m", stops: "Non-stop", airlineFare: 3640, imageKey: "dubai" },
-      { to: { code: "SIN", city: "Singapore" }, duration: "13h 05m", stops: "Non-stop", airlineFare: 6280, imageKey: "singapore" },
-      { to: { code: "HND", city: "Tokyo" }, duration: "14h 00m", stops: "Non-stop", airlineFare: 6940, imageKey: "tokyo" },
-      { to: { code: "SYD", city: "Sydney" }, duration: "22h 40m", stops: "1 stop", airlineFare: 8520, imageKey: "sydney" },
-      { to: { code: "CPT", city: "Cape Town" }, duration: "11h 40m", stops: "Non-stop", airlineFare: 5180, imageKey: "capetown" },
-      { to: { code: "CDG", city: "Paris" }, duration: "1h 20m", stops: "Non-stop", airlineFare: 760, imageKey: "paris" },
+      { to: { code: "JFK", city: "New York" }, duration: "7h 50m", stops: "Non-stop", airlineFare: 4860 },
+      { to: { code: "DXB", city: "Dubai" }, duration: "6h 55m", stops: "Non-stop", airlineFare: 3640 },
+      { to: { code: "SIN", city: "Singapore" }, duration: "13h 05m", stops: "Non-stop", airlineFare: 6280 },
+      { to: { code: "HND", city: "Tokyo" }, duration: "14h 00m", stops: "Non-stop", airlineFare: 6940 },
+      { to: { code: "SYD", city: "Sydney" }, duration: "22h 40m", stops: "1 stop", airlineFare: 8520 },
+      { to: { code: "CPT", city: "Cape Town" }, duration: "11h 40m", stops: "Non-stop", airlineFare: 5180 },
+      { to: { code: "CDG", city: "Paris" }, duration: "1h 20m", stops: "Non-stop", airlineFare: 760 },
     ],
   },
   {
@@ -45,12 +45,12 @@ export const origins: Origin[] = [
     currency: "USD",
     routes: [
       { to: { code: "LHR", city: "London" }, duration: "9h 30m", stops: "Non-stop", airlineFare: 7800 },
-      { to: { code: "HND", city: "Tokyo" }, duration: "13h 40m", stops: "Non-stop", airlineFare: 9600, imageKey: "tokyo" },
-      { to: { code: "CDG", city: "Paris" }, duration: "9h 50m", stops: "Non-stop", airlineFare: 7200, imageKey: "paris" },
-      { to: { code: "DXB", city: "Dubai" }, duration: "15h 15m", stops: "Non-stop", airlineFare: 8900, imageKey: "dubai" },
-      { to: { code: "SYD", city: "Sydney" }, duration: "17h 05m", stops: "Non-stop", airlineFare: 11800, imageKey: "sydney" },
-      { to: { code: "SIN", city: "Singapore" }, duration: "21h 10m", stops: "1 stop", airlineFare: 10400, imageKey: "singapore" },
-      { to: { code: "JFK", city: "New York" }, duration: "3h 45m", stops: "Non-stop", airlineFare: 1480, imageKey: "newyork" },
+      { to: { code: "HND", city: "Tokyo" }, duration: "13h 40m", stops: "Non-stop", airlineFare: 9600 },
+      { to: { code: "CDG", city: "Paris" }, duration: "9h 50m", stops: "Non-stop", airlineFare: 7200 },
+      { to: { code: "DXB", city: "Dubai" }, duration: "15h 15m", stops: "Non-stop", airlineFare: 8900 },
+      { to: { code: "SYD", city: "Sydney" }, duration: "17h 05m", stops: "Non-stop", airlineFare: 11800 },
+      { to: { code: "SIN", city: "Singapore" }, duration: "21h 10m", stops: "1 stop", airlineFare: 10400 },
+      { to: { code: "JFK", city: "New York" }, duration: "3h 45m", stops: "Non-stop", airlineFare: 1480 },
     ],
   },
 ];

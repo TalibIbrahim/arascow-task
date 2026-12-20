@@ -35,16 +35,28 @@
   color: var(--muted);
 }
 
-/* On narrow phones the wordmark, call and menu buttons need the whole bar:
-   the division name is already in the page's hero and title. */
+/* On narrow phones the division name sits under the wordmark, so a visitor
+   on a service page still sees which business they are with. */
 @media (max-width: 26rem) {
+  .wordmark:has(.division) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+    padding-block: 6px;
+  }
   .division {
-    display: none;
+    font-size: 0.8125rem;
+    line-height: 1;
   }
 }
 
 .bar > * {
   min-width: 0;
+}
+
+/* Boska is a light serif at 400; the travel page's nav needs the 500 */
+:global(.theme-air) :is(.navLink, .navButton, .sheetLinkPlain) {
+  font-weight: 500;
 }
 
 .nav {
@@ -343,6 +355,14 @@
   gap: 2.5rem;
 }
 
+/* Short company links pair up on phones, so the footer is not one long column */
+@media (max-width: 47.99rem) {
+  .footListPair {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1.5rem;
+  }
+}
+
 @media (min-width: 48rem) {
   .footGrid {
     grid-template-columns: 1.6fr 1fr 1fr;
@@ -411,7 +431,7 @@
 
 .credits {
   margin-top: 1.25rem;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   opacity: 0.82;
   max-width: 90ch;
 }
@@ -448,7 +468,7 @@
   justify-content: space-between;
   gap: 0.5rem 1.5rem;
   padding-block: 1.1rem calc(1.1rem + var(--action-bar-h, 0px) + env(safe-area-inset-bottom));
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   opacity: 0.82;
 }
 

@@ -73,7 +73,8 @@ export const FORMS: Record<FormId, FormDef> = {
     fields: [
       name,
       phoneUS,
-      email,
+      // The practice confirms by phone, so email is a nice-to-have
+      { ...email, required: false, label: "Email (optional)" },
       {
         name: "reason",
         label: "Reason for visit",

@@ -13,7 +13,8 @@ export const waterMeta = {
 };
 
 export const hero = {
-  lines: ["Water damage", "Carrollton, TX"],
+  /* The first two share a line on desktop: "Water damage restoration / Carrollton, TX" */
+  lines: ["Water damage", "restoration", "Carrollton, TX"],
   lead: "24/7 water damage restoration: emergency extraction, structural drying and repairs. A crew reaches most Carrollton homes within 60 minutes.",
   fact: "A person answers in three rings, day or night.",
 };
@@ -113,6 +114,8 @@ export const stages: Stage[] = [
     ],
   },
 ];
+
+export const stepsHeading = "From the call to the repair";
 
 export const steps = [
   { line: "First, you call.", body: "A coordinator answers 24/7, asks six questions and sends the nearest crew. You get the technician's name by text." },

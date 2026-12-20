@@ -66,6 +66,7 @@ const NOT_FOUND_ROUTE = "/this-page-does-not-exist";
 
 /** width -> viewport + device flags */
 const WIDTHS = [
+  { width: 320, height: 640, touch: true },
   { width: 360, height: 800, touch: true },
   { width: 390, height: 844, touch: true },
   { width: 768, height: 1024, touch: true },
@@ -308,7 +309,8 @@ const CHECK_IMAGES = () =>
  */
 const CHECK_REVEAL = () =>
   [...document.querySelectorAll("[data-reveal]")]
-    .filter((el) => parseFloat(getComputedStyle(el).opacity) === 0)
+    // Elements not rendered at this width (display: none) are not hidden content
+    .filter((el) => el.getClientRects().length > 0 && parseFloat(getComputedStyle(el).opacity) === 0)
     .map((el) => {
       let reason = "unknown";
       const r = el.getBoundingClientRect();
@@ -364,6 +366,47 @@ const CHECK_CLIPPED_TEXT = () => {
     }
   }
   return out;
+};
+
+/**
+ * Check 7b: a visible box (background or border) whose text runs out past its
+ * bottom edge, onto whatever comes next. Usually a fixed height or aspect
+ * ratio on a card at an in-between width.
+ */
+const CHECK_SPILL = () => {
+  const out = [];
+  for (const el of document.body.querySelectorAll("div, li, article, section, aside, figure, a")) {
+    if (!window.__qaVisible(el) || el.closest('[aria-hidden="true"]')) continue;
+    const cs = getComputedStyle(el);
+    if (cs.overflowY !== "visible" || cs.position === "fixed" || cs.display === "inline" || cs.display === "contents") continue;
+    const boxed = cs.backgroundColor !== "rgba(0, 0, 0, 0)" || parseFloat(cs.borderBottomWidth) > 0 || cs.backgroundImage !== "none";
+    if (!boxed) continue;
+    const r = el.getBoundingClientRect();
+    if (r.height < 40 || r.width < 40) continue;
+    // Lowest in-flow text inside the box
+    let lowest = r.bottom;
+    let what = "";
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      if (!n.textContent.trim()) continue;
+      const host = n.parentElement;
+      if (!host || !window.__qaVisible(host) || host.closest('[aria-hidden="true"]')) continue;
+      let abs = false;
+      for (let p = host; p && p !== el; p = p.parentElement) {
+        const pcs = getComputedStyle(p);
+        if (pcs.position === "absolute" || pcs.position === "fixed" || pcs.overflowY !== "visible") { abs = true; break; }
+      }
+      if (abs) continue;
+      const range = document.createRange();
+      range.selectNodeContents(n);
+      const b = range.getBoundingClientRect().bottom;
+      if (b > lowest) { lowest = b; what = n.textContent.trim().slice(0, 40); }
+    }
+    const spill = lowest - r.bottom;
+    if (spill > 4) out.push({ selector: window.__qaSel(el), text: what, spillPx: Math.round(spill) });
+  }
+  // Report the innermost box only
+  return out.filter((o, i) => !out.some((p, j) => j > i && p.text === o.text));
 };
 
 /** Check 8 helper: what is on top of the centre of an element right now. */
@@ -475,6 +518,7 @@ async function testScreen(browser, route, vp, axeSource, linkSink) {
 
     // extra: text cut off by its container
     result.issues.clippedText = await page.evaluate(CHECK_CLIPPED_TEXT);
+    result.issues.spill = await page.evaluate(CHECK_SPILL);
     result.issues.splitEmails = await page.evaluate(CHECK_SPLIT_EMAILS);
 
     // 2. tap targets
@@ -602,12 +646,24 @@ async function testMenu(page) {
   await page.keyboard.press("Enter");
   await sleep(450);
   out.keyboardOpens = await menu.isVisible();
+  // Tab through every control twice over: focus must never leave the open menu
+  const stops = await menu.evaluate((m) => m.querySelectorAll("a[href], button").length);
+  out.focusEscaped = null;
+  for (let t = 0; t < stops * 2 + 2; t++) {
+    await page.keyboard.press("Tab");
+    const where = await page.evaluate((id) => {
+      const a = document.activeElement;
+      if (!a || a === document.body) return null; // focus went to the browser's own controls
+      return document.getElementById(id).contains(a) ? null : window.__qaSel(a);
+    }, menuId);
+    if (where) { out.focusEscaped = where; break; }
+  }
   await page.keyboard.press("Escape");
   await sleep(450);
   out.keyboardClosed = !(await menu.isVisible());
   out.keyboardFocusReturned = await btn.evaluate((b) => document.activeElement === b);
 
-  out.ok = out.openVisible && out.closedAfterEscape && out.focusReturned && out.keyboardOpens && out.keyboardClosed && out.keyboardFocusReturned;
+  out.ok = out.openVisible && out.closedAfterEscape && out.focusReturned && out.keyboardOpens && !out.focusEscaped && out.keyboardClosed && out.keyboardFocusReturned;
   return out;
 }
 
@@ -988,6 +1044,7 @@ function summarise() {
     const realHidden = (i.revealHidden ?? []).filter((h) => !h.reason.startsWith("in horizontal scroller"));
     if (realHidden.length) lines.push(`REVEAL ${tag}: ${realHidden.map((h) => `"${h.text}" (${h.reason})`).join("; ")}`);
     if (i.splitEmails?.length) lines.push(`SPLIT-EMAIL ${tag}: ${i.splitEmails.map((e) => e.text).join(", ")}`);
+    if (i.spill?.length) lines.push(`SPILL ${tag}: ${i.spill.map((c) => `"${c.text}" +${c.spillPx}px out of ${c.selector}`).slice(0, 3).join("; ")}`);
     if (i.clippedText?.length) lines.push(`CLIPPED ${tag}: ${i.clippedText.map((c) => `"${c.text}" cut ${c.cutPx}px`).slice(0, 4).join("; ")}`);
     if (s.menu && !s.menu.ok) lines.push(`MENU ${tag}: ${JSON.stringify(s.menu)}`);
     if (s.actionBar?.checks?.some((c) => c.overlapsBar || c.coveredBy?.length)) lines.push(`ACTIONBAR ${tag}: covers a submit button`);
@@ -1057,7 +1114,7 @@ async function main() {
   // --strict (CI): fail on anything a visitor would hit. Tap-target and small-text
   // notes stay advisory; they are reviewed by eye.
   if (args.includes("--strict")) {
-    const blocking = lines.filter((l) => /^(ERROR|OVERFLOW|IMG|CONSOLE|PAGEERR|REVEAL|CLIPPED|MENU|ACTIONBAR|AXE) /.test(l));
+    const blocking = lines.filter((l) => /^(ERROR|OVERFLOW|IMG|CONSOLE|PAGEERR|REVEAL|CLIPPED|SPILL|MENU|ACTIONBAR|AXE) /.test(l));
     if (report.links && (report.links.bad.length || report.links.badFragments.length)) blocking.push("LINKS: broken links");
     for (const f of [report.forms?.contactValid, report.forms?.taxValid]) if (f && !f.ok) blocking.push(`FORM: landed on ${f.landedOn}`);
     if (report.nojs?.submit && !/\/thank-you\?/.test(report.nojs.submit.landedOn)) blocking.push(`NOJS: landed on ${report.nojs.submit.landedOn}`);

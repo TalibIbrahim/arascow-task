@@ -31,6 +31,15 @@ const img = {
 type ImgKey = keyof typeof img;
 const pageCredits = photos.credits();
 
+// The three process tiles grow left to right (heights in ads.module.css), and
+// each photo is cropped to cover its tile: the size each needs follows from
+// the tile's height times the photo's aspect, not from its width alone
+const growSizes = [
+  "(min-width: 56rem) 40vw, 100vw",
+  "(min-width: 80rem) 45vw, (min-width: 56rem) 60vw, 100vw",
+  "(min-width: 80rem) 80vw, (min-width: 56rem) 115vw, 135vw",
+];
+
 const alts: Record<ImgKey, string> = {
   thames: "The City of London skyline over the Thames at dusk",
   shoreditch: "A red London bus passing under Shoreditch High Street station",
@@ -103,7 +112,7 @@ export default function AdsPage() {
         </nav>
         <div className={styles.leftRail}>
           <div className={styles.railPhoto}>
-            <Image src={img.shoreditch.src} alt={alts.shoreditch} fill sizes="(min-width: 56rem) 16vw, 50vw" className={styles.cover} />
+            <Image src={img.shoreditch.src} alt={alts.shoreditch} fill sizes="(min-width: 56rem) 40vw, 75vw" className={styles.cover} />
           </div>
           <div className={styles.factTile}>
             <h2 className={styles.factTitle}>Campaigns we run</h2>
@@ -136,16 +145,18 @@ export default function AdsPage() {
       {/* Services: statement cell and dark rows */}
       <section className={styles.services} id="services" aria-labelledby="ads-services">
         <div className={styles.servicesCell}>
-          <h2 id="ads-services" className={styles.zigzag} data-reveal>
-            {services.heading.map((line) => (
-              <span key={line}>{line} </span>
-            ))}
-          </h2>
-          <div className={styles.servicesFoot} data-reveal style={delay(90)}>
-            <p>{services.body}</p>
-            <a href="#audit" className="btn">
-              {d.cta}
-            </a>
+          <div className={styles.servicesInner}>
+            <h2 id="ads-services" className={styles.zigzag} data-reveal>
+              {services.heading.map((line) => (
+                <span key={line}>{line} </span>
+              ))}
+            </h2>
+            <div className={styles.servicesFoot} data-reveal style={delay(90)}>
+              <p>{services.body}</p>
+              <a href="#audit" className="btn">
+                {d.cta}
+              </a>
+            </div>
           </div>
         </div>
         <div className={styles.rows}>
@@ -189,7 +200,7 @@ export default function AdsPage() {
           {process.stages.map((s, i) => (
             <li key={s.name} className={styles.growStage} data-reveal style={delay(i * 90)}>
               <div className={styles.growTile}>
-                <Image src={img[s.imageKey as ImgKey].src} alt={alts[s.imageKey as ImgKey]} fill sizes="(min-width: 56rem) 40vw, 100vw" className={styles.cover} />
+                <Image src={img[s.imageKey as ImgKey].src} alt={alts[s.imageKey as ImgKey]} fill sizes={growSizes[i]} className={styles.cover} />
               </div>
               <h3>{s.name}</h3>
               <p>{s.body}</p>
@@ -264,9 +275,6 @@ export default function AdsPage() {
 
       {/* CTA: the action tile, cropped from a longer row */}
       <section className={styles.cta} id="audit" aria-labelledby="audit-title" data-hide-bar>
-        <div className={styles.ctaFlankPhoto} aria-hidden="true">
-          <Image src={img.canary.src} alt="" fill sizes="20vw" className={styles.cover} />
-        </div>
         <div className={styles.ctaTile}>
           <h2 id="audit-title" className={styles.ctaTitle}>
             {cta.heading}
@@ -285,7 +293,15 @@ export default function AdsPage() {
             .
           </p>
         </div>
-        <div className={styles.ctaFlankColour} aria-hidden="true" />
+        <aside className={styles.ctaCovers} aria-labelledby="audit-covers">
+          <h3 id="audit-covers">{cta.covers.heading}</h3>
+          <ol>
+            {cta.covers.items.map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ol>
+          <p>{cta.covers.note}</p>
+        </aside>
       </section>
     </SiteShell>
   );

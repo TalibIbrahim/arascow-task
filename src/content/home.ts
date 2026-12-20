@@ -13,14 +13,16 @@ export const homeMeta = {
 
 export const hero = {
   name: "Larkhaven",
-  lead: "Five businesses, one way of working: a dentist, a water damage crew and an accountant in Carrollton, Texas, plus a business class travel desk and a Google Ads agency in London.",
+  /** Part of the H1: the group's name and what it is, under the wordmark */
+  sub: "Group: five specialist service businesses",
+  lead: "A dentist, a water damage crew and an accountant in Carrollton, Texas, plus a business class travel desk and a Google Ads agency in London, all working to the same four rules.",
   front: { tab: "Larkhaven Group", action: "Find the right business" },
 };
 
 export type IndexEntry = {
   key: DivisionKey;
   title: string;
-  image: { folder: string; name: string; alt: string };
+  image: { folder: string; name: string; alt: string; /** CSS object-position for the crop */ position?: string };
   items: { name: string; price: string }[];
 };
 
@@ -30,7 +32,7 @@ export const index: { word: string; entries: IndexEntry[] } = {
     {
       key: "dental",
       title: "Dentist in Carrollton, TX",
-      image: { folder: "dental", name: "dental-treatment-room", alt: "A dental treatment room with the chair ready for a patient" },
+      image: { folder: "dental", name: "dental-handpieces", alt: "Dental handpieces hanging in their holder beside a dental chair" },
       items: [
         { name: "New-patient check-up and cleaning", price: "$149" },
         { name: "Same-day emergency visit", price: "from $79" },
@@ -52,7 +54,8 @@ export const index: { word: string; entries: IndexEntry[] } = {
     {
       key: "air",
       title: "Business class flights at 50% off",
-      image: { folder: "air", name: "business-class-seat", alt: "A lie-flat business class seat by the window" },
+      // Cropped towards the window, leaving out a bag on the next seat
+      image: { folder: "air", name: "business-class-seat", alt: "A lie-flat business class seat by the window", position: "64% 0%" },
       items: [
         { name: "London to New York, return", price: "from £2,430" },
         { name: "London to Dubai, return", price: "from £1,820" },
@@ -108,7 +111,8 @@ export const places = {
 };
 
 export const office = {
-  title: "Visit the head office",
+  title: "Talk to the group",
+  photoAlt: "The white gazebo and flagpole on the lawn of Carrollton Square, Texas, on a clear summer day",
   hours: [
     { days: "Monday–Friday", time: "9am–5pm" },
     { days: "Saturday", time: "Closed" },

@@ -36,7 +36,7 @@ export function Footer({ credits = [] }: { credits?: Credit[] }) {
             <h2 id="foot-company" className={styles.footHead}>
               Company
             </h2>
-            <ul className={styles.footList}>
+            <ul className={`${styles.footList} ${styles.footListPair}`}>
               <li>
                 <Link href="/" className="link">
                   Home

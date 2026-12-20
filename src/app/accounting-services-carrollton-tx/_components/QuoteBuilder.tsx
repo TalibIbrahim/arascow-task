@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type CSSProperties } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { prefillForm } from "@/components/forms/LeadForm";
 import type { QuoteEntity } from "@/content/tax";
 import styles from "../tax.module.css";
@@ -22,6 +22,10 @@ type Props = {
  * A split the reader operates: the engagement card on the left stays in view
  * while the controls on the right change it. Every choice persists, so by the
  * last block the card is the reader's own quote.
+ *
+ * On phones the card comes after the controls, so a slim running total sits
+ * at the foot of the screen while the controls are in view (the page's call
+ * bar steps aside for it) and goes once the card itself arrives.
  */
 export function QuoteBuilder(p: Props) {
   const id = useId();
@@ -29,6 +33,36 @@ export function QuoteBuilder(p: Props) {
   const [books, setBooks] = useState(false);
   const [staff, setStaff] = useState(0);
   const [franchiseOn, setFranchiseOn] = useState(true);
+  const [mini, setMini] = useState(false);
+  const columnRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const column = columnRef.current;
+    const card = cardRef.current;
+    if (!column || !card || !("IntersectionObserver" in window)) return;
+    const narrow = window.matchMedia("(max-width: 55.99rem)");
+    let columnIn = false;
+    let cardIn = false;
+    const update = () => setMini(narrow.matches && columnIn && !cardIn);
+    // The controls count once they reach the upper 60% of the screen
+    const columnIo = new IntersectionObserver(([e]) => {
+      columnIn = e.isIntersecting;
+      update();
+    }, { rootMargin: "0px 0px -40% 0px" });
+    const cardIo = new IntersectionObserver(([e]) => {
+      cardIn = e.isIntersecting;
+      update();
+    });
+    columnIo.observe(column);
+    cardIo.observe(card);
+    narrow.addEventListener("change", update);
+    return () => {
+      columnIo.disconnect();
+      cardIo.disconnect();
+      narrow.removeEventListener("change", update);
+    };
+  }, []);
 
   const entity = p.entities.find((e) => e.id === entityId) ?? p.entities[0];
   const isBusiness = entity.id === "llc" || entity.id === "scorp";
@@ -58,8 +92,8 @@ export function QuoteBuilder(p: Props) {
     });
 
   return (
-    <section className={styles.builder} aria-labelledby={`${id}-title`}>
-      <div className={styles.builderColumn}>
+    <section className={styles.builder} aria-labelledby={`${id}-title`} data-hide-bar>
+      <div className={styles.builderColumn} ref={columnRef}>
         <h2 id={`${id}-title`} className={styles.builderTitle}>
           {p.heading}
         </h2>
@@ -122,7 +156,7 @@ export function QuoteBuilder(p: Props) {
         </div>
       </div>
       <div className={styles.builderField}>
-        <div className={styles.card} data-ui aria-live="polite">
+        <div className={styles.card} data-ui aria-live="polite" ref={cardRef}>
           <h3 className={styles.cardTitle}>Your quote</h3>
           <dl className={styles.cardLines}>
             <div>
@@ -161,6 +195,15 @@ export function QuoteBuilder(p: Props) {
         </div>
       </div>
 
+      <div className={styles.mini} data-on={mini || undefined} inert={!mini}>
+        <p className={styles.miniTotal}>
+          <span>First year</span>
+          <strong className="tabular">{usd.format(firstYear)}</strong>
+        </p>
+        <a href="#consult" className="btn" onClick={send}>
+          Send me this quote
+        </a>
+      </div>
     </section>
   );
 }

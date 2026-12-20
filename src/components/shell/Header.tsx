@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Menu, Phone, X } from "lucide-react";
 import { BRAND, DIVISION_LIST, NAV_PRIMARY, telHref, type Phone as PhoneT } from "@/lib/site";
+import { MenuFocusTrap } from "./MenuFocusTrap";
 import styles from "./shell.module.css";
 
 export type HeaderAction = { label: string; href: string };
@@ -16,7 +17,8 @@ type Props = {
 /**
  * The same bar on every page: wordmark, a services menu, two links, one action.
  * Menus use the native Popover API: no JavaScript needed, Escape and outside
- * click close them, focus returns to the trigger.
+ * click close them, focus returns to the trigger. While the full-screen phone
+ * menu is open, MenuFocusTrap makes the page behind it inert.
  */
 export function Header({ current, action, phone, division }: Props) {
   return (
@@ -132,6 +134,7 @@ export function Header({ current, action, phone, division }: Props) {
           </Link>
         </div>
       </div>
+      <MenuFocusTrap targetId="site-menu" />
     </header>
   );
 }

@@ -61,17 +61,25 @@ export async function submitLead(_prev: LeadState, formData: FormData): Promise<
   const started = Number(str(formData.get("started_at"), 20));
   if (Number.isFinite(started) && started > 0 && Date.now() - started < MIN_FILL_MS) thankYou(formId);
 
-  // 2. Rate limit per visitor and form
-  const h = await headers();
-  const ip = (h.get("x-forwarded-for")?.split(",")[0] ?? h.get("x-real-ip") ?? "unknown").trim();
-  const ipHash = hashIp(ip);
-  const limit = await hit(`${ipHash}:${formId}`);
-
   const echo: Record<string, string> = {};
   for (const f of def.fields) {
     const v = formData.get(f.name);
     if (typeof v === "string") echo[f.name] = v.slice(0, f.maxLength ?? 500);
   }
+
+  // 2. Validate against the same definition the form was rendered from.
+  //    A send with mistakes stores and emails nothing, so it does not count
+  //    towards the limit: a person fixing typos is never locked out.
+  const { ok, values, errors } = validateForm(def, formData);
+  if (!ok) {
+    return { status: "error", message: "Please check the highlighted fields.", errors, values: echo };
+  }
+
+  // 3. Rate limit per visitor and form, on sends that would be stored
+  const h = await headers();
+  const ip = (h.get("x-forwarded-for")?.split(",")[0] ?? h.get("x-real-ip") ?? "unknown").trim();
+  const ipHash = hashIp(ip);
+  const limit = await hit(`${ipHash}:${formId}`);
 
   if (!limit.allowed) {
     const phone = def.service === "group" ? BRAND.phone.display : DIVISIONS[def.service].phone.display;
@@ -80,12 +88,6 @@ export async function submitLead(_prev: LeadState, formData: FormData): Promise<
       message: `You've sent several requests in a few minutes, so we've paused this form for a short while. Please call us on ${phone} instead.`,
       values: echo,
     };
-  }
-
-  // 3. Validate against the same definition the form was rendered from
-  const { ok, values, errors } = validateForm(def, formData);
-  if (!ok) {
-    return { status: "error", message: "Please check the highlighted fields.", errors, values: echo };
   }
 
   const attribution: Record<string, string> = {};

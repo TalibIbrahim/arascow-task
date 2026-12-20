@@ -4,7 +4,7 @@ import { MessageSquare, Phone } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
 import { LeadForm } from "@/components/forms/LeadForm";
 import { SiteShell } from "@/components/shell/SiteShell";
-import { close, coverage, faqs, hero, services, stages, steps, trust, waterMeta } from "@/content/water";
+import { close, coverage, faqs, hero, services, stages, steps, stepsHeading, trust, waterMeta } from "@/content/water";
 import { anton } from "@/lib/fonts/anton";
 import { workSans } from "@/lib/fonts/work-sans";
 import { photoSet } from "@/lib/images";
@@ -24,6 +24,7 @@ export const metadata = pageMetadata({ ...waterMeta, path: PATH });
 
 const photos = photoSet(credits);
 const img = {
+  street: photos.get("houston-flood-harvey"),
   flooded: photos.get("flooded-house-interior"),
   drying: photos.get("drying-equipment-fan-dehumidifier"),
   storm: photos.get("winter-storm-uri-north-texas"),
@@ -34,6 +35,7 @@ const img = {
 const pageCredits = photos.credits();
 
 const alts: Record<string, string> = {
+  street: "Floodwater filling the walkway between brick apartment buildings after Hurricane Harvey in Texas",
   flooded: "Dining chairs standing in brown floodwater inside a house",
   drying: "An air mover fan and a dehumidifier drying a wet wooden floor in a hallway",
   storm: "Snow covering front yards and pickup trucks on a North Texas street during Winter Storm Uri in February 2021",
@@ -47,7 +49,7 @@ const jsonLd = graph(
   businessLd(d, {
     type: ["HomeAndConstructionBusiness", "EmergencyService"],
     description: "24/7 emergency water damage restoration, water extraction, structural drying and mold remediation in Carrollton, Texas.",
-    image: [img.flooded.src, img.drying.src],
+    image: [img.street.src, img.flooded.src, img.drying.src],
     priceRange: "$$",
     areaServed: coverage.rows.map((r) => r.area.replace(/ \(west\)$/, "")),
     services: services.map((s) => ({ name: s.name, description: s.body })),
@@ -77,23 +79,32 @@ export default function WaterPage() {
       {/* Hero: shouted headline, rising photograph */}
       <section className={styles.hero} aria-labelledby="water-title">
         <h1 id="water-title" className={styles.heroTitle}>
-          {hero.lines.map((line, i) => (
+          {/* The service, then the place: two lines on desktop, three on a phone */}
+          <span className={styles.maskRow}>
+            {hero.lines.slice(0, 2).map((line, i) => (
+              <span key={line} className={styles.mask}>
+                <span className={styles.maskLine} style={delay(i * 110)}>
+                  {line}{" "}
+                </span>
+              </span>
+            ))}
+          </span>
+          {hero.lines.slice(2).map((line, i) => (
             <span key={line} className={styles.mask}>
-              <span className={styles.maskLine} style={delay(i * 110)}>
+              <span className={styles.maskLine} style={delay((i + 2) * 110)}>
                 {line}
-                {" "}
               </span>
             </span>
           ))}
         </h1>
         <div className={styles.heroPhoto}>
           <Image
-            src={img.flooded.src}
-            alt={alts.flooded}
+            src={img.street.src}
+            alt={alts.street}
             fill
             preload
             fetchPriority="high"
-            sizes="(min-width: 56rem) 30vw, 64vw"
+            sizes="(min-width: 56rem) 45vw, 120vw"
             className={styles.cover}
           />
         </div>
@@ -124,16 +135,13 @@ export default function WaterPage() {
 
       {/* How it works: lines that step across */}
       <section className={`frame ${styles.stairs}`} aria-labelledby="water-steps">
+        <h2 id="water-steps" className={styles.sectionTitle} data-reveal>
+          {stepsHeading}
+        </h2>
         <ol className={styles.stairList}>
           {steps.map((s, i) => (
             <li key={s.line} className={styles.stair} style={vars({ "--step": i })} data-reveal>
-              {i === 0 ? (
-                <h2 id="water-steps" className={styles.stairLine}>
-                  {s.line}
-                </h2>
-              ) : (
-                <p className={`${styles.stairLine} ${i === steps.length - 1 ? styles.stairAccent : ""}`}>{s.line}</p>
-              )}
+              <h3 className={`${styles.stairLine} ${i === steps.length - 1 ? styles.stairAccent : ""}`}>{s.line}</h3>
               <p className={styles.stairBody}>{s.body}</p>
             </li>
           ))}
@@ -164,7 +172,7 @@ export default function WaterPage() {
                   </div>
                 </div>
                 <div className={styles.sheetPhoto}>
-                  <Image src={photo.src} alt={alts[s.imageKey]} fill sizes="(min-width: 56rem) 50vw, 100vw" className={styles.cover} />
+                  <Image src={photo.src} alt={alts[s.imageKey]} fill sizes="(min-width: 56rem) 80vw, 135vw" className={styles.cover} />
                 </div>
               </article>
             );
@@ -236,7 +244,7 @@ export default function WaterPage() {
       {/* Close: the object returns, with the dispatch form */}
       <section className={styles.close} aria-labelledby="dispatch-title" id="dispatch" data-hide-bar>
         <div className={styles.closePhoto} aria-hidden="true">
-          <Image src={img.drying.src} alt={alts.drying} fill sizes="(min-width: 56rem) 55vw, 130vw" className={styles.cover} />
+          <Image src={img.pipe.src} alt={alts.pipe} fill sizes="(min-width: 56rem) 190vh, 1px" className={styles.cover} />
         </div>
         <div className={styles.closePanel}>
           <h2 id="dispatch-title" className={styles.closeTitle}>
@@ -248,7 +256,7 @@ export default function WaterPage() {
               <Phone aria-hidden size={18} /> Call {d.phone.display}
             </a>
             <a href={SMS} className="btn btn-ghost">
-              <MessageSquare aria-hidden size={18} /> Text us a photo
+              <MessageSquare aria-hidden size={18} /> Text a photo to {d.phone.display}
             </a>
           </div>
           <p className={styles.closeFact}>{close.fact}</p>

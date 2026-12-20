@@ -28,34 +28,41 @@ const img = {
   toothbrushes: photos.get("toothbrush-toothpaste"),
   instruments: photos.get("dental-instrument-tray"),
   aligners: photos.get("clear-aligner"),
-  smile: photos.get("dental-operating-light"),
+  light: photos.get("dental-operating-light"),
   xray: photos.get("panoramic-dental-x-ray"),
   tools: photos.get("dental-workstation-tools"),
   square: photos.get("carrollton-square-gazebo"),
 };
-const tileAlt: Record<string, string> = {
-  toothbrushes: "Toothbrushes and a tube of toothpaste in a cup",
-  instruments: "A tray of sterilised dental instruments ready for a check-up",
-  aligners: "A clear plastic aligner for straightening teeth",
-  smile: "A dental operating light above the treatment chair",
-  xray: "A panoramic dental X-ray showing a full set of adult teeth",
-  room: "A dental treatment room with the chair ready for a patient",
-  tools: "Dental tools laid out at the workstation beside the chair",
-  handpieces: "Dental handpieces mounted at the treatment unit",
-};
+/* One photo per service, keyed by the service's imageKey; none repeats on the page */
 const tileImage: Record<string, (typeof img)[keyof typeof img]> = {
-  toothbrushes: img.toothbrushes,
-  instruments: img.instruments,
+  checkup: img.light,
+  emergency: img.instruments,
   aligners: img.aligners,
-  smile: img.smile,
-  xray: img.xray,
-  room: img.tools,
+  whitening: img.room,
+  implants: img.xray,
+  children: img.toothbrushes,
+};
+const tileAlt: Record<string, string> = {
+  checkup: "The examination light above a dental chair",
+  emergency: "A tray of sterilised dental instruments laid out ready",
+  aligners: "A clear plastic aligner for straightening teeth",
+  whitening: "A dental treatment room with the patient chair ready",
+  implants: "A panoramic dental X-ray showing a full set of adult teeth",
+  children: "Toothpaste being squeezed onto a toothbrush",
 };
 const pageCredits = photos.credits();
 
+/* Each photo is cropped into a tall tooth mask, so it is requested wider than the tile */
+const tileSizes: Record<string, string> = {
+  emergency: "(min-width: 56rem) 36vw, 70vw",
+  implants: "(min-width: 56rem) 42vw, (min-width: 30rem) 80vw, 60vw",
+  aligners: "(min-width: 56rem) 24vw, (min-width: 30rem) 46vw, 30vw",
+};
+const TILE_SIZES = "(min-width: 56rem) 30vw, (min-width: 30rem) 60vw, 44vw";
+
 const alt = {
-  room: "A dental treatment room with a reclining patient chair, overhead light and wooden cabinets",
-  handpieces: "Dental handpieces hanging ready beside a treatment chair",
+  handpieces: "Dental handpieces hanging ready at the treatment unit, beside a tray of instruments",
+  tools: "Dental probes and mirrors standing in a glass at the clinic workstation",
 };
 
 const jsonLd = graph(
@@ -63,7 +70,7 @@ const jsonLd = graph(
   businessLd(d, {
     type: "Dentist",
     description: "Family, cosmetic and emergency dentist in Carrollton, Texas, open Saturdays.",
-    image: [img.room.src],
+    image: [img.handpieces.src, img.room.src],
     priceRange: "$$",
     areaServed,
     services: treatments.map((t) => ({ name: t.name, description: t.detail, price: t.price })),
@@ -135,12 +142,13 @@ export default function DentalPage() {
         </div>
         <div className={styles.heroPhoto}>
           <Image
-            src={img.room.src}
-            alt={alt.room}
+            src={img.handpieces.src}
+            alt={alt.handpieces}
             fill
             preload
             fetchPriority="high"
-            sizes="(min-width: 56rem) 50vw, 100vw"
+            /* Full-height half of the screen, cropped from a 4:3 photo: its width follows the height */
+            sizes="(min-width: 56rem) 125vh, 140vw"
             quality={75}
             className={styles.cover}
           />
@@ -155,7 +163,7 @@ export default function DentalPage() {
               {about.heading}
             </h2>
             <div className={styles.aboutPhoto} data-reveal style={delay(120)}>
-              <Image src={img.handpieces.src} alt={alt.handpieces} fill sizes="(min-width: 56rem) 38vw, 86vw" className={styles.cover} />
+              <Image src={img.tools.src} alt={alt.tools} fill sizes="(min-width: 56rem) 40vw, 90vw" className={styles.cover} />
             </div>
           </div>
           <div className={styles.aboutRight}>
@@ -194,7 +202,7 @@ export default function DentalPage() {
               >
                 <div className={styles.tile} style={{ background: `var(--field-${t.field})` }}>
                   <div className={`${styles.tilePhoto} ${t.imageKey === "aligners" ? styles.multiply : ""}`}>
-                    <Image src={photo.src} alt={tileAlt[t.imageKey] ?? ""} fill sizes="(min-width: 56rem) 24vw, 46vw" className={styles.cover} />
+                    <Image src={photo.src} alt={tileAlt[t.imageKey] ?? ""} fill sizes={tileSizes[t.imageKey] ?? TILE_SIZES} className={styles.cover} />
                   </div>
                 </div>
                 <h3 className={styles.tileName}>{t.name}</h3>
@@ -211,7 +219,7 @@ export default function DentalPage() {
               <span>Not sure what you need?</span>
               {/* The planner's own prices, so this card can never disagree with it */}
               <span className={styles.tileCtaList}>
-                {visitOptions.slice(0, 4).map((o) => (
+                {visitOptions.map((o) => (
                   <span key={o.id} className={styles.tileCtaRow}>
                     <span>{o.label}</span>
                     <span>{o.price}</span>
@@ -271,14 +279,23 @@ export default function DentalPage() {
               src={img.square.src}
               alt="The white gazebo on the lawn of the historic downtown square in Carrollton, Texas"
               fill
-              sizes="(min-width: 56rem) 50vw, 100vw"
+              sizes="(min-width: 75rem) 50vw, 100vw"
               className={styles.cover}
             />
           </li>
           {reasons.items.map((r, i) => (
             <li key={r.name} className={styles.boardTile} data-reveal style={delay((i % 4) * 60)}>
-              <h3 lang={r.name.startsWith("한") ? "ko" : r.name.startsWith("Habl") ? "es" : undefined}>{r.name}</h3>
+              <h3>{r.name}</h3>
               <p>{r.body}</p>
+              {r.phrases ? (
+                <p className={styles.phrases}>
+                  {r.phrases.map((ph) => (
+                    <span key={ph.lang} lang={ph.lang}>
+                      {ph.text}
+                    </span>
+                  ))}
+                </p>
+              ) : null}
             </li>
           ))}
         </ul>

@@ -37,12 +37,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
 
   return [
-    page("/", 1, [...pics("group", ["dallas-arts-district-skyline", "office-lobby"])]),
-    page(DIVISIONS.dental.path, 0.9, pics("dental", ["dental-treatment-room", "dental-handpieces", "panoramic-dental-x-ray", "carrollton-square-gazebo"])),
+    page("/", 1, [...pics("group", ["dallas-arts-district-skyline"]), ...pics("dental", ["carrollton-square-gazebo"])]),
+    page(DIVISIONS.dental.path, 0.9, pics("dental", ["dental-handpieces", "dental-workstation-tools", "dental-treatment-room", "panoramic-dental-x-ray", "carrollton-square-gazebo"])),
     page(
       DIVISIONS.restoration.path,
       0.9,
-      pics("water", ["flooded-house-interior", "drying-equipment-fan-dehumidifier", "winter-storm-uri-north-texas", "leaking-pipe-under-sink"]),
+      pics("water", ["houston-flood-harvey", "flooded-house-interior", "drying-equipment-fan-dehumidifier", "winter-storm-uri-north-texas", "leaking-pipe-under-sink"]),
     ),
     page(DIVISIONS.air.path, 0.9, pics("air", ["wing-above-clouds-sunset", "business-class-seat", "airport-terminal-hall", "dubai-skyline-dusk"]), "weekly"),
     page(

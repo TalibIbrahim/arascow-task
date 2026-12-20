@@ -181,18 +181,6 @@
   },
   {
     "page": "water",
-    "src": "/images/water/icicles-roof-edge.jpg",
-    "width": 1920,
-    "height": 1440,
-    "alt": "Icicles hanging from a ledge of frozen snow against a pale winter background.",
-    "title": "Overhanging snow and icicles 10",
-    "creator": "Ad Meskens",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Overhanging_snow_and_icicles_10.jpg"
-  },
-  {
-    "page": "water",
     "src": "/images/water/houston-flood-harvey.jpg",
     "width": 1920,
     "height": 1440,
@@ -298,18 +286,6 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Skylines_of_the_Central_Business_District,_Singapore_at_dusk.jpg"
-  },
-  {
-    "page": "air",
-    "src": "/images/air/paris-eiffel-tower-night.jpg",
-    "width": 1920,
-    "height": 1230,
-    "alt": "The illuminated Eiffel Tower and Pont Alexandre III above the Seine at blue hour in Paris.",
-    "title": "Eiffel Tower and Pont Alexandre III at night",
-    "creator": "Getfunky Paris",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_and_Pont_Alexandre_III_at_night.jpg"
   },
   {
     "page": "air",
@@ -478,18 +454,6 @@
     "license": "CC0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Glass_facade_edge_(Unsplash).jpg"
-  },
-  {
-    "page": "group",
-    "src": "/images/group/office-lobby.jpg",
-    "width": 1920,
-    "height": 1280,
-    "alt": "A polished marble office lobby with a slatted metal ceiling, reception desk and security gates.",
-    "title": "Cathay Landmark Office Lobby 2020 (modified: shop signage softened)",
-    "creator": "Wpcpey",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cathay_Landmark_Office_Lobby_2020.jpg"
   },
   {
     "page": "group",

@@ -44,7 +44,9 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={youngSerif.variable}>
+    // The inline script below adds a "js" class before React hydrates, so the
+    // class differs on purpose; suppress only that one-level warning
+    <html lang="en" data-scroll-behavior="smooth" className={youngSerif.variable} suppressHydrationWarning>
       <head>
         {/* Marks JS as available before first paint so reveal animations never flash or hide content without JS */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

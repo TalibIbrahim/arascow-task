@@ -46,7 +46,6 @@
   display: grid;
   gap: 1rem;
   justify-items: start;
-  order: 2;
 }
 
 .heroCopy {
@@ -95,25 +94,56 @@
 }
 
 @media (min-width: 56rem) {
+  /* The offer is the brief's selling point: the photograph is capped so the
+     name "50% off business class" sits inside the first screen, above its
+     supporting line, in the same order as on a phone */
   .hero {
-    grid-template-rows: 58fr 42fr;
-    height: calc(100svh - var(--header-h));
-    min-height: 34rem;
+    grid-template-rows: clamp(13rem, 36svh, 24rem) auto;
   }
   .heroBand {
-    justify-content: space-between;
-    padding: 1.5rem var(--margin) 1.5rem;
+    gap: 1.25rem;
+    padding: 1.25rem var(--margin) 2rem;
   }
   .heroRow {
-    grid-template-columns: 1fr auto;
-    align-items: start;
-    order: 0;
+    grid-template-columns: minmax(0, 40ch) auto;
+    justify-content: start;
+    align-items: end;
+    column-gap: 4rem;
   }
   .heroName {
     font-size: 9.3vw;
     white-space: nowrap;
     text-wrap: nowrap;
   }
+}
+
+/* Boska's hairlines thin out at text sizes: running text on this page uses
+   the 500 cut and a darker secondary ink (8:1 on the page colour) */
+.hero,
+.fares,
+.showcase,
+.how,
+.contact {
+  --muted: #45382f;
+}
+
+.heroRow p,
+.routeTime,
+.routeFare s,
+.routeNote,
+.bandCaption,
+.moment p,
+.docRows dt,
+.docBig span,
+.terms li,
+.cardHours,
+.card > p,
+.passWas,
+.passFacts dt,
+.passRoute > span,
+.faqItem p,
+.facts dt {
+  font-weight: 500;
 }
 
 /* ---------- Fares: statement, then the picker ---------- */
@@ -389,7 +419,7 @@
     grid-column: 7 / 13;
   }
   .routeRow {
-    grid-template-columns: 1fr 30% auto;
+    grid-template-columns: minmax(0, 1fr) 6.5rem 12rem;
     grid-template-areas: "city time fare";
     padding: 0.55rem 1rem;
   }
@@ -512,7 +542,8 @@
   position: absolute;
   left: var(--margin);
   right: var(--margin);
-  bottom: 2rem;
+  /* Above the fixed call bar on phones (72px plus the home-indicator inset) */
+  bottom: calc(5.5rem + env(safe-area-inset-bottom));
   display: grid;
   gap: 1rem;
 }
@@ -546,8 +577,48 @@
   pointer-events: none;
 }
 
+/* Six short steps (a fifth of a screen each) while the scene is held. The
+   lead-in puts the first marker in the middle of the screen as the scene
+   pins, and the tail keeps the last statement on screen before it lets go */
+.sceneMarkers {
+  padding: 40svh 0 50svh;
+}
+
 .sceneMarkers > div {
-  height: 40svh;
+  height: 20svh;
+}
+
+/* The seat photograph is framed on the seat and its console: the passenger's
+   bag at the lower left of the frame stays out of the crop at every width.
+   Each statement then eases the photograph a little closer, so every step
+   of the scroll visibly changes the scene */
+.scenePhoto {
+  --base: 1;
+  transform-origin: 100% 0;
+  transform: scale(var(--base));
+}
+
+.scenePhoto img {
+  object-position: 64% 50%;
+}
+
+/* On wide screens the crop is anchored to the top of the photo and held a
+   little closer, so its lower edge stops above the bag (about 1.1x the
+   1920px file at 1440 wide) */
+@media (min-width: 56rem) {
+  .scenePhoto {
+    --base: 1.45;
+  }
+  .scenePhoto img {
+    object-position: 64% 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scenePhoto {
+    transform: scale(calc(var(--base) + var(--step, 0) * 0.025));
+    transition: transform 700ms var(--ease-out);
+  }
 }
 
 @media (min-width: 56rem) {
@@ -1004,14 +1075,24 @@
     grid-column: 7 / 13;
     margin: -6rem 0 0;
   }
+  /* The photo runs the full height of the questions beside it, so the claret
+     field never shows an empty block under it, however long the text runs */
   .faqTall {
-    aspect-ratio: 3 / 4;
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 36rem;
   }
   .faqSquare {
     right: auto;
     left: -40px;
     bottom: -40px;
     width: 33%;
+  }
+}
+
+@media (min-width: 56rem) and (max-width: 79.99rem) {
+  .faqSquare {
+    display: none;
   }
 }
 

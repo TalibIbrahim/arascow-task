@@ -24,6 +24,8 @@ export function organizationLd(): Json {
     logo: absoluteUrl("/icon.png"),
     description: BRAND.description,
     foundingDate: BRAND.founded,
+    // Named on the About page and in the founder's letter on Home
+    founder: { "@type": "Person", name: "Daniel Reyes" },
     telephone: BRAND.phone.e164,
     email: BRAND.email,
     address: {

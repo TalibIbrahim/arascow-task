@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import styles from "../air.module.css";
 
 /**
@@ -30,7 +30,7 @@ export function IncludedScene({ heading, statements, photo }: { heading: string;
 
   return (
     <section className={styles.scene} aria-labelledby="air-included">
-      <div className={styles.sceneStage}>
+      <div className={styles.sceneStage} style={{ "--step": active } as CSSProperties}>
         <div className={styles.scenePhoto}>{photo}</div>
         <div className={styles.sceneScrim} aria-hidden="true" />
         <div className={styles.sceneText}>

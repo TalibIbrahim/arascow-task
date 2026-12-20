@@ -54,13 +54,13 @@ function Body({ id, division, thumbs }: { id: FormId; division?: Division; thumb
         </Link>
       </p>
       <h2 className={styles.thanksMore} data-reveal>While you wait</h2>
-      <ul className={styles.thanksList}>
+      <ul className={styles.thanksList} style={{ "--n": others.length } as CSSProperties}>
         {others.map((d, i) => (
           <li key={d.key} data-reveal style={{ "--d": `${i * 70}ms` } as CSSProperties}>
             <Link href={d.path}>
               {thumbs[d.key] ? (
                 <span className={styles.thanksPhoto}>
-                  <Image src={thumbs[d.key]!.src} alt={thumbs[d.key]!.alt} fill sizes="(min-width: 56rem) 180px, 96px" className={styles.ink} />
+                  <Image src={thumbs[d.key]!.src} alt={thumbs[d.key]!.alt} fill sizes="(min-width: 64rem) 22vw, 96px" className={styles.ink} />
                 </span>
               ) : null}
               <strong>{d.name}</strong>

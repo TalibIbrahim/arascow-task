@@ -86,9 +86,17 @@ export default function TaxPage() {
       <section className={styles.hero} aria-labelledby="tax-title">
         <figure className={styles.heroPhoto}>
           <div className={styles.heroFrame}>
-            <Image src={img.carrollton.src} alt={alts.carrollton} fill loading="eager" fetchPriority="high" sizes="(min-width: 56rem) 22vw, 1px" className={styles.cover} />
+            <Image
+              src={img.carrollton.src}
+              alt={alts.carrollton}
+              fill
+              preload
+              fetchPriority="high"
+              sizes="(min-width: 75rem) 42vw, (min-width: 56rem) 60vw, (min-width: 40rem) 40rem, 100vw"
+              className={styles.cover}
+            />
           </div>
-          <figcaption>South Broadway, Downtown Carrollton. The office is a short walk away.</figcaption>
+          <figcaption>{hero.photoCaption}</figcaption>
         </figure>
         <div className={styles.column}>
           <h1 id="tax-title" className={styles.title}>
@@ -105,6 +113,12 @@ export default function TaxPage() {
               See sample fees <ArrowRight aria-hidden size={16} />
             </a>
           </div>
+          <p className={styles.trust}>
+            <strong>{hero.trust.name}</strong>
+            {hero.trust.facts.map((f) => (
+              <span key={f}>{f}</span>
+            ))}
+          </p>
         </div>
         <div className={styles.heroPanel}>
           <DeadlinePanel deadlines={deadlines} />
@@ -170,7 +184,7 @@ export default function TaxPage() {
             </h2>
             <div className={styles.fade}>
               {(["bookkeeper", "ledger", "receipt"] as const).map((k) => (
-                <Image key={k} src={img[k].src} alt={alts[k]} fill sizes="(min-width: 56rem) 40vw, 100vw" className={styles.cover} />
+                <Image key={k} src={img[k].src} alt={alts[k]} fill sizes="(min-width: 64rem) 50vw, (min-width: 48rem) 46rem, 100vw" className={`${styles.cover} ${styles.mono}`} />
               ))}
             </div>
             <p className={styles.fadeCaption}>Three centuries of keeping books: a bookkeeper painted by Jan Lievens around 1650, an account book from the 1770s and a water-tax receipt from 1871.</p>
@@ -201,7 +215,7 @@ export default function TaxPage() {
         </div>
         <div className={styles.contactAside}>
           <div className={styles.contactPhoto}>
-            <Image src={img.desk.src} alt={alts.desk} fill sizes="(min-width: 56rem) 30vw, 100vw" className={styles.cover} />
+            <Image src={img.desk.src} alt={alts.desk} fill sizes="(min-width: 64rem) 40vw, 1px" className={styles.cover} />
           </div>
           <dl className={styles.contactRows}>
             <div>

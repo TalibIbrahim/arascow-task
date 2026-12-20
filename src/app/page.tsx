@@ -30,8 +30,9 @@ const sets = {
 };
 const preview: Photo[] = index.entries.map((e) => sets[e.image.folder as keyof typeof sets].get(e.image.name));
 const skyline = sets.group.get("dallas-arts-district-skyline");
-const lobby = sets.group.get("office-lobby");
-const pageCredits = [...preview, skyline, lobby].map((p) => p.credit);
+// The head office is in Carrollton: its square, not a stock lobby
+const square = sets.dental.get("carrollton-square-gazebo");
+const pageCredits = [...preview, skyline, square].map((p) => p.credit);
 
 const jsonLd = graph(
   organizationLd(),
@@ -60,7 +61,7 @@ export default function Home() {
         <div className={styles.heroText}>
           <h1 id="home-title" className={styles.name}>
             {hero.name}
-            <span className="sr-only"> Group</span>
+            <span className={styles.nameSub}>{hero.sub}</span>
           </h1>
           <p className={styles.lead}>{hero.lead}</p>
         </div>
@@ -105,7 +106,7 @@ export default function Home() {
                   </summary>
                   <div className={styles.panel}>
                     <div className={styles.inlinePhoto}>
-                      <Image src={preview[i].src} alt={e.image.alt} fill sizes="100vw" className={styles.ink} />
+                      <Image src={preview[i].src} alt={e.image.alt} fill sizes="100vw" className={styles.ink} style={{ objectPosition: e.image.position }} />
                     </div>
                     <ul>
                       {e.items.map((it) => (
@@ -127,7 +128,7 @@ export default function Home() {
         <div className={styles.preview} aria-hidden="true">
           {index.entries.map((e, i) => (
             <div key={e.key} className={styles.previewItem}>
-              <Image src={preview[i].src} alt="" fill sizes="(min-width: 56rem) 40vw, 1px" className={styles.ink} />
+              <Image src={preview[i].src} alt="" fill sizes="(min-width: 56rem) 100vw, 1px" className={styles.ink} style={{ objectPosition: e.image.position }} />
             </div>
           ))}
         </div>
@@ -167,16 +168,17 @@ export default function Home() {
           </div>
           {places.lines.map((line, i) => (
             <p key={i} className={styles.cardLine} data-reveal style={delay(i * 70)}>
-              {line.join(" · ")}
+              {/* A place name never breaks across lines (its spaces don't break); the long closing line may */}
+              {line.map((place) => (place.length <= 24 ? place.replaceAll(" ", " ") : place)).join(" · ")}
             </p>
           ))}
         </div>
       </section>
 
-      {/* Contact: the head-office card on a photograph */}
+      {/* Contact: the head-office card on a photograph of Carrollton */}
       <section className={styles.visit} aria-labelledby="home-office" data-hide-bar>
         <div className={styles.visitPhoto}>
-          <Image src={lobby.src} alt="A bright office lobby with a polished stone floor" fill sizes="100vw" className={styles.cover} />
+          <Image src={square.src} alt={office.photoAlt} fill sizes="(min-width: 56rem) 100vw, 230vw" className={styles.cover} />
         </div>
         <div className={styles.visitCard} data-reveal>
           <h2 id="home-office" className={styles.visitTitle}>
