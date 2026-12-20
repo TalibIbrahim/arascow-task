@@ -187,7 +187,21 @@
 .railTile span {
   font-weight: 400;
   font-size: 0.9375rem;
-  opacity: 0.82;
+}
+
+/* In the desktop hero the tiles share the screen's height, so the term
+   under each promise shows only where it fits (the same terms are in
+   Pricing below) */
+@media (min-width: 56rem) {
+  .railTile span {
+    display: none;
+  }
+}
+
+@media (min-width: 90rem) and (min-height: 56rem) {
+  .railTile span {
+    display: block;
+  }
 }
 
 .railTile:nth-child(1) {
